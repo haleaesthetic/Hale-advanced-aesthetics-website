@@ -1,0 +1,80 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import VisitCta from '../components/VisitCta.astro';
+---
+<BaseLayout
+  title="About"
+  description="Meet Alexandra Rincón, founder and advanced esthetician of HALE Advanced Aesthetics, a luxury corrective skincare studio in Summerlin, Las Vegas."
+>
+  <PageHero
+    eyebrow="The Studio"
+    subtitle="A luxury corrective skincare studio in Summerlin, built for clients who want science, care, and a plan that lasts."
+    image="/photos/hero-treatment.png"
+    imageAlt="Treatment room at HALE Advanced Aesthetics"
+  >
+    About <em>HALE</em>
+  </PageHero>
+
+  <section class="section">
+    <div class="founder-section">
+      <div class="founder-img-wrap reveal">
+        <img src="/photos/founder-alexandra.jpeg" alt="Alexandra Rincón — Founder and Advanced Esthetician" />
+      </div>
+      <div class="reveal">
+        <p class="section-eyebrow">Meet the Founder</p>
+        <h2 class="section-title">Alexandra <em>Rincón</em></h2>
+        <p class="section-subtitle" style="margin-bottom:0">Founder & Advanced Esthetician · HALE Advanced Aesthetics</p>
+        <blockquote class="founder-quote">"I built the space I once needed — where skin is treated with science, care, and real understanding."</blockquote>
+        <p class="founder-bio">Alexandra Rincón is the founder and lead advanced esthetician behind HALE Advanced Aesthetics, a luxury corrective skincare studio in Summerlin, Las Vegas. After personally experiencing the emotional and physical impact of acne, Alexandra dedicated her career to mastering corrective skincare — becoming a certified Face Reality Acne Specialist and advanced esthetician trained in the most effective protocols available today.</p>
+        <p class="founder-bio" style="margin-top:14px;">Her approach goes beyond surface-level treatments. Every client receives a personalized skin analysis, a customized treatment plan, and ongoing education — because lasting results require both professional care and the right homecare strategy. Alexandra believes in treating the whole picture: your skin, your lifestyle, and your goals.</p>
+        <p class="founder-name">Alexandra Rincón</p>
+        <p class="founder-title-text">Founder · Advanced Esthetician · Certified Face Reality Acne Specialist</p>
+        <button type="button" class="btn-primary" style="margin-top:28px" data-book>Book a Consultation</button>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <section class="section">
+    <p class="section-eyebrow reveal">How We Work</p>
+    <h2 class="section-title reveal">Care with a <em>plan</em></h2>
+    <div class="credential-row">
+      <article class="credential reveal">
+        <p class="hero-info-label">Consultation</p>
+        <p>Your first visit starts with a skin analysis so the treatment, and the homecare, match what your skin actually needs.</p>
+      </article>
+      <article class="credential reveal">
+        <p class="hero-info-label">Corrective care</p>
+        <p>Facials, acne protocols, peels, microneedling, and microchanneling are chosen for a result, not a menu of add-ons.</p>
+      </article>
+      <article class="credential reveal">
+        <p class="hero-info-label">Face Reality</p>
+        <p>HALE is a certified Face Reality Acne Specialist studio for clients who want a structured path out of breakouts.</p>
+      </article>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <section class="section">
+    <div class="founder-section">
+      <div class="reveal">
+        <p class="section-eyebrow">The Studio</p>
+        <h2 class="section-title">Summerlin, <em>by appointment</em></h2>
+        <p class="founder-bio">HALE Advanced Aesthetics is at 9691 Trailwood Drive, Unit 109, in Las Vegas. Hours are Monday through Saturday, 10AM to 6PM, and Sunday, 11AM to 5PM.</p>
+        <p class="founder-bio" style="margin-top:14px;">A $20 deposit secures your appointment and is applied toward your service. Programs can be paid over time with Cherry, Klarna, or Afterpay.</p>
+        <div class="hero-actions" style="margin-top:28px">
+          <a class="btn-primary" href="/contact">Contact the Studio</a>
+          <a class="btn-ghost" href="/service-areas">Service areas</a>
+        </div>
+      </div>
+      <div class="founder-img-wrap reveal">
+        <img src="/photos/service-microcurrent.png" alt="Advanced facial treatment at the HALE studio" />
+      </div>
+    </div>
+  </section>
+
+  <VisitCta />
+</BaseLayout>

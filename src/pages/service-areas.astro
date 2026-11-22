@@ -1,0 +1,76 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import VisitCta from '../components/VisitCta.astro';
+import { addressLine1, addressLine2, hoursSunday, hoursWeek, mapEmbed, mapLink, phoneDisplay, phoneHref } from '../data/site';
+
+const areas = [
+  { id: 'summerlin', name: 'Summerlin', image: '/photos/hero-treatment.png', text: 'Our home. The studio is in Summerlin, and most clients come from villages across the community.' },
+  { id: 'the-trails', name: 'The Trails', image: '/photos/service-glow.png', text: 'The neighborhood along Trailwood Drive. The studio is part of the everyday map here, not a trip across town.' },
+  { id: 'downtown-summerlin', name: 'Downtown Summerlin', image: '/photos/service-age-defying.png', text: 'Clients come from the shops, offices, and neighborhoods around Downtown Summerlin for facials and ongoing programs.' },
+  { id: 'the-lakes', name: 'The Lakes', image: '/photos/before-after-glow.jpeg', text: 'A familiar drive from The Lakes for corrective facials, acne care, and long-term skin plans.' },
+  { id: 'peccole-ranch', name: 'Peccole Ranch', image: '/photos/service-mens.png', text: 'Nearby residents book the studio for facials, peels, and maintenance between work and home.' },
+  { id: 'the-ridges', name: 'The Ridges', image: '/photos/service-microcurrent.png', text: 'West Summerlin clients visit for advanced treatments without heading toward the Strip.' },
+  { id: 'centennial-hills', name: 'Centennial Hills', image: '/photos/service-acne.png', text: 'Northwest Las Vegas clients drive to the studio for acne programs, microneedling, and corrective facials.' },
+  { id: 'spring-valley', name: 'Spring Valley', image: '/photos/service-chemical-peel.png', text: 'Spring Valley clients head up to Summerlin when they want a personalized plan instead of a one-time facial.' },
+  { id: 'summerlin-south', name: 'Summerlin South', image: '/photos/service-peel.png', text: 'From the southern villages of Summerlin, the studio is a direct visit for treatments scheduled around real life.' },
+];
+---
+<BaseLayout
+  title="Service Areas"
+  description="HALE Advanced Aesthetics welcomes clients at our Summerlin studio from The Trails, Downtown Summerlin, The Lakes, The Ridges, Centennial Hills, and across Las Vegas."
+>
+  <PageHero
+    eyebrow="Summerlin Studio"
+    subtitle="All treatments are performed at 9691 Trailwood Drive. These are the Las Vegas communities we regularly welcome."
+    image="/photos/service-peel2.png"
+    imageAlt="Professional peel treatment at HALE Advanced Aesthetics"
+  >
+    Service <em>Areas</em>
+  </PageHero>
+
+  <section class="section">
+    <div class="location-panel">
+      <div class="contact-panel">
+        <p class="section-eyebrow">Visit the Studio</p>
+        <h2 class="section-title">One studio. <em>Many neighborhoods.</em></h2>
+        <p class="section-subtitle">HALE does not travel to your home. You come to the treatment room in Summerlin, and the plan is built around your skin.</p>
+        <ul class="contact-facts">
+          <li>
+            <span>Address</span>
+            <p><a href={mapLink} target="_blank" rel="noopener noreferrer">{addressLine1}<br />{addressLine2}</a></p>
+          </li>
+          <li>
+            <span>Hours</span>
+            <p>{hoursWeek}<br />{hoursSunday}</p>
+          </li>
+          <li>
+            <span>Phone</span>
+            <p><a href={phoneHref}>{phoneDisplay}</a></p>
+          </li>
+        </ul>
+        <div class="contact-actions-page">
+          <a class="btn-outline" href={mapLink} target="_blank" rel="noopener noreferrer">Get Directions</a>
+          <a class="btn-primary" href="/contact">Contact</a>
+        </div>
+      </div>
+      <div class="map-frame">
+        <iframe title="Map to HALE Advanced Aesthetics in Summerlin" src={mapEmbed} loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+    </div>
+
+    <div class="areas-grid">
+      {areas.map((area) => (
+        <article class="area-card reveal" id={area.id}>
+          <img src={area.image} alt="" />
+          <div class="area-card-body">
+            <h3>{area.name}</h3>
+            <p>{area.text}</p>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <VisitCta />
+</BaseLayout>

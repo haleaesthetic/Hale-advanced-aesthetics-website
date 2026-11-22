@@ -1,0 +1,210 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Reviews from '../components/Reviews.astro';
+import VisitCta from '../components/VisitCta.astro';
+---
+<BaseLayout
+  title="HALE Advanced Aesthetics | Luxury Corrective Skincare · Las Vegas"
+  description="HALE Advanced Aesthetics — luxury corrective skincare in Summerlin, Las Vegas. Personalized facials, acne treatments, microneedling, and advanced skin programs."
+>
+  <section class="hero">
+    <div class="hero-content reveal visible">
+      <img src="/photos/logo.png" alt="HALE Advanced Aesthetics" style="height:80px; width:auto; margin-bottom:24px; display:block; filter:drop-shadow(0 8px 20px rgba(42,31,22,0.10));" />
+      <p class="hero-eyebrow">Luxury Corrective Skincare · Las Vegas</p>
+      <h1 class="hero-title">Skin that tells your <em>best story.</em></h1>
+      <p class="hero-subtitle">A luxury corrective skincare studio in Summerlin specializing in personalized treatments, advanced aesthetics, and long-term skin transformation.</p>
+      <div class="hero-actions">
+        <button type="button" class="btn-primary" data-book>Book Your Visit</button>
+        <a href="/services" class="btn-ghost">Explore Treatments</a>
+      </div>
+      <div class="hero-info">
+        <div class="hero-info-item">
+          <p class="hero-info-label">Hours</p>
+          <p class="hero-info-value">Mon–Sat 10AM–6PM · Sun 11AM–5PM</p>
+        </div>
+        <div class="hero-info-item">
+          <p class="hero-info-label">Location</p>
+          <p class="hero-info-value">9691 Trailwood Dr, Unit 109 · Las Vegas</p>
+        </div>
+      </div>
+    </div>
+    <div class="hero-image reveal visible" style="transition-delay:0.15s">
+      <img src="/photos/hero-treatment.png" alt="HALE Advanced Aesthetics treatment session" />
+      <div class="hero-image-badge">
+        <p class="badge-price">$89</p>
+        <p class="badge-label">Introductory Facial</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="intro-offer reveal">
+    <div>
+      <span class="intro-tag">First-Time Client Offer</span>
+      <h2 class="intro-title">HALE Introductory Facial</h2>
+      <p class="intro-desc">A personalized introductory facial designed to deeply cleanse, hydrate, and refresh your skin while we evaluate your unique needs and goals. The perfect first step into corrective skincare.</p>
+      <button type="button" class="btn-light" data-book>Claim Your First Visit →</button>
+    </div>
+    <div class="intro-price-box">
+      <p class="intro-was">$195+</p>
+      <p class="intro-price">$89</p>
+      <p class="intro-label">First-time clients only</p>
+    </div>
+  </div>
+
+  <div style="height:96px;"></div>
+  <div class="divider"></div>
+
+  <section class="section">
+    <p class="section-eyebrow reveal">What We Offer</p>
+    <h2 class="section-title reveal">Our <em>Treatments</em></h2>
+    <p class="section-subtitle reveal">Every treatment is customized to your skin — never generic, always intentional.</p>
+    <div class="services-grid">
+      <div class="service-card reveal">
+        <img src="/photos/service-glow.png" alt="HALE Signature Facial" class="service-img" />
+        <div class="service-body">
+          <p class="service-number">01</p>
+          <h3 class="service-name">HALE Signature Facial</h3>
+          <p class="service-price">Starting at $195</p>
+          <p class="service-desc">A personalized luxury facial designed to improve hydration, glow, skin texture, and overall skin health.</p>
+          <div class="service-best">
+            <span class="service-tag">Dull skin</span><span class="service-tag">Dehydration</span><span class="service-tag">Maintenance</span>
+          </div>
+          <div class="card-actions">
+            <button type="button" class="service-cta" data-book>Book Now</button>
+            <a class="btn-ghost" href="/services#signature-facial">View details</a>
+          </div>
+        </div>
+      </div>
+      <div class="service-card reveal">
+        <img src="/photos/service-acne.png" alt="HALE Acne Treatment" class="service-img" />
+        <div class="service-body">
+          <p class="service-number">02</p>
+          <h3 class="service-name">HALE Acne Treatment</h3>
+          <p class="service-price">Starting at $225</p>
+          <p class="service-desc">An advanced corrective treatment to cleanse pores, calm inflammation, and improve clarity.</p>
+          <div class="service-best">
+            <span class="service-tag">Acne-prone</span><span class="service-tag">Congestion</span><span class="service-tag">Acne marks</span>
+          </div>
+          <div class="card-actions">
+            <button type="button" class="service-cta" data-book>Book Now</button>
+            <a class="btn-ghost" href="/services#acne-treatment">View details</a>
+          </div>
+        </div>
+      </div>
+      <div class="service-card reveal">
+        <img src="/photos/service-microneedling.png" alt="Advanced Microneedling" class="service-img" />
+        <div class="service-body">
+          <p class="service-number">03</p>
+          <h3 class="service-name">Advanced Microneedling</h3>
+          <p class="service-price">Starting at $399</p>
+          <p class="service-desc">A collagen-stimulating treatment for acne scars, texture, pores, and fine lines.</p>
+          <div class="service-best">
+            <span class="service-tag">Acne scars</span><span class="service-tag">Texture</span><span class="service-tag">Fine lines</span>
+          </div>
+          <div class="card-actions">
+            <button type="button" class="service-cta" data-book>Book Now</button>
+            <a class="btn-ghost" href="/services#microneedling">View details</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="section-more reveal">
+      <a class="btn-primary" href="/services">View All Treatments</a>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <section class="section">
+    <p class="section-eyebrow reveal">Long-Term Transformation</p>
+    <h2 class="section-title reveal">Treatment <em>Programs</em></h2>
+    <p class="section-subtitle reveal">Personalized corrective programs designed for real, lasting results — not temporary fixes.</p>
+    <div class="programs-grid">
+      <a class="program-card reveal" href="/services#skin-reset">
+        <span class="program-badge">Skin Reset</span>
+        <h3 class="program-name">HALE Skin Reset Program</h3>
+        <p class="program-price">Starting at $1,900</p>
+        <p class="program-desc">For clients looking to improve texture, hydration, glow, and overall skin health through customized corrective treatments.</p>
+        <span class="program-more">View program</span>
+      </a>
+      <a class="program-card featured reveal" href="/services#acne-program">
+        <span class="program-badge">Most Popular</span>
+        <h3 class="program-name">HALE Acne Transformation Program</h3>
+        <p class="program-price">Starting at $3,100</p>
+        <p class="program-desc">Advanced corrective acne care for congestion, inflammation, breakouts, acne marks, and long-term skin health.</p>
+        <span class="program-more">View program</span>
+      </a>
+      <a class="program-card reveal" href="/services#elite-membership">
+        <span class="program-badge">Elite</span>
+        <h3 class="program-name">HALE Elite Skin Membership</h3>
+        <p class="program-price">Starting at $4,500</p>
+        <p class="program-desc">A long-term skincare investment for consistent treatments, advanced anti-aging, and luxury skin management.</p>
+        <span class="program-more">View program</span>
+      </a>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <section class="section">
+    <p class="section-eyebrow reveal">Real Results</p>
+    <h2 class="section-title reveal">Real Results. <em>Real Clients.</em></h2>
+    <p class="section-subtitle reveal">Personalized corrective protocols. Transformation takes time and commitment.</p>
+    <div class="ba-grid">
+      <div class="ba-card reveal">
+        <img src="/photos/before-after-acne.jpeg" alt="Acne transformation before and after" />
+        <div class="ba-label"><p class="ba-label-text">Acne Transformation</p><p class="ba-label-sub">January → Now · Ongoing program</p></div>
+      </div>
+      <div class="ba-card reveal">
+        <img src="/photos/before-after-glow.jpeg" alt="Skin texture and radiance before and after" />
+        <div class="ba-label"><p class="ba-label-text">Skin Texture + Radiance</p><p class="ba-label-sub">Corrective facial program</p></div>
+      </div>
+      <div class="ba-card reveal">
+        <img src="/photos/before-after-pores.jpeg" alt="Pores and congestion before and after" />
+        <div class="ba-label"><p class="ba-label-text">Pore Refinement + Firming</p><p class="ba-label-sub">Texture, congestion, and fine lines</p></div>
+      </div>
+    </div>
+    <div class="section-more reveal">
+      <a class="btn-primary" href="/results">See All Results</a>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <section class="section">
+    <div class="founder-section">
+      <div class="founder-img-wrap reveal">
+        <img src="/photos/founder-alexandra.jpeg" alt="Alexandra Rincón — Founder and Advanced Esthetician" />
+      </div>
+      <div class="reveal">
+        <p class="section-eyebrow">Meet the Founder</p>
+        <h2 class="section-title">Alexandra <em>Rincón</em></h2>
+        <p class="section-subtitle" style="margin-bottom:0">Founder & Advanced Esthetician · HALE Advanced Aesthetics</p>
+        <blockquote class="founder-quote">"I built the space I once needed — where skin is treated with science, care, and real understanding."</blockquote>
+        <p class="founder-bio">After personally experiencing the impact of acne, Alexandra dedicated her career to corrective skincare and became a certified Face Reality Acne Specialist. Every client receives a personalized skin analysis, a treatment plan, and ongoing education.</p>
+        <a href="/about" class="btn-primary" style="margin-top:28px">About Alexandra</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+  <Reviews />
+  <div class="divider"></div>
+
+  <section class="section">
+    <p class="section-eyebrow reveal">Where to Find Us</p>
+    <h2 class="section-title reveal">Serving <em>Summerlin</em> & Las Vegas</h2>
+    <p class="section-subtitle reveal">Every treatment happens at our Summerlin studio. Clients visit from neighborhoods across the west valley and beyond.</p>
+    <div class="area-pills reveal">
+      <a href="/service-areas#summerlin">Summerlin</a>
+      <a href="/service-areas#the-trails">The Trails</a>
+      <a href="/service-areas#downtown-summerlin">Downtown Summerlin</a>
+      <a href="/service-areas#the-lakes">The Lakes</a>
+      <a href="/service-areas#the-ridges">The Ridges</a>
+      <a href="/service-areas#centennial-hills">Centennial Hills</a>
+    </div>
+    <a href="/service-areas" class="btn-ghost">Explore service areas</a>
+  </section>
+
+  <VisitCta />
+</BaseLayout>

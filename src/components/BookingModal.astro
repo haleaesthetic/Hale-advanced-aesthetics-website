@@ -1,0 +1,17 @@
+<div id="booking-modal" class="booking-modal" aria-hidden="true">
+  <div class="booking-panel" role="dialog" aria-modal="true" aria-labelledby="booking-title">
+    <div class="booking-bar">
+      <p id="booking-title">Book an Appointment</p>
+      <button type="button" class="booking-pop" data-booking-window>New window</button>
+      <button type="button" class="booking-close" data-close-booking>Close</button>
+    </div>
+    <div class="booking-frame-wrap" id="booking-frame-wrap">
+      <p class="booking-loading">Loading the booking calendar…</p>
+      <iframe
+        id="booking-frame"
+        title="Book an appointment with HALE Advanced Aesthetics"
+        allow="payment *"
+      ></iframe>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,21 @@
+---
+import { navItems } from '../data/site';
+
+const current = Astro.url.pathname.replace(/\/$/, '') || '/';
+---
+<nav id="main-nav">
+  <a href="/" class="nav-logo">
+    <img src="/photos/logo.png" alt="HALE Advanced Aesthetics" />
+  </a>
+  <ul class="nav-links" id="nav-links">
+    {navItems.map((item) => (
+      <li>
+        <a href={item.href} aria-current={current === item.href ? 'page' : undefined}>{item.label}</a>
+      </li>
+    ))}
+  </ul>
+  <button type="button" class="nav-book" data-book>Book Now</button>
+  <button class="mobile-toggle" id="mobile-toggle" aria-label="Menu" aria-expanded="false" aria-controls="nav-links">
+    <span></span><span></span><span></span>
+  </button>
+</nav>

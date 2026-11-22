@@ -1,0 +1,39 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import VisitCta from '../components/VisitCta.astro';
+import { phoneDisplay, phoneHref } from '../data/site';
+---
+<BaseLayout
+  title="Terms & Conditions"
+  description="Appointment, deposit, treatment, and website terms for HALE Advanced Aesthetics in Summerlin, Las Vegas."
+>
+  <PageHero eyebrow="Studio Policies" subtitle="These terms cover appointments, treatments, products, and use of this website.">
+    Terms & <em>Conditions</em>
+  </PageHero>
+
+  <article class="legal">
+    <p class="legal-updated">Last updated November 22, 2026</p>
+    <p>HALE Advanced Aesthetics ("HALE," "we," "the studio") provides corrective skincare services at 9691 Trailwood Dr, Unit 109, Las Vegas, NV 89134. Booking a visit, buying a product or gift card, or using this website means you agree to these terms.</p>
+
+    <h2>Appointments and deposits</h2>
+    <p>A $20 deposit is required to secure an appointment. The deposit is applied toward your service. Online booking is completed through Square. Please arrive with clean skin when you can, and share allergies, medications, and recent treatments before we begin.</p>
+    <p>If you need to move an appointment, contact the studio as soon as you can at <a href={phoneHref}>{phoneDisplay}</a> so the time can be offered to someone else. Missed appointments may need a new deposit before we can rebook.</p>
+
+    <h2>Treatments and results</h2>
+    <p>Services are cosmetic and are performed by an advanced esthetician. They are not medical care, and they are not a substitute for a physician. We may decline or change a treatment if it is not appropriate for your skin that day.</p>
+    <p>Results vary. Photos on this website show real clients and are examples, not a promise of an identical outcome. Acne and pigmentation often need a series of visits. Follow the homecare instructions you are given, including sun protection.</p>
+
+    <h2>Programs, products, and gift cards</h2>
+    <p>Treatment programs are customized. What is included, and the starting price, are described on the Services page and confirmed before you begin. Professional products, including Face Reality, are sold for your own use and should be chosen with a consultation when the formula is active.</p>
+    <p>Gift cards are sold through Square, can be used toward services, programs, or products at the studio, and are not redeemed for cash unless the law requires it.</p>
+
+    <h2>Financing</h2>
+    <p>Cherry, Klarna, and Afterpay are offered by those companies. Their approval, fees, and repayment terms are their own. HALE does not make credit decisions.</p>
+
+    <h2>This website</h2>
+    <p>The text, photos, and logo on this site belong to HALE Advanced Aesthetics. You may not copy them for your own commercial use. Information on the site is for general education about our services and can change, including prices and hours.</p>
+    <p>Questions about these terms can be directed to the studio by phone at <a href={phoneHref}>{phoneDisplay}</a> or in person during business hours.</p>
+  </article>
+  <VisitCta />
+</BaseLayout>

@@ -1,0 +1,22 @@
+---
+interface Props {
+  eyebrow: string;
+  subtitle?: string;
+  image?: string;
+  imageAlt?: string;
+}
+
+const { eyebrow, subtitle = '', image, imageAlt = '' } = Astro.props;
+---
+<section class:list={['page-hero', { 'page-hero-plain': !image }]}>
+  {image && (
+    <div class="page-hero-media">
+      <img src={image} alt={imageAlt} />
+    </div>
+  )}
+  <div class="page-hero-content reveal visible">
+    <p class="section-eyebrow">{eyebrow}</p>
+    <h1 class="section-title"><slot /></h1>
+    {subtitle && <p class="section-subtitle">{subtitle}</p>}
+  </div>
+</section>

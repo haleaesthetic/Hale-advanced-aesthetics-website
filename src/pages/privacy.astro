@@ -1,0 +1,48 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import VisitCta from '../components/VisitCta.astro';
+import { phoneDisplay, phoneHref } from '../data/site';
+---
+<BaseLayout
+  title="Privacy Policy"
+  description="How HALE Advanced Aesthetics collects, uses, and shares information when you call, visit, or book in Summerlin, Las Vegas."
+>
+  <PageHero eyebrow="Your Information" subtitle="What we collect when you call, visit, or book — and what we do with it.">
+    Privacy <em>Policy</em>
+  </PageHero>
+
+  <article class="legal">
+    <p class="legal-updated">Last updated November 22, 2026</p>
+    <p>HALE Advanced Aesthetics is a corrective skincare studio at 9691 Trailwood Dr, Unit 109, Las Vegas, NV 89134. This policy describes how the studio handles personal information. It applies to this website, phone calls, and visits. Booking, payment, and financing companies have their own policies.</p>
+
+    <h2>Information we collect</h2>
+    <ul>
+      <li>Name, phone number, and email address when you book, call, or write to us</li>
+      <li>Appointment details, the services you choose, and notes about your skin that we need in order to treat you safely</li>
+      <li>Purchase details for services, programs, products, and gift cards</li>
+    </ul>
+    <p>This website itself does not run advertising pixels or sell mailing lists. If you open the booking calendar, Square's own tools may collect information on that page under Square's privacy policy.</p>
+
+    <h2>How we use it</h2>
+    <ul>
+      <li>To schedule and provide your treatments</li>
+      <li>To take your deposit and apply it to your service</li>
+      <li>To recommend homecare and follow up about your plan</li>
+      <li>To keep records the studio needs to operate</li>
+    </ul>
+    <p>We do not sell your personal information.</p>
+
+    <h2>Who else handles it</h2>
+    <p>Online appointments and gift cards are processed by Square. Financing, if you choose it, is handled by Cherry, Klarna, or Afterpay. Those companies receive the information they need to complete the transaction you start. We also use ordinary business tools, such as a phone and email, to reply to you.</p>
+    <p>Square's privacy policy is at <a href="https://squareup.com/legal/privacy" target="_blank" rel="noopener noreferrer">squareup.com/legal/privacy</a>.</p>
+
+    <h2>How long we keep it</h2>
+    <p>We keep appointment and treatment notes for as long as we need them to care for you, meet bookkeeping duties, and resolve a question about a visit. Photos used on the website are used with the client's permission for that purpose.</p>
+
+    <h2>Your choices</h2>
+    <p>You can ask what information the studio holds about you, ask us to correct it, or ask us to delete information we are not required to keep. Call <a href={phoneHref}>{phoneDisplay}</a> or speak with us at the studio. You can also stop booking online and schedule by phone instead.</p>
+    <p>This website is not directed to children under 16, and we do not knowingly collect their information.</p>
+  </article>
+  <VisitCta />
+</BaseLayout>

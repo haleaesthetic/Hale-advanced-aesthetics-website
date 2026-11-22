@@ -1,0 +1,72 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import {
+  addressLine1,
+  addressLine2,
+  facebook,
+  hoursSunday,
+  hoursWeek,
+  instagram,
+  mapEmbed,
+  mapLink,
+  phoneDisplay,
+  phoneHref,
+  tiktok,
+} from '../data/site';
+---
+<BaseLayout
+  title="Contact"
+  description="Call or book HALE Advanced Aesthetics in Summerlin. 9691 Trailwood Dr, Unit 109, Las Vegas, NV 89134. Monday–Saturday 10AM–6PM, Sunday 11AM–5PM."
+>
+  <PageHero
+    eyebrow="Contact"
+    subtitle="Call the studio or book a time. A $20 deposit secures your appointment and is applied toward your service."
+    image="/photos/service-age-defying.png"
+    imageAlt="Age-defying facial at HALE Advanced Aesthetics"
+  >
+    Visit the <em>studio</em>
+  </PageHero>
+
+  <section class="section">
+    <div class="contact-layout">
+      <div class="contact-panel">
+        <p class="section-eyebrow">HALE Advanced Aesthetics</p>
+        <h2 class="section-title">Luxury corrective skincare in <em>Summerlin</em></h2>
+        <p class="section-subtitle">Founded by Alexandra Rincón, advanced esthetician and certified Face Reality Acne Specialist.</p>
+        <ul class="contact-facts">
+          <li>
+            <span>Visit</span>
+            <p><a href={mapLink} target="_blank" rel="noopener noreferrer">{addressLine1}<br />{addressLine2}</a></p>
+          </li>
+          <li>
+            <span>Call</span>
+            <p><a href={phoneHref}>{phoneDisplay}</a></p>
+          </li>
+          <li>
+            <span>Hours</span>
+            <p>{hoursWeek}<br />{hoursSunday}</p>
+          </li>
+          <li>
+            <span>Founder</span>
+            <p><a href="/about">Alexandra Rincón</a></p>
+          </li>
+        </ul>
+        <div class="contact-actions-page">
+          <a class="btn-outline" href={phoneHref}>Call {phoneDisplay}</a>
+          <button type="button" class="btn-primary" data-book>Book Appointment</button>
+        </div>
+        <p class="contact-note">Booking opens the Square appointment calendar so you can choose a service and a time. The $20 deposit is collected there and applied to your visit.</p>
+        <div class="contact-social">
+          <a href={instagram} target="_blank" rel="noopener noreferrer">Instagram</a>
+          <a href={tiktok} target="_blank" rel="noopener noreferrer">TikTok</a>
+          <a href={facebook} target="_blank" rel="noopener noreferrer">Facebook</a>
+          <a href="/service-areas">Service areas</a>
+        </div>
+      </div>
+      <div class="map-frame">
+        <iframe title="Map to HALE Advanced Aesthetics" src={mapEmbed} loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

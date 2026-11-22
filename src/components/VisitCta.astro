@@ -1,0 +1,12 @@
+---
+import { phoneDisplay, phoneHref } from '../data/site';
+---
+<div class="contact-section">
+  <h2 class="contact-title">Ready to begin your <em>skin journey?</em></h2>
+  <p class="contact-subtitle">Book your visit today. A $20 deposit is required to secure your appointment — applied toward your service.</p>
+  <div class="contact-actions">
+    <button type="button" class="btn-light" data-book>Book Your Appointment →</button>
+    <a href={phoneHref} class="btn-light">{phoneDisplay}</a>
+    <a href="/contact" class="btn-light">Studio Info</a>
+  </div>
+</div>

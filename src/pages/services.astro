@@ -1,0 +1,31 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import VisitCta from '../components/VisitCta.astro';
+import servicesHtml from '../content/services-body.html?raw';
+---
+<BaseLayout
+  title="Services"
+  description="Personalized facials, acne treatments, microneedling, chemical peels, body contouring, homecare, and treatment programs at HALE Advanced Aesthetics in Summerlin."
+>
+  <PageHero
+    eyebrow="What We Offer"
+    subtitle="Every treatment is customized to your skin — never generic, always intentional."
+    image="/photos/service-glow.png"
+    imageAlt="Signature facial at HALE Advanced Aesthetics"
+  >
+    Our <em>Treatments</em>
+  </PageHero>
+
+  <nav class="section-nav" aria-label="On this page">
+    <a href="#treatments">Treatments</a>
+    <a href="#addons">Add-Ons</a>
+    <a href="#programs">Programs</a>
+    <a href="#products">Products</a>
+    <a href="#gift-cards">Gift Cards</a>
+    <a href="#payment-plans">Payment Plans</a>
+  </nav>
+
+  <div class="services-root" set:html={servicesHtml} />
+  <VisitCta />
+</BaseLayout>

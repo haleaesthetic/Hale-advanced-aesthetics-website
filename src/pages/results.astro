@@ -1,0 +1,55 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import Reviews from '../components/Reviews.astro';
+import VisitCta from '../components/VisitCta.astro';
+
+const results = [
+  { src: '/photos/before-after-acne.jpeg', alt: 'Acne transformation before and after', title: 'Acne Transformation', sub: 'January → Now · Ongoing program' },
+  { src: '/photos/before-after-acne2.jpeg', alt: 'Hydration and glow before and after', title: 'Hydration + Glow', sub: 'Signature facial results' },
+  { src: '/photos/before-after-mature.jpeg', alt: 'Hydration and radiance before and after', title: 'Hydration + Glow', sub: 'Dull, dehydrated skin → luminous radiance' },
+  { src: '/photos/before-after-glow.jpeg', alt: 'Skin texture and radiance before and after', title: 'Skin Texture + Radiance', sub: 'Corrective facial program' },
+  { src: '/photos/before-after-aging.jpeg', alt: 'Acne correction before and after', title: 'Acne Correction', sub: 'Active breakouts · Ongoing treatment' },
+  { src: '/photos/before-after-pores.jpeg', alt: 'Pore refinement and firming before and after', title: 'Pore Refinement + Skin Firming', sub: 'Visible texture, congestion & fine lines — corrected' },
+  { src: '/photos/before-after-glow2.jpeg', alt: 'Firmness and fine lines before and after', title: 'Firmness + Fine Lines', sub: 'Smoother, more lifted-looking skin' },
+  { src: '/photos/before-after-skin.jpeg', alt: 'Pore and texture close-up before and after', title: 'Pore Refinement', sub: 'Congestion and texture, refined' },
+  { src: '/photos/before-after-texture.jpeg', alt: 'Skin texture and glow before and after', title: 'Texture + Glow', sub: 'Smoother surface and healthier radiance' },
+  { src: '/photos/before-after-co2.jpeg', alt: 'CO2 Lift treatment glow before and after', title: 'CO2 Lift Glow', sub: 'Carboxy therapy for instant radiance' },
+];
+---
+<BaseLayout
+  title="Results"
+  description="Before and after results from corrective facials, acne programs, and advanced treatments at HALE Advanced Aesthetics in Summerlin, Las Vegas."
+>
+  <PageHero
+    eyebrow="Real Results"
+    subtitle="Every result is achieved through personalized corrective protocols. Active acne and pigmentation clients may still be in ongoing treatment — transformation takes time and commitment."
+    image="/photos/service-age-defying.png"
+    imageAlt="Age-defying facial treatment at HALE"
+  >
+    Real Results. <em>Real Clients.</em>
+  </PageHero>
+
+  <section class="section">
+    <div class="ba-grid">
+      {results.map((item) => (
+        <div class="ba-card reveal">
+          <img src={item.src} alt={item.alt} />
+          <div class="ba-label">
+            <p class="ba-label-text">{item.title}</p>
+            <p class="ba-label-sub">{item.sub}</p>
+          </div>
+        </div>
+      ))}
+    </div>
+
+    <div class="face-reality-badge reveal">
+      <img src="/photos/face-reality-logo.png" alt="Face Reality Skincare" />
+      <p class="face-reality-text"><strong>Certified Face Reality Acne Specialist Studio.</strong> HALE Advanced Aesthetics is trained in the most advanced corrective acne protocols available — delivering real, lasting results for acne-prone skin of all types.</p>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+  <Reviews />
+  <VisitCta />
+</BaseLayout>

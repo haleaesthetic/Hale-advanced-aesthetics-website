@@ -1,0 +1,132 @@
+---
+import '../styles/global.css';
+import '../styles/site.css';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+import BookingModal from '../components/BookingModal.astro';
+import { bookingUrl } from '../data/site';
+
+interface Props {
+  title: string;
+  description: string;
+}
+
+const { title, description } = Astro.props;
+const fullTitle = title.startsWith('HALE') ? title : `${title} | HALE Advanced Aesthetics`;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/png" href="/photos/logo.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <Nav />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer />
+    <BookingModal />
+    <script define:vars={{ bookingUrl }}>
+      const root = document.documentElement;
+      const toggle = document.getElementById('mobile-toggle');
+      const links = document.getElementById('nav-links');
+      const modal = document.getElementById('booking-modal');
+      const frameWrap = document.getElementById('booking-frame-wrap');
+      const frame = document.getElementById('booking-frame');
+
+      if (root.dataset.haleBound !== 'true') {
+        root.dataset.haleBound = 'true';
+
+        toggle?.addEventListener('click', () => {
+          const open = links?.classList.toggle('open');
+          toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+        });
+
+        const closeMenu = () => {
+          links?.classList.remove('open');
+          toggle?.setAttribute('aria-expanded', 'false');
+        };
+
+        let lastFocus = null;
+
+        const openBooking = (trigger) => {
+          if (!modal || !frame) return;
+          lastFocus = trigger;
+          if (!frame.getAttribute('src')) frame.setAttribute('src', bookingUrl);
+          modal.classList.add('open');
+          modal.setAttribute('aria-hidden', 'false');
+          document.body.classList.add('modal-open');
+          closeMenu();
+          modal.querySelector('[data-close-booking]')?.focus();
+        };
+
+        const closeBooking = () => {
+          if (!modal?.classList.contains('open')) return;
+          modal.classList.remove('open');
+          modal.setAttribute('aria-hidden', 'true');
+          document.body.classList.remove('modal-open');
+          lastFocus?.focus();
+        };
+
+        document.addEventListener('click', (event) => {
+          const target = event.target;
+          if (!(target instanceof Element)) return;
+
+          const book = target.closest('[data-book]');
+          if (book) {
+            event.preventDefault();
+            openBooking(book);
+            return;
+          }
+
+          if (target.closest('[data-booking-window]')) {
+            event.preventDefault();
+            const width = 480;
+            const height = Math.min(900, window.screen.availHeight - 40);
+            const left = window.screenX + Math.max(0, (window.outerWidth - width) / 2);
+            const top = window.screenY + Math.max(0, (window.outerHeight - height) / 2);
+            window.open(
+              bookingUrl,
+              'haleBooking',
+              `popup=yes,width=${width},height=${height},left=${left},top=${top}`
+            );
+            return;
+          }
+
+          if (target.closest('[data-close-booking]') || target === modal) closeBooking();
+          if (target.closest('#nav-links a')) closeMenu();
+        });
+
+        document.addEventListener('keydown', (event) => {
+          if (event.key === 'Escape') closeBooking();
+        });
+
+        frame?.addEventListener('load', () => {
+          if (frame.getAttribute('src')) frameWrap?.classList.add('is-loaded');
+        });
+      }
+
+      const reveals = document.querySelectorAll('.reveal:not(.visible)');
+      if (reveals.length && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          });
+        }, { threshold: 0.12, rootMargin: '0px 0px -32px 0px' });
+        reveals.forEach((el) => observer.observe(el));
+      } else {
+        reveals.forEach((el) => el.classList.add('visible'));
+      }
+    </script>
+  </body>
+</html>
