@@ -4,12 +4,12 @@ import PageHero from '../components/PageHero.astro';
 import VisitCta from '../components/VisitCta.astro';
 ---
 <BaseLayout
-  title="About"
-  description="Meet Alexandra Rincón, founder and advanced esthetician of HALE Advanced Aesthetics, a luxury corrective skincare studio in Summerlin, Las Vegas."
+  title="About HALE Advanced Aesthetics in Las Vegas, NV"
+  description="Meet Alexandra Rincón, founder and advanced esthetician behind HALE Advanced Aesthetics, a luxury corrective skincare studio and med spa in Las Vegas."
 >
   <PageHero
     eyebrow="The Studio"
-    subtitle="A luxury corrective skincare studio in Summerlin, built for clients who want science, care, and a plan that lasts."
+    subtitle="A luxury corrective skincare studio in Las Vegas, built for clients who want science, care, and a plan that lasts."
     image="/photos/hero-treatment.png"
     imageAlt="Treatment room at HALE Advanced Aesthetics"
   >
@@ -19,7 +19,10 @@ import VisitCta from '../components/VisitCta.astro';
   <section class="section">
     <div class="founder-section">
       <div class="founder-img-wrap reveal">
-        <img src="/photos/founder-alexandra.jpeg" alt="Alexandra Rincón — Founder and Advanced Esthetician" />
+        <picture style="display:contents">
+          <source type="image/webp" srcset="/photos/opt/founder-alexandra.webp" />
+          <img src="/photos/founder-alexandra.jpeg" alt="Alexandra Rincón — Founder and Advanced Esthetician" width="1302" height="2057" loading="lazy" decoding="async" />
+        </picture>
       </div>
       <div class="reveal">
         <p class="section-eyebrow">Meet the Founder</p>
@@ -63,15 +66,18 @@ import VisitCta from '../components/VisitCta.astro';
       <div class="reveal">
         <p class="section-eyebrow">The Studio</p>
         <h2 class="section-title">Summerlin, <em>by appointment</em></h2>
-        <p class="founder-bio">HALE Advanced Aesthetics is at 9691 Trailwood Drive, Unit 109, in Las Vegas. Hours are Monday through Saturday, 10AM to 6PM, and Sunday, 11AM to 5PM.</p>
+        <p class="founder-bio">HALE Advanced Aesthetics is at 9691 Trailwood Drive Ste 109, in Las Vegas. Hours are Monday through Friday, 9:30AM to 7PM, Saturday, 10:30AM to 6PM, and Sunday, 11AM to 5PM.</p>
         <p class="founder-bio" style="margin-top:14px;">A $20 deposit secures your appointment and is applied toward your service. Programs can be paid over time with Cherry, Klarna, or Afterpay.</p>
         <div class="hero-actions" style="margin-top:28px">
-          <a class="btn-primary" href="/contact">Contact the Studio</a>
-          <a class="btn-ghost" href="/service-areas">Service areas</a>
+          <a class="btn-primary" href="/contact/">Contact the Studio</a>
+          <a class="btn-ghost" href="/service-areas/">Service areas</a>
         </div>
       </div>
       <div class="founder-img-wrap reveal">
-        <img src="/photos/service-microcurrent.png" alt="Advanced facial treatment at the HALE studio" />
+        <picture style="display:contents">
+          <source type="image/webp" srcset="/photos/opt/service-microcurrent.webp" />
+          <img src="/photos/service-microcurrent.png" alt="Advanced facial treatment at the HALE studio" width="1105" height="1424" loading="lazy" decoding="async" />
+        </picture>
       </div>
     </div>
   </section>

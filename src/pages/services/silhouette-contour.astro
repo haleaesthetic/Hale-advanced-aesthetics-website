@@ -1,0 +1,304 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import Reviews from '../../components/Reviews.astro';
+import VisitCta from '../../components/VisitCta.astro';
+import ServiceRail from '../../components/ServiceRail.astro';
+import { addressLine1, addressLine2, hoursSunday, hoursWeek, mapEmbed, mapLink, phoneDisplay, phoneHref } from '../../data/site';
+import '../../styles/service-page.css';
+
+// Verified from src/content/services-body.html (#silhouette-contour)
+const includes = ['Body consultation', 'Ultrasonic cavitation', 'Targeted treatment areas', 'Contouring protocol', 'Post-treatment guidance'];
+const bestFor = ['Stubborn fat', 'Body contouring', 'Skin smoothing', 'No downtime'];
+
+const steps = [
+  { t: 'Body consultation', d: 'Your session starts with a consultation to understand your goals and the areas you want to focus on.' },
+  { t: 'Targeted treatment areas', d: 'Your esthetician identifies the specific areas to work on during your contouring session.' },
+  { t: 'Ultrasonic cavitation', d: 'Ultrasonic cavitation technology is applied as part of the non-invasive contouring protocol.' },
+  { t: 'Contouring protocol', d: 'The treatment follows a contouring protocol designed to smooth skin texture and refine the area.' },
+  { t: 'Post-treatment guidance', d: 'You finish with post-treatment guidance so you understand how to support your results.' },
+];
+
+const areas = [
+  { id: 'summerlin', name: 'Summerlin' },
+  { id: 'the-trails', name: 'The Trails' },
+  { id: 'downtown-summerlin', name: 'Downtown Summerlin' },
+  { id: 'the-lakes', name: 'The Lakes' },
+  { id: 'peccole-ranch', name: 'Peccole Ranch' },
+  { id: 'the-ridges', name: 'The Ridges' },
+  { id: 'centennial-hills', name: 'Centennial Hills' },
+  { id: 'spring-valley', name: 'Spring Valley' },
+  { id: 'summerlin-south', name: 'Summerlin South' },
+];
+
+const faqs = [
+  { q: 'What is Silhouette Contour?', a: 'It is a non-invasive body contouring treatment that uses ultrasonic cavitation technology to help break down stubborn fat cells, smooth skin texture, and improve body contour — with no downtime. Pricing starts at $150.' },
+  { q: 'What does the treatment include?', a: 'It includes a body consultation, ultrasonic cavitation on targeted areas, a contouring protocol, and post-treatment guidance — tailored to your goals.' },
+  { q: 'Is this a weight-loss treatment?', a: 'No. Silhouette Contour is a cosmetic body contouring treatment focused on stubborn areas and skin smoothing, not a weight-loss method or a substitute for a healthy lifestyle.' },
+  { q: 'Is there any downtime?', a: 'The treatment is non-invasive and designed with no downtime. Your esthetician will go over what to expect for you during your consultation.' },
+  { q: 'Who is it suitable for?', a: 'It is often chosen for stubborn areas and skin smoothing. Suitability depends on your goals and health, so a consultation is the right first step.' },
+  { q: 'Do I need a deposit to book?', a: 'A $20 deposit secures your appointment and is applied toward your service. Treatment programs can also be paid over time with Cherry, Klarna, or Afterpay.' },
+];
+---
+<BaseLayout
+  title="Silhouette Contour - HALE Advanced Aesthetics Med Spa"
+  description="Book Silhouette Contour at HALE Advanced Aesthetics - a non-invasive body contouring treatment using ultrasonic cavitation, with no needles or downtime."
+  schemaFaqs={faqs}
+>
+  <PageHero
+    eyebrow="Non-Invasive Body Contouring · Summerlin"
+    subtitle="A non-invasive Silhouette Contour treatment in Summerlin that uses ultrasonic cavitation to target stubborn areas, smooth skin, and refine body contour."
+    image="/photos/service-body-cavitation.jpeg"
+    imageAlt="Silhouette Contour body treatment in Summerlin, Las Vegas"
+  >
+    Silhouette <em>Contour</em>
+  </PageHero>
+
+  <nav class="section-nav" aria-label="On this page">
+    <a href="#overview">Overview</a>
+    <a href="#why">Why HALE</a>
+    <a href="#treatments">Treatments</a>
+    <a href="#process">Our Process</a>
+    <a href="#areas">Service Areas</a>
+    <a href="#faqs">FAQs</a>
+  </nav>
+
+  <section class="section svc-lead reveal">
+    <p class="service-price">Starting at $150</p>
+    <div class="service-best svc-lead-tags">
+      {bestFor.map((tag) => <span class="service-tag">{tag}</span>)}
+    </div>
+    <p class="svc-lead-text">Silhouette Contour is a non-invasive body contouring treatment that uses ultrasonic cavitation technology to help target stubborn fat cells, smooth skin texture, and refine body contour — with no downtime. Every session begins with a body consultation.</p>
+    <div class="hero-actions">
+      <button type="button" class="btn-primary" data-book>Book Your Treatment</button>
+      <a class="btn-ghost" href="/services/">View all treatments</a>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <section class="section" id="why">
+    <p class="section-eyebrow reveal">Why Choose HALE</p>
+    <h2 class="section-title reveal">Body contouring, <em>done thoughtfully</em></h2>
+    <p class="section-subtitle reveal">HALE Advanced Aesthetics is a luxury corrective skincare studio in Summerlin, led by founder and advanced esthetician Alexandra Rincón.</p>
+    <div class="credential-row">
+      <article class="credential reveal">
+        <p class="hero-info-label">Consultation first</p>
+        <p>Every session starts with a body consultation so the treatment focuses on realistic goals and the right areas for you.</p>
+      </article>
+      <article class="credential reveal">
+        <p class="hero-info-label">Non-invasive, no downtime</p>
+        <p>The treatment uses ultrasonic cavitation technology and is designed to be non-invasive with no downtime.</p>
+      </article>
+      <article class="credential reveal">
+        <p class="hero-info-label">Honest guidance</p>
+        <p>You leave with post-treatment guidance and a clear, realistic picture of what the treatment can and cannot do.</p>
+      </article>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <section class="section" id="overview">
+    <div class="founder-section">
+      <div class="founder-img-wrap reveal">
+        <picture style="display:contents">
+          <source type="image/webp" srcset="/photos/opt/service-body-cavitation.webp" />
+          <img src="/photos/service-body-cavitation.jpeg" alt="Silhouette Contour body treatment at the HALE studio in Summerlin" width="1320" height="721" loading="lazy" decoding="async" />
+        </picture>
+      </div>
+      <div class="reveal">
+        <p class="section-eyebrow">The Treatment</p>
+        <h2 class="section-title">Refining stubborn areas, <em>non-invasively</em></h2>
+        <p class="founder-bio">Silhouette Contour uses ultrasonic cavitation technology to help target stubborn fat cells, smooth skin texture, and improve body contour. It is a non-invasive treatment with no downtime, focused on specific areas rather than overall weight.</p>
+        <div class="service-includes" style="margin-top:22px">
+          <p class="service-includes-label">Includes</p>
+          <ul>
+            {includes.map((item) => <li>{item}</li>)}
+          </ul>
+        </div>
+        <div class="hero-actions" style="margin-top:24px">
+          <button type="button" class="btn-primary" data-book>Book Your Treatment</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <ServiceRail current="silhouette-contour" />
+
+  <div class="divider"></div>
+
+  <section class="section" id="non-invasive">
+    <p class="section-eyebrow reveal">What Makes It Different</p>
+    <h2 class="section-title reveal">How non-invasive contouring differs from the rest</h2>
+    <p class="section-subtitle reveal">It helps to understand where a non-invasive, no-downtime treatment fits — and where it does not.</p>
+    <div class="svc-compare reveal">
+      <div class="svc-col">
+        <h3>What it is not</h3>
+        <ul>
+          <li>Not a surgical or invasive procedure</li>
+          <li>Not a weight-loss treatment or diet replacement</li>
+          <li>Not a promise of specific, guaranteed results</li>
+        </ul>
+      </div>
+      <div class="svc-col is-highlight">
+        <h3>What Silhouette Contour is</h3>
+        <ul>
+          <li>A non-invasive treatment using ultrasonic cavitation</li>
+          <li>Focused on stubborn areas and skin smoothing</li>
+          <li>Designed with no downtime and a body consultation</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <Reviews />
+
+  <div class="divider"></div>
+
+  <section class="section" id="process">
+    <p class="section-eyebrow reveal">Our Process</p>
+    <h2 class="section-title reveal">What a Silhouette Contour session looks like</h2>
+    <p class="section-subtitle reveal">A clear, personalized sequence from consultation to post-treatment guidance — focused on your goals.</p>
+    <ol class="process-steps">
+      {steps.map((step, i) => (
+        <li class="process-step reveal">
+          <span class="process-num">{String(i + 1).padStart(2, '0')}</span>
+          <div>
+            <h3 class="process-step-title">{step.t}</h3>
+            <p>{step.d}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <div class="divider"></div>
+
+  <section class="section" id="understand">
+    <p class="section-eyebrow reveal">Set Realistic Expectations</p>
+    <h2 class="section-title reveal">What to understand before body contouring</h2>
+    <p class="section-subtitle reveal">A clear, honest picture helps you decide whether this treatment fits your goals.</p>
+    <div class="credential-row">
+      <article class="credential reveal">
+        <p class="hero-info-label">It is cosmetic, not medical</p>
+        <p>Silhouette Contour is a cosmetic contouring treatment focused on appearance, not a medical or weight-loss procedure.</p>
+      </article>
+      <article class="credential reveal">
+        <p class="hero-info-label">Results vary</p>
+        <p>Outcomes differ from person to person, so it is best to think in terms of gradual refinement rather than guarantees.</p>
+      </article>
+      <article class="credential reveal">
+        <p class="hero-info-label">Lifestyle supports it</p>
+        <p>A balanced lifestyle — hydration, movement, and healthy habits — tends to support the look you are working toward.</p>
+      </article>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <section class="section" id="suitability">
+    <div class="founder-section">
+      <div class="reveal">
+        <p class="section-eyebrow">Is It Right for You?</p>
+        <h2 class="section-title">Who Silhouette Contour <em>may suit</em></h2>
+        <p class="founder-bio">Silhouette Contour is often chosen by people who want to refine stubborn areas and smooth skin texture without a surgical option or downtime. It works best alongside a healthy lifestyle rather than in place of one.</p>
+        <p class="founder-bio" style="margin-top:14px;">Because suitability depends on your goals and your health, a consultation comes first. If you have any medical conditions, it is best to check with the appropriate qualified provider before booking.</p>
+        <div class="hero-actions" style="margin-top:28px">
+          <button type="button" class="btn-primary" data-book>Book Your Treatment</button>
+        </div>
+      </div>
+      <div class="founder-img-wrap reveal">
+        <picture style="display:contents">
+          <source type="image/webp" srcset="/photos/opt/relaxing-abdominal-spa-treatment.webp" />
+          <img src="/photos/relaxing-abdominal-spa-treatment.png" alt="Treatment session at the HALE studio in Summerlin" width="1536" height="1024" loading="lazy" decoding="async" />
+        </picture>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <section class="section" id="support">
+    <p class="section-eyebrow reveal">Supporting Your Results</p>
+    <h2 class="section-title reveal">Healthy habits that support your results</h2>
+    <div class="svc-panel reveal">
+      <p>A contouring treatment works best when it is supported by everyday habits. None of this is medical advice — just sensible ways to look after yourself:</p>
+      <ul class="svc-panel-list">
+        <li>Stay well hydrated</li>
+        <li>Keep moving and stay active</li>
+        <li>Eat in a way that supports your goals</li>
+        <li>Follow your post-treatment guidance</li>
+      </ul>
+      <p>Your esthetician will share post-treatment guidance after your session. For any health questions, the appropriate qualified provider is always the right person to ask.</p>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <section class="section" id="areas">
+    <p class="section-eyebrow reveal">Where Clients Visit From</p>
+    <h2 class="section-title reveal">Silhouette Contour in <em>Summerlin</em> & Las Vegas</h2>
+    <p class="section-subtitle reveal">Every session is performed at our Summerlin studio. Clients travel in from neighborhoods across the west valley.</p>
+    <div class="area-pills reveal">
+      {areas.map((area) => (
+        <a href={`/service-areas/#${area.id}`}>{area.name}</a>
+      ))}
+    </div>
+    <a href="/service-areas/" class="btn-ghost">Explore service areas</a>
+  </section>
+
+  <div class="divider"></div>
+
+  <section class="section" id="faqs">
+    <p class="section-eyebrow reveal">Questions</p>
+    <h2 class="section-title reveal">Silhouette Contour <em>FAQs</em></h2>
+    <div class="faq-list reveal">
+      {faqs.map((faq) => (
+        <details class="faq-item">
+          <summary>{faq.q}</summary>
+          <p>{faq.a}</p>
+        </details>
+      ))}
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <section class="section" id="location">
+    <div class="location-panel">
+      <div class="contact-panel">
+        <p class="section-eyebrow">Visit the Studio</p>
+        <h2 class="section-title">One studio in <em>Summerlin</em></h2>
+        <p class="section-subtitle">All Silhouette Contour sessions are performed at our Summerlin treatment room — we do not travel to your home.</p>
+        <ul class="contact-facts">
+          <li>
+            <span>Address</span>
+            <p><a href={mapLink} target="_blank" rel="noopener noreferrer">{addressLine1}<br />{addressLine2}</a></p>
+          </li>
+          <li>
+            <span>Hours</span>
+            <p>{hoursWeek}<br />{hoursSunday}</p>
+          </li>
+          <li>
+            <span>Phone</span>
+            <p><a href={phoneHref}>{phoneDisplay}</a></p>
+          </li>
+        </ul>
+        <div class="contact-actions-page">
+          <a class="btn-outline" href={mapLink} target="_blank" rel="noopener noreferrer">Get Directions</a>
+          <a class="btn-primary" href="/contact/">Contact</a>
+        </div>
+      </div>
+      <div class="map-frame">
+        <iframe title="Map to HALE Advanced Aesthetics in Summerlin" src={mapEmbed} loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+    </div>
+  </section>
+
+  <VisitCta />
+</BaseLayout>

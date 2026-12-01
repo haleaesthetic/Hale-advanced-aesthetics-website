@@ -1,0 +1,695 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import Reviews from '../../components/Reviews.astro';
+import VisitCta from '../../components/VisitCta.astro';
+import { addressLine1, addressLine2, hoursSunday, hoursWeek, mapEmbed, mapLink, phoneDisplay, phoneHref } from '../../data/site';
+
+// Verified from src/content/services-body.html (#signature-facial)
+const includes = [
+  'Skin consultation',
+  'Double cleanse',
+  'Dermaplaning',
+  'Customized facial',
+  'Customized exfoliation',
+  'Advanced hydration',
+  'LED therapy',
+];
+const bestFor = ['Dull skin', 'Dehydration', 'Maintenance', 'Rejuvenation'];
+
+// The customer journey, drawn only from the verified "Includes" sequence above.
+const steps = [
+  { t: 'Skin consultation', d: 'Every visit starts with a skin analysis so the facial is matched to what your skin actually needs that day.' },
+  { t: 'Double cleanse & dermaplaning', d: 'A thorough double cleanse followed by dermaplaning to remove buildup and leave the skin smooth and prepped.' },
+  { t: 'Customized facial & exfoliation', d: 'The core treatment and exfoliation are tailored to your skin — never a fixed, one-size-fits-all routine.' },
+  { t: 'Advanced hydration', d: 'Targeted hydration helps restore moisture, comfort, and a healthy-looking glow to the skin.' },
+  { t: 'LED therapy', d: 'The session finishes with LED therapy as part of your personalized treatment.' },
+];
+
+// Service-area anchors verified in src/pages/service-areas.astro
+const areas = [
+  { id: 'summerlin', name: 'Summerlin' },
+  { id: 'the-trails', name: 'The Trails' },
+  { id: 'downtown-summerlin', name: 'Downtown Summerlin' },
+  { id: 'the-lakes', name: 'The Lakes' },
+  { id: 'peccole-ranch', name: 'Peccole Ranch' },
+  { id: 'the-ridges', name: 'The Ridges' },
+  { id: 'centennial-hills', name: 'Centennial Hills' },
+  { id: 'spring-valley', name: 'Spring Valley' },
+  { id: 'summerlin-south', name: 'Summerlin South' },
+];
+
+// All nine treatments, verified from src/content/services-body.html.
+// The current service links to its own page; the other eight link to the
+// existing /services/ overview anchors (their dedicated pages do not exist yet).
+const treatments = [
+  { name: 'HALE Signature Facial', price: 'Starting at $195', img: '/photos/service-glow.png', webp: '/photos/opt/service-glow.webp', w: 1536, h: 1024, href: '/services/signature-facial/', current: true },
+  { name: 'HALE Acne Treatment', price: 'Starting at $225', img: '/photos/service-acne.png', webp: '/photos/opt/service-acne.webp', w: 1536, h: 1024, href: '/services/acne-treatment/' },
+  { name: 'HALE Age-Defying Facial', price: 'Starting at $245', img: '/photos/service-age-defying.png', webp: '/photos/opt/service-age-defying.webp', w: 1105, h: 1424, href: '/services/age-defying/' },
+  { name: 'Advanced Microneedling', price: 'Starting at $399', img: '/photos/service-microneedling.png', webp: '/photos/opt/service-microneedling.webp', w: 1402, h: 1122, href: '/services/microneedling/' },
+  { name: 'Procell Microchanneling', price: 'Starting at $450', img: '/photos/service-procell.jpeg', webp: '/photos/opt/service-procell.webp', w: 1099, h: 851, href: '/services/microchanneling/' },
+  { name: 'Advanced Chemical Peel', price: 'Starting at $225', img: '/photos/service-chemical-peel.png', webp: '/photos/opt/service-chemical-peel.webp', w: 1536, h: 1024, href: '/services/chemical-peel/' },
+  { name: "Men's Corrective Facial", price: '60 min · $189', img: '/photos/service-mens.png', webp: '/photos/opt/service-mens.webp', w: 1402, h: 1122, href: '/services/mens-facial/' },
+  { name: 'Back Clarifying Treatment', price: '60 min · $199', img: '/photos/service-back.png', webp: '/photos/opt/service-back.webp', w: 1402, h: 1122, href: '/services/back-treatment/' },
+  { name: 'Silhouette Contour', price: 'Starting at $150', img: '/photos/service-body-cavitation.jpeg', webp: '/photos/opt/service-body-cavitation.webp', w: 1320, h: 721, href: '/services/silhouette-contour/' },
+  { name: 'KP Skin Treatment', price: 'By consultation', img: '/photos/relaxing-spa-arm-treatment.png', webp: '/photos/opt/relaxing-spa-arm-treatment.webp', w: 1536, h: 1024, href: '/services/kp-skin-treatment/' },
+  { name: 'Rosacea Skin Care', price: 'By consultation', img: '/photos/soothing-green-facial-mask-treatment.png', webp: '/photos/opt/soothing-green-facial-mask-treatment.webp', w: 1536, h: 1024, href: '/services/rosacea-skin-care/' },
+];
+
+const faqs = [
+  {
+    q: 'What is the HALE Signature Facial?',
+    a: 'It is a personalized luxury facial designed to improve hydration, glow, skin texture, and overall skin health using advanced corrective skincare techniques. Pricing starts at $195.',
+  },
+  {
+    q: 'What does the Signature Facial include?',
+    a: 'Your facial includes a skin consultation, double cleanse, dermaplaning, a customized facial and exfoliation, advanced hydration, and LED therapy — each tailored to your skin.',
+  },
+  {
+    q: 'Who is the Signature Facial best for?',
+    a: 'It is a good fit for dull or dehydrated skin, ongoing maintenance, and general rejuvenation. During your consultation we confirm whether it is the right starting point for your goals.',
+  },
+  {
+    q: 'Is there a first-time offer?',
+    a: 'Yes. First-time clients can start with the $89 HALE Introductory Facial, a personalized introductory treatment designed to cleanse, hydrate, and refresh while we evaluate your skin.',
+  },
+  {
+    q: 'Do I need to pay a deposit to book?',
+    a: 'A $20 deposit secures your appointment and is applied toward your service. Programs can also be paid over time with Cherry, Klarna, or Afterpay.',
+  },
+  {
+    q: 'Where do Signature Facials take place?',
+    a: 'All treatments are performed at the HALE studio in Summerlin, at 9691 Trailwood Drive Ste 109, Las Vegas. Clients visit from across the west valley.',
+  },
+  {
+    q: 'Is the Signature Facial good for dry or dehydrated skin?',
+    a: 'Yes — hydration is a core focus, and the facial includes advanced hydration customized to dry or dehydrated skin. It is a cosmetic facial that supports comfortable, hydrated-looking skin rather than a medical treatment for a skin condition.',
+  },
+];
+---
+<BaseLayout
+  title="Signature Facial - HALE Advanced Aesthetics Med Spa"
+  description="Book a personalized Signature Facial at HALE Advanced Aesthetics - a custom facial that cleanses, exfoliates, and restores hydration, glow, and texture."
+  schemaFaqs={faqs}
+>
+  <PageHero
+    eyebrow="Luxury Corrective Skincare · Summerlin"
+    subtitle="A personalized Signature Facial in Summerlin that deeply cleanses, exfoliates, and hydrates your skin to restore healthy glow, texture, and lasting radiance."
+    image="/photos/service-glow.png"
+    imageAlt="HALE Signature Facial treatment in Summerlin, Las Vegas"
+  >
+    Signature <em>Facial</em>
+  </PageHero>
+
+  <nav class="section-nav" aria-label="On this page">
+    <a href="#overview">Overview</a>
+    <a href="#why">Why HALE</a>
+    <a href="#treatments">Treatments</a>
+    <a href="#process">Our Process</a>
+    <a href="#areas">Service Areas</a>
+    <a href="#faqs">FAQs</a>
+  </nav>
+
+  <!-- Lead / primary booking CTA -->
+  <section class="section svc-lead reveal">
+    <p class="service-price">Starting at $195</p>
+    <div class="service-best svc-lead-tags">
+      {bestFor.map((tag) => <span class="service-tag">{tag}</span>)}
+    </div>
+    <p class="svc-lead-text">The HALE Signature Facial is a personalized luxury facial focused on hydration, glow, skin texture, and overall skin health. Every visit is built around a skin analysis rather than a fixed menu, so the treatment reflects your skin on the day you come in.</p>
+    <div class="hero-actions">
+      <button type="button" class="btn-primary" data-book>Book Your Facial</button>
+      <a class="btn-ghost" href="/services/">View all treatments</a>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- Why choose HALE -->
+  <section class="section" id="why">
+    <p class="section-eyebrow reveal">Why Choose HALE</p>
+    <h2 class="section-title reveal">Corrective skincare, <em>not a quick fix</em></h2>
+    <p class="section-subtitle reveal">HALE Advanced Aesthetics is a luxury corrective skincare studio and facial spa in Summerlin, led by founder and advanced esthetician Alexandra Rincón.</p>
+    <div class="credential-row">
+      <article class="credential reveal">
+        <p class="hero-info-label">Personalized plan</p>
+        <p>Every client receives a skin analysis, a customized treatment plan, and ongoing education — the facial is chosen for a result, not upsold from a menu.</p>
+      </article>
+      <article class="credential reveal">
+        <p class="hero-info-label">Advanced expertise</p>
+        <p>Treatments are performed by an advanced esthetician and certified Face Reality Acne Specialist trained in corrective skincare protocols.</p>
+      </article>
+      <article class="credential reveal">
+        <p class="hero-info-label">Homecare that lasts</p>
+        <p>Lasting results come from professional care plus the right homecare strategy, so you leave with guidance for the skin between visits.</p>
+      </article>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- Overview -->
+  <section class="section" id="overview">
+    <div class="founder-section">
+      <div class="founder-img-wrap reveal">
+        <picture style="display:contents">
+          <source type="image/webp" srcset="/photos/opt/service-glow.webp" />
+          <img src="/photos/service-glow.png" alt="Signature Facial session at the HALE studio in Summerlin" width="1536" height="1024" loading="lazy" decoding="async" />
+        </picture>
+      </div>
+      <div class="reveal">
+        <p class="section-eyebrow">The Treatment</p>
+        <h2 class="section-title">A facial built <em>around your skin</em></h2>
+        <p class="founder-bio">The Signature Facial is designed to improve hydration, glow, skin texture, and overall skin health. Rather than following a single fixed routine, your esthetician adjusts the treatment to your skin after a consultation — which is why it suits dull, dry, or dehydrated skin, regular maintenance, and general rejuvenation.</p>
+        <div class="service-includes" style="margin-top:22px">
+          <p class="service-includes-label">Includes</p>
+          <ul>
+            {includes.map((item) => <li>{item}</li>)}
+          </ul>
+        </div>
+        <div class="hero-actions" style="margin-top:24px">
+          <button type="button" class="btn-primary" data-book>Book Your Facial</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- Our Treatments rail -->
+  <section class="section" id="treatments">
+    <div class="svc-rail-head reveal">
+      <div class="svc-rail-head-text">
+        <p class="section-eyebrow">Explore More</p>
+        <h2 class="section-title">Our <em>Treatments</em></h2>
+        <p class="section-subtitle">The Signature Facial is one of the treatments at HALE. Browse the full menu to find the right starting point for your skin.</p>
+      </div>
+      <div class="svc-rail-nav">
+        <button type="button" class="svc-rail-btn" data-rail-prev aria-label="Scroll to previous treatments">‹</button>
+        <button type="button" class="svc-rail-btn" data-rail-next aria-label="Scroll to next treatments">›</button>
+      </div>
+    </div>
+    <div class="svc-rail reveal" id="svc-rail" role="list">
+      {treatments.map((t) => (
+        <a class:list={['svc-rail-card', { 'is-current': t.current }]} role="listitem" href={t.href} aria-current={t.current ? 'page' : undefined}>
+          <picture style="display:contents">
+            <source type="image/webp" srcset={t.webp} />
+            <img src={t.img} alt={t.name} width={t.w} height={t.h} loading="lazy" decoding="async" />
+          </picture>
+          <div class="svc-rail-body">
+            {t.current && <span class="svc-rail-current">You're here</span>}
+            <h3>{t.name}</h3>
+            <p>{t.price}</p>
+          </div>
+        </a>
+      ))}
+    </div>
+    <div class="svc-rail-more reveal">
+      <a class="btn-primary" href="/services/">View all services</a>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- SEO section 1 — comparison layout -->
+  <section class="section" id="personalized">
+    <p class="section-eyebrow reveal">What Makes It Different</p>
+    <h2 class="section-title reveal">Why a personalized facial beats a generic one</h2>
+    <p class="section-subtitle reveal">Skin changes with the season, your routine, and your stress — a fixed facial cannot keep up with it.</p>
+    <div class="svc-compare reveal">
+      <div class="svc-col">
+        <h3>A generic facial</h3>
+        <ul>
+          <li>The same steps applied to every face</li>
+          <li>A fixed routine that ignores today's skin</li>
+          <li>Often leaves little more than a short-lived glow</li>
+        </ul>
+      </div>
+      <div class="svc-col is-highlight">
+        <h3>A HALE Signature Facial</h3>
+        <ul>
+          <li>Begins with a skin analysis at every visit</li>
+          <li>Cleanse, exfoliation, and hydration matched to your skin that day</li>
+          <li>Paired with homecare guidance so results last beyond the appointment</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- Reviews (reused existing verified review content) -->
+  <Reviews />
+
+  <div class="divider"></div>
+
+  <!-- Our process (second half) -->
+  <section class="section" id="process">
+    <p class="section-eyebrow reveal">Our Process</p>
+    <h2 class="section-title reveal">What a Signature Facial visit looks like</h2>
+    <p class="section-subtitle reveal">A clear, personalized sequence from consultation to the finishing step — adjusted to your skin throughout.</p>
+    <ol class="process-steps">
+      {steps.map((step, i) => (
+        <li class="process-step reveal">
+          <span class="process-num">{String(i + 1).padStart(2, '0')}</span>
+          <div>
+            <h3 class="process-step-title">{step.t}</h3>
+            <p>{step.d}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- SEO section 2 — informational cards -->
+  <section class="section" id="prepare">
+    <p class="section-eyebrow reveal">Before You Come In</p>
+    <h2 class="section-title reveal">How to prepare for your first facial visit</h2>
+    <p class="section-subtitle reveal">You do not need to do much — a few simple habits help your esthetician start with a clear picture of your skin.</p>
+    <div class="credential-row">
+      <article class="credential reveal">
+        <p class="hero-info-label">Come with clean skin</p>
+        <p>Arrive with a clean face and little or no makeup so the consultation and skin analysis are easier and more accurate.</p>
+      </article>
+      <article class="credential reveal">
+        <p class="hero-info-label">Flag your actives</p>
+        <p>If you use strong actives at home — prescription treatments or aggressive exfoliants — mention them when you book so the plan can be adjusted.</p>
+      </article>
+      <article class="credential reveal">
+        <p class="hero-info-label">Bring your questions</p>
+        <p>The consultation at the start of your visit is the moment to raise your skin goals and anything you want to understand.</p>
+      </article>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- SEO section 3 — split image and text -->
+  <section class="section" id="frequency">
+    <div class="founder-section">
+      <div class="reveal">
+        <p class="section-eyebrow">Planning Ahead</p>
+        <h2 class="section-title">How often you might <em>schedule a facial</em></h2>
+        <p class="founder-bio">There is no single right answer — the right cadence depends on your skin, your goals, and whether you are maintaining results or working toward a specific change. Skin renews gradually, so consistency usually matters more than any one appointment.</p>
+        <p class="founder-bio" style="margin-top:14px;">At HALE, the facial is part of a personalized plan rather than a standalone event. During your consultation your esthetician can suggest a rhythm that fits your skin and lifestyle, and adjust it as your skin responds over time.</p>
+        <div class="hero-actions" style="margin-top:28px">
+          <button type="button" class="btn-primary" data-book>Book Your Facial</button>
+        </div>
+      </div>
+      <div class="founder-img-wrap reveal">
+        <picture style="display:contents">
+          <source type="image/webp" srcset="/photos/opt/serene-foaming-facial-treatment.webp" />
+          <img src="/photos/serene-foaming-facial-treatment.png" alt="Facial treatment in progress at the HALE studio in Summerlin" width="1536" height="1024" loading="lazy" decoding="async" />
+        </picture>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- SEO section 4 — highlighted information panel -->
+  <section class="section" id="homecare">
+    <p class="section-eyebrow reveal">Between Appointments</p>
+    <h2 class="section-title reveal">Caring for your skin between facial visits</h2>
+    <div class="svc-panel reveal">
+      <p>Most of your skin's progress happens at home, between appointments. A consistent, gentle routine helps protect the results of a professional facial — and a few essentials do most of the work:</p>
+      <ul class="svc-panel-list">
+        <li>Cleanse gently, morning and night</li>
+        <li>Keep skin hydrated</li>
+        <li>Wear daily sun protection</li>
+        <li>Stay consistent over time</li>
+      </ul>
+      <p>HALE treats homecare as part of the plan, not an afterthought. Because the right products depend on your skin, your esthetician can guide which steps to keep simple and which to prioritize, so your routine supports the work done in the treatment room.</p>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- Service areas -->
+  <section class="section" id="areas">
+    <p class="section-eyebrow reveal">Where Clients Visit From</p>
+    <h2 class="section-title reveal">Signature Facials in <em>Summerlin</em> & Las Vegas</h2>
+    <p class="section-subtitle reveal">Every facial is performed at our Summerlin studio. Clients travel in from neighborhoods across the west valley.</p>
+    <div class="area-pills reveal">
+      {areas.map((area) => (
+        <a href={`/service-areas/#${area.id}`}>{area.name}</a>
+      ))}
+    </div>
+    <a href="/service-areas/" class="btn-ghost">Explore service areas</a>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- FAQs -->
+  <section class="section" id="faqs">
+    <p class="section-eyebrow reveal">Questions</p>
+    <h2 class="section-title reveal">Signature Facial <em>FAQs</em></h2>
+    <div class="faq-list reveal">
+      {faqs.map((faq) => (
+        <details class="faq-item">
+          <summary>{faq.q}</summary>
+          <p>{faq.a}</p>
+        </details>
+      ))}
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- Location / map (reused verified business map) -->
+  <section class="section" id="location">
+    <div class="location-panel">
+      <div class="contact-panel">
+        <p class="section-eyebrow">Visit the Studio</p>
+        <h2 class="section-title">One studio in <em>Summerlin</em></h2>
+        <p class="section-subtitle">All Signature Facials are performed at our Summerlin treatment room — we do not travel to your home.</p>
+        <ul class="contact-facts">
+          <li>
+            <span>Address</span>
+            <p><a href={mapLink} target="_blank" rel="noopener noreferrer">{addressLine1}<br />{addressLine2}</a></p>
+          </li>
+          <li>
+            <span>Hours</span>
+            <p>{hoursWeek}<br />{hoursSunday}</p>
+          </li>
+          <li>
+            <span>Phone</span>
+            <p><a href={phoneHref}>{phoneDisplay}</a></p>
+          </li>
+        </ul>
+        <div class="contact-actions-page">
+          <a class="btn-outline" href={mapLink} target="_blank" rel="noopener noreferrer">Get Directions</a>
+          <a class="btn-primary" href="/contact/">Contact</a>
+        </div>
+      </div>
+      <div class="map-frame">
+        <iframe title="Map to HALE Advanced Aesthetics in Summerlin" src={mapEmbed} loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+    </div>
+  </section>
+
+  <VisitCta />
+</BaseLayout>
+
+<style>
+  /* Page-scoped only — reuses existing design tokens, adds no global rules. */
+  .svc-lead {
+    max-width: 820px;
+    margin-left: auto;
+    margin-right: auto;
+    text-align: center;
+  }
+  .svc-lead-tags { justify-content: center; margin: 14px 0 20px; }
+  .svc-lead-text {
+    font-size: 0.95rem;
+    color: var(--text-mid);
+    line-height: 1.75;
+    max-width: 640px;
+    margin: 0 auto 28px;
+  }
+  .svc-lead .hero-actions { justify-content: center; }
+
+  /* SEO 1 — comparison columns */
+  .svc-compare {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+    margin-top: 8px;
+  }
+  .svc-col {
+    background: rgba(250, 246, 239, 0.72);
+    border: 1px solid rgba(255, 255, 255, 0.7);
+    border-radius: 16px;
+    padding: 26px 24px;
+    box-shadow: var(--shadow);
+  }
+  .svc-col.is-highlight {
+    background: rgba(160, 114, 74, 0.06);
+    border-color: var(--line);
+  }
+  .svc-col h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 400;
+    font-size: 1.5rem;
+    color: var(--text-dark);
+    margin-bottom: 16px;
+  }
+  .svc-col.is-highlight h3 { color: var(--caramel-dark); }
+  .svc-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .svc-col li {
+    font-size: 0.9rem;
+    color: var(--text-mid);
+    line-height: 1.6;
+    padding-left: 18px;
+    position: relative;
+  }
+  .svc-col li::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0.55em;
+    width: 5px; height: 5px;
+    border-radius: 50%;
+    background: var(--caramel-soft);
+  }
+
+  /* SEO 4 — highlighted information panel */
+  .svc-panel {
+    max-width: 900px;
+    background: rgba(160, 114, 74, 0.06);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 36px;
+    box-shadow: var(--shadow);
+  }
+  .svc-panel p {
+    font-size: 0.95rem;
+    color: var(--text-mid);
+    line-height: 1.8;
+    margin-bottom: 16px;
+  }
+  .svc-panel p:last-child { margin-bottom: 0; }
+  .svc-panel-list {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px 24px;
+    margin: 18px 0 22px;
+  }
+  .svc-panel-list li {
+    font-size: 0.9rem;
+    color: var(--text-dark);
+    padding-left: 18px;
+    position: relative;
+  }
+  .svc-panel-list li::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0.5em;
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--caramel);
+  }
+
+  /* Our Treatments — horizontal services rail */
+  /* Header row: heading text on the left, scroll buttons opposite on the right */
+  .svc-rail-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 24px;
+    margin-bottom: 36px;
+  }
+  .svc-rail-head-text { max-width: 640px; }
+  .svc-rail-head-text .section-subtitle { margin-bottom: 0; }
+  .svc-rail-nav {
+    display: flex;
+    gap: 10px;
+    flex-shrink: 0;
+  }
+  .svc-rail-more {
+    display: flex;
+    justify-content: flex-start;
+    margin-top: 28px;
+  }
+  .svc-rail-btn {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 1px solid var(--line);
+    background: var(--warm-white);
+    color: var(--caramel-dark);
+    font-size: 1.4rem;
+    line-height: 1;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: var(--shadow);
+    transition: background 0.2s var(--ease), opacity 0.2s var(--ease);
+  }
+  .svc-rail-btn:hover { background: rgba(160, 114, 74, 0.08); }
+  .svc-rail-btn:disabled { opacity: 0.35; cursor: default; }
+  .svc-rail {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(230px, 1fr);
+    gap: 18px;
+    overflow-x: auto;
+    padding: 4px;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  .svc-rail::-webkit-scrollbar { display: none; }
+  .svc-rail-card {
+    scroll-snap-align: start;
+    text-decoration: none;
+    background: var(--warm-white);
+    border: 1px solid rgba(255, 255, 255, 0.7);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.4s var(--ease), box-shadow 0.4s var(--ease);
+  }
+  .svc-rail-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-hover); }
+  .svc-rail-card img { width: 100%; height: 160px; object-fit: cover; display: block; }
+  .svc-rail-card.is-current { border-color: var(--caramel-soft); }
+  .svc-rail-body { padding: 16px 18px 20px; }
+  .svc-rail-current {
+    display: inline-block;
+    font-size: 0.56rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--caramel);
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+  .svc-rail-body h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 400;
+    font-size: 1.35rem;
+    color: var(--text-dark);
+    line-height: 1.2;
+    margin-bottom: 6px;
+  }
+  .svc-rail-body p {
+    font-size: 0.78rem;
+    letter-spacing: 0.04em;
+    color: var(--caramel-dark);
+  }
+
+  /* Numbered process steps — styled to match existing .credential cards */
+  .process-steps {
+    list-style: none;
+    display: grid;
+    gap: 16px;
+    margin-top: 8px;
+  }
+  .process-step {
+    display: flex;
+    gap: 18px;
+    align-items: flex-start;
+    background: rgba(250, 246, 239, 0.72);
+    border: 1px solid rgba(255, 255, 255, 0.7);
+    border-radius: 16px;
+    padding: 22px 24px;
+    box-shadow: var(--shadow);
+  }
+  .process-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.7rem;
+    font-weight: 400;
+    color: var(--caramel);
+    line-height: 1;
+    min-width: 42px;
+  }
+  .process-step-title {
+    font-family: 'Jost', sans-serif;
+    font-size: 0.92rem;
+    font-weight: 500;
+    color: var(--text-dark);
+    margin-bottom: 6px;
+  }
+  .process-step p { font-size: 0.88rem; color: var(--text-mid); line-height: 1.6; }
+
+  /* FAQ — accessible native disclosure, no JS */
+  .faq-list {
+    max-width: 760px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .faq-item {
+    background: rgba(250, 246, 239, 0.72);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 4px 22px;
+    box-shadow: var(--shadow);
+  }
+  .faq-item summary {
+    cursor: pointer;
+    list-style: none;
+    padding: 18px 0;
+    font-family: 'Jost', sans-serif;
+    font-size: 0.92rem;
+    font-weight: 500;
+    color: var(--text-dark);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+  }
+  .faq-item summary::-webkit-details-marker { display: none; }
+  .faq-item summary::after {
+    content: '+';
+    color: var(--caramel);
+    font-size: 1.3rem;
+    line-height: 1;
+    transition: transform 0.2s var(--ease);
+  }
+  .faq-item[open] summary::after { transform: rotate(45deg); }
+  .faq-item p {
+    font-size: 0.9rem;
+    color: var(--text-mid);
+    line-height: 1.75;
+    padding: 0 0 20px;
+    margin: 0;
+  }
+
+  @media (max-width: 768px) {
+    .process-step { padding: 20px; gap: 14px; }
+    .svc-compare { grid-template-columns: 1fr; }
+    .svc-panel { padding: 28px 22px; }
+    .svc-panel-list { grid-template-columns: 1fr; }
+    .svc-rail { grid-auto-columns: minmax(200px, 78%); }
+    .svc-rail-head { gap: 16px; margin-bottom: 26px; }
+  }
+</style>
+
+<script>
+  // Prev/next controls for the treatments rail (scrollbar is hidden via CSS).
+  const rail = document.getElementById('svc-rail');
+  if (rail) {
+    const prev = document.querySelector('[data-rail-prev]');
+    const next = document.querySelector('[data-rail-next]');
+    const step = () => {
+      const card = rail.querySelector('.svc-rail-card');
+      return card ? card.getBoundingClientRect().width + 18 : rail.clientWidth * 0.8;
+    };
+    prev?.addEventListener('click', () => rail.scrollBy({ left: -step(), behavior: 'smooth' }));
+    next?.addEventListener('click', () => rail.scrollBy({ left: step(), behavior: 'smooth' }));
+    const update = () => {
+      const max = rail.scrollWidth - rail.clientWidth - 1;
+      prev?.toggleAttribute('disabled', rail.scrollLeft <= 0);
+      next?.toggleAttribute('disabled', rail.scrollLeft >= max);
+    };
+    rail.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    update();
+  }
+</script>

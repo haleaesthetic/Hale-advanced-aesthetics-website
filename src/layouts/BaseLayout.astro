@@ -5,14 +5,28 @@ import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
 import BookingModal from '../components/BookingModal.astro';
 import { bookingUrl } from '../data/site';
+import { pageSchema, ogImagePath } from '../lib/schema';
 
 interface Props {
   title: string;
   description: string;
+  indexable?: boolean;
+  schemaFaqs?: { q: string; a: string }[];
+  schemaName?: string;
 }
 
-const { title, description } = Astro.props;
-const fullTitle = title.startsWith('HALE') ? title : `${title} | HALE Advanced Aesthetics`;
+const { title, description, indexable = true, schemaFaqs, schemaName } = Astro.props;
+// Each page supplies a complete, self-contained title (45–55 chars). No auto-append.
+const fullTitle = title;
+
+// Absolute, trailing-slash canonical for this page (matches the sitemap's directory URLs).
+const canonicalURL = indexable
+  ? new URL(Astro.url.pathname.replace(/\/+$/, '') + '/', Astro.site)
+  : undefined;
+const ogImage = new URL(ogImagePath(Astro.url.pathname), Astro.site);
+
+// Page-specific JSON-LD (see src/lib/schema.ts). Returns [] for non-eligible pages.
+const schemaEntities = pageSchema(Astro.url.pathname, { faqs: schemaFaqs, name: schemaName });
 ---
 <!doctype html>
 <html lang="en">
@@ -21,10 +35,34 @@ const fullTitle = title.startsWith('HALE') ? title : `${title} | HALE Advanced A
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
+    {canonicalURL && <link rel="canonical" href={canonicalURL.href} />}
+
+    <!-- Open Graph -->
+    <meta property="og:site_name" content="HALE Advanced Aesthetics" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    {canonicalURL && <meta property="og:url" content={canonicalURL.href} />}
+    <meta property="og:image" content={ogImage.href} />
+    <meta property="og:image:alt" content="HALE Advanced Aesthetics" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage.href} />
+
     <link rel="icon" type="image/png" href="/photos/logo.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet" />
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap" media="print" onload="this.media='all'" />
+    <noscript>
+      <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap" />
+    </noscript>
+    {schemaEntities.map((entity) => (
+      <script type="application/ld+json" set:html={JSON.stringify(entity).replace(/</g, '\\u003c')} />
+    ))}
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>

@@ -2,7 +2,9 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
 import VisitCta from '../components/VisitCta.astro';
+import ServiceRail from '../components/ServiceRail.astro';
 import { addressLine1, addressLine2, hoursSunday, hoursWeek, mapEmbed, mapLink, phoneDisplay, phoneHref } from '../data/site';
+import '../styles/service-page.css';
 
 const areas = [
   { id: 'summerlin', name: 'Summerlin', image: '/photos/hero-treatment.png', text: 'Our home. The studio is in Summerlin, and most clients come from villages across the community.' },
@@ -15,10 +17,27 @@ const areas = [
   { id: 'spring-valley', name: 'Spring Valley', image: '/photos/service-chemical-peel.png', text: 'Spring Valley clients head up to Summerlin when they want a personalized plan instead of a one-time facial.' },
   { id: 'summerlin-south', name: 'Summerlin South', image: '/photos/service-peel.png', text: 'From the southern villages of Summerlin, the studio is a direct visit for treatments scheduled around real life.' },
 ];
+
+// Intrinsic (original) dimensions for layout stability; WebP variant derived from the same basename.
+const dims: Record<string, [number, number]> = {
+  'hero-treatment': [1023, 1537],
+  'service-glow': [1536, 1024],
+  'service-age-defying': [1105, 1424],
+  'before-after-glow': [3908, 3512],
+  'service-mens': [1402, 1122],
+  'service-microcurrent': [1105, 1424],
+  'service-acne': [1536, 1024],
+  'service-chemical-peel': [1536, 1024],
+  'service-peel': [1536, 1024],
+};
+const optFor = (src: string) => {
+  const base = src.split('/').pop()!.replace(/\.(png|jpe?g)$/i, '');
+  return { webp: `/photos/opt/${base}.webp`, w: dims[base]?.[0], h: dims[base]?.[1] };
+};
 ---
 <BaseLayout
-  title="Service Areas"
-  description="HALE Advanced Aesthetics welcomes clients at our Summerlin studio from The Trails, Downtown Summerlin, The Lakes, The Ridges, Centennial Hills, and across Las Vegas."
+  title="Service Areas - Summerlin & the Las Vegas Valley"
+  description="HALE Advanced Aesthetics welcomes clients to our Summerlin studio from The Trails, Downtown Summerlin, Centennial Hills, and across the Las Vegas valley."
 >
   <PageHero
     eyebrow="Summerlin Studio"
@@ -51,7 +70,7 @@ const areas = [
         </ul>
         <div class="contact-actions-page">
           <a class="btn-outline" href={mapLink} target="_blank" rel="noopener noreferrer">Get Directions</a>
-          <a class="btn-primary" href="/contact">Contact</a>
+          <a class="btn-primary" href="/contact/">Contact</a>
         </div>
       </div>
       <div class="map-frame">
@@ -62,7 +81,10 @@ const areas = [
     <div class="areas-grid">
       {areas.map((area) => (
         <article class="area-card reveal" id={area.id}>
-          <img src={area.image} alt="" />
+          <picture style="display:contents">
+            <source type="image/webp" srcset={optFor(area.image).webp} />
+            <img src={area.image} alt="" width={optFor(area.image).w} height={optFor(area.image).h} loading="lazy" decoding="async" />
+          </picture>
           <div class="area-card-body">
             <h3>{area.name}</h3>
             <p>{area.text}</p>
@@ -71,6 +93,28 @@ const areas = [
       ))}
     </div>
   </section>
+
+  <div class="divider"></div>
+
+  <section class="section">
+    <p class="section-eyebrow reveal">Explore by Area</p>
+    <h2 class="section-title reveal">Our <em>Service-Area Pages</em></h2>
+    <p class="section-subtitle reveal">Browse a dedicated page for each community we serve from our Summerlin studio, across the Las Vegas valley.</p>
+    <div class="area-pills reveal">
+      {[
+        ['summerlin', 'Summerlin'], ['summerlin-south', 'Summerlin South'], ['downtown-summerlin', 'Downtown Summerlin'],
+        ['the-trails', 'The Trails'], ['the-lakes', 'The Lakes'], ['the-ridges', 'The Ridges'],
+        ['peccole-ranch', 'Peccole Ranch'], ['centennial-hills', 'Centennial Hills'], ['spring-valley', 'Spring Valley'],
+        ['lone-mountain', 'Lone Mountain'], ['providence', 'Providence'], ['skye-canyon', 'Skye Canyon'],
+        ['blue-diamond', 'Blue Diamond'], ['north-las-vegas', 'North Las Vegas'], ['downtown-las-vegas', 'Downtown Las Vegas'],
+      ].map(([slug, name]) => (<a href={`/service-areas/${slug}/`}>{name}</a>))}
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- Our services (same services section as the individual location pages) -->
+  <ServiceRail current="" />
 
   <VisitCta />
 </BaseLayout>

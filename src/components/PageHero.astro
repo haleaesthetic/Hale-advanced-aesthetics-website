@@ -7,11 +7,17 @@ interface Props {
 }
 
 const { eyebrow, subtitle = '', image, imageAlt = '' } = Astro.props;
+const webp = image
+  ? '/photos/opt/' + image.split('/').pop().replace(/\.(png|jpe?g)$/i, '') + '.webp'
+  : undefined;
 ---
 <section class:list={['page-hero', { 'page-hero-plain': !image }]}>
   {image && (
     <div class="page-hero-media">
-      <img src={image} alt={imageAlt} />
+      <picture>
+        <source type="image/webp" srcset={webp} />
+        <img src={image} alt={imageAlt} fetchpriority="high" decoding="async" />
+      </picture>
     </div>
   )}
   <div class="page-hero-content reveal visible">

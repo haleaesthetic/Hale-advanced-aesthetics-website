@@ -1,0 +1,304 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import Reviews from '../../components/Reviews.astro';
+import VisitCta from '../../components/VisitCta.astro';
+import ServiceRail from '../../components/ServiceRail.astro';
+import { addressLine1, addressLine2, hoursSunday, hoursWeek, mapEmbed, mapLink, phoneDisplay, phoneHref } from '../../data/site';
+import '../../styles/service-page.css';
+
+// Verified from src/content/services-body.html (#acne-treatment)
+const includes = ['Skin analysis', 'Acne protocol', 'Deep cleansing', 'Corrective exfoliation', 'Extractions', 'LED therapy'];
+const bestFor = ['Acne-prone', 'Congestion', 'Oily skin', 'Acne marks'];
+
+const steps = [
+  { t: 'Skin analysis', d: 'Each visit starts with an analysis of your breakouts and skin so the protocol fits what your skin needs that day.' },
+  { t: 'Acne protocol & deep cleansing', d: 'A corrective acne protocol with thorough deep cleansing to clear away buildup and prepare the skin.' },
+  { t: 'Corrective exfoliation', d: 'Targeted exfoliation to help loosen congestion and encourage clearer, smoother skin.' },
+  { t: 'Extractions', d: 'Careful extractions to clear congested pores where appropriate for your skin.' },
+  { t: 'LED therapy', d: 'The session finishes with LED therapy as part of your personalized treatment.' },
+];
+
+const areas = [
+  { id: 'summerlin', name: 'Summerlin' },
+  { id: 'the-trails', name: 'The Trails' },
+  { id: 'downtown-summerlin', name: 'Downtown Summerlin' },
+  { id: 'the-lakes', name: 'The Lakes' },
+  { id: 'peccole-ranch', name: 'Peccole Ranch' },
+  { id: 'the-ridges', name: 'The Ridges' },
+  { id: 'centennial-hills', name: 'Centennial Hills' },
+  { id: 'spring-valley', name: 'Spring Valley' },
+  { id: 'summerlin-south', name: 'Summerlin South' },
+];
+
+const faqs = [
+  { q: 'What is the HALE Acne Treatment?', a: 'It is an advanced corrective acne treatment designed to deeply cleanse pores, reduce congestion, calm inflammation, and improve overall skin clarity. Pricing starts at $225.' },
+  { q: 'What does the Acne Treatment include?', a: 'It includes a skin analysis, a corrective acne protocol, deep cleansing, corrective exfoliation, extractions, and LED therapy — each tailored to your skin after your consultation.' },
+  { q: 'Who is the Acne Treatment best for?', a: 'It is well suited to acne-prone, congested, or oily skin and lingering acne marks. Your esthetician confirms whether it is the right step during your skin analysis.' },
+  { q: 'Is HALE a certified acne studio?', a: 'Yes. HALE is a certified Face Reality Acne Specialist studio, led by an advanced esthetician trained in structured, corrective acne care for clients who want a clear path forward.' },
+  { q: 'Does the treatment include extractions?', a: 'Yes, careful extractions are included to clear congested pores where appropriate. Your esthetician decides what is suitable for your skin on the day.' },
+  { q: 'Do I need a deposit to book?', a: 'A $20 deposit secures your appointment and is applied toward your service. Treatment programs can also be paid over time with Cherry, Klarna, or Afterpay.' },
+];
+---
+<BaseLayout
+  title="Acne Treatment - HALE Advanced Aesthetics Med Spa"
+  description="Book a corrective Acne Treatment at HALE Advanced Aesthetics - a personalized plan to clear congestion, calm breakouts, and improve overall skin clarity."
+  schemaFaqs={faqs}
+>
+  <PageHero
+    eyebrow="Corrective Acne Care · Summerlin"
+    subtitle="A corrective Acne Treatment in Summerlin that deeply cleanses pores, calms inflammation, and helps clear breakouts through a personalized, professionally guided skincare plan."
+    image="/photos/service-acne.png"
+    imageAlt="HALE Acne Treatment in Summerlin, Las Vegas"
+  >
+    Acne <em>Treatment</em>
+  </PageHero>
+
+  <nav class="section-nav" aria-label="On this page">
+    <a href="#overview">Overview</a>
+    <a href="#why">Why HALE</a>
+    <a href="#treatments">Treatments</a>
+    <a href="#process">Our Process</a>
+    <a href="#areas">Service Areas</a>
+    <a href="#faqs">FAQs</a>
+  </nav>
+
+  <section class="section svc-lead reveal">
+    <p class="service-price">Starting at $225</p>
+    <div class="service-best svc-lead-tags">
+      {bestFor.map((tag) => <span class="service-tag">{tag}</span>)}
+    </div>
+    <p class="svc-lead-text">The HALE Acne Treatment is an advanced corrective treatment that deeply cleanses pores, reduces congestion, calms inflammation, and improves overall clarity. Every visit begins with a skin analysis so the protocol is matched to your skin.</p>
+    <div class="hero-actions">
+      <button type="button" class="btn-primary" data-book>Book Your Treatment</button>
+      <a class="btn-ghost" href="/services/">View all treatments</a>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <section class="section" id="why">
+    <p class="section-eyebrow reveal">Why Choose HALE</p>
+    <h2 class="section-title reveal">Corrective acne care, <em>not a quick fix</em></h2>
+    <p class="section-subtitle reveal">HALE Advanced Aesthetics is a luxury corrective skincare studio in Summerlin, led by founder and advanced esthetician Alexandra Rincón.</p>
+    <div class="credential-row">
+      <article class="credential reveal">
+        <p class="hero-info-label">A protocol for your skin</p>
+        <p>Every client receives a skin analysis and a corrective acne protocol built around their breakouts — not a fixed facial upsold from a menu.</p>
+      </article>
+      <article class="credential reveal">
+        <p class="hero-info-label">Face Reality specialist</p>
+        <p>HALE is a certified Face Reality Acne Specialist studio, led by an advanced esthetician trained in structured, corrective acne care.</p>
+      </article>
+      <article class="credential reveal">
+        <p class="hero-info-label">Homecare that lasts</p>
+        <p>Clear skin depends on what happens between visits, so you leave with homecare guidance to support and protect your results.</p>
+      </article>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <section class="section" id="overview">
+    <div class="founder-section">
+      <div class="founder-img-wrap reveal">
+        <picture style="display:contents">
+          <source type="image/webp" srcset="/photos/opt/service-acne.webp" />
+          <img src="/photos/service-acne.png" alt="Acne treatment session at the HALE studio in Summerlin" width="1536" height="1024" loading="lazy" decoding="async" />
+        </picture>
+      </div>
+      <div class="reveal">
+        <p class="section-eyebrow">The Treatment</p>
+        <h2 class="section-title">Clearer skin, <em>on a plan</em></h2>
+        <p class="founder-bio">The HALE Acne Treatment is designed to deeply cleanse pores, reduce congestion, calm inflammation, and improve overall clarity. Rather than a single generic facial, your esthetician follows a corrective acne protocol chosen after a skin analysis — a good fit for acne-prone, congested, or oily skin and lingering acne marks.</p>
+        <div class="service-includes" style="margin-top:22px">
+          <p class="service-includes-label">Includes</p>
+          <ul>
+            {includes.map((item) => <li>{item}</li>)}
+          </ul>
+        </div>
+        <div class="hero-actions" style="margin-top:24px">
+          <button type="button" class="btn-primary" data-book>Book Your Treatment</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <ServiceRail current="acne-treatment" />
+
+  <div class="divider"></div>
+
+  <section class="section" id="professional">
+    <p class="section-eyebrow reveal">What Makes It Different</p>
+    <h2 class="section-title reveal">Why professional acne care beats products alone</h2>
+    <p class="section-subtitle reveal">Store-bought products can help, but stubborn or recurring breakouts usually need a structured, professional approach.</p>
+    <div class="svc-compare reveal">
+      <div class="svc-col">
+        <h3>At-home products alone</h3>
+        <ul>
+          <li>The same product used for every kind of breakout</li>
+          <li>Trial and error without a professional skin analysis</li>
+          <li>Easy to over-treat and leave skin irritated</li>
+        </ul>
+      </div>
+      <div class="svc-col is-highlight">
+        <h3>A HALE acne plan</h3>
+        <ul>
+          <li>Begins with a skin analysis of your breakouts</li>
+          <li>A corrective protocol with professional cleansing, exfoliation, and extractions</li>
+          <li>Homecare guidance built around your skin, not guesswork</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <Reviews />
+
+  <div class="divider"></div>
+
+  <section class="section" id="process">
+    <p class="section-eyebrow reveal">Our Process</p>
+    <h2 class="section-title reveal">What an acne treatment visit looks like</h2>
+    <p class="section-subtitle reveal">A clear, corrective sequence from analysis to the finishing step — adjusted to your skin throughout.</p>
+    <ol class="process-steps">
+      {steps.map((step, i) => (
+        <li class="process-step reveal">
+          <span class="process-num">{String(i + 1).padStart(2, '0')}</span>
+          <div>
+            <h3 class="process-step-title">{step.t}</h3>
+            <p>{step.d}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <div class="divider"></div>
+
+  <section class="section" id="prepare">
+    <p class="section-eyebrow reveal">Before You Come In</p>
+    <h2 class="section-title reveal">What to know before your first acne appointment</h2>
+    <p class="section-subtitle reveal">A little preparation helps your esthetician read your skin clearly and plan the right protocol.</p>
+    <div class="credential-row">
+      <article class="credential reveal">
+        <p class="hero-info-label">Don't pick or squeeze</p>
+        <p>Try to leave active breakouts alone before your visit so your skin is calmer and extractions can be done safely.</p>
+      </article>
+      <article class="credential reveal">
+        <p class="hero-info-label">Pause strong actives</p>
+        <p>If you use prescription treatments or strong exfoliants, mention them when you book so your plan can be adjusted around them.</p>
+      </article>
+      <article class="credential reveal">
+        <p class="hero-info-label">Share your history</p>
+        <p>Bring details of the products, medications, and routine you use so your esthetician can tailor a safe, effective protocol.</p>
+      </article>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <section class="section" id="consistency">
+    <div class="founder-section">
+      <div class="reveal">
+        <p class="section-eyebrow">Planning Ahead</p>
+        <h2 class="section-title">Why acne responds best to <em>a consistent plan</em></h2>
+        <p class="founder-bio">Acne rarely clears in a single session. Skin renews gradually, so a series of treatments paired with the right homecare usually does more than any one-off facial. A structured path gives your skin time to respond and lets your esthetician adjust as it changes.</p>
+        <p class="founder-bio" style="margin-top:14px;">As a certified Face Reality Acne Specialist studio, HALE focuses on corrective care over time rather than a temporary fix. During your consultation your esthetician can outline a realistic rhythm for your skin and goals.</p>
+        <div class="hero-actions" style="margin-top:28px">
+          <button type="button" class="btn-primary" data-book>Book Your Treatment</button>
+        </div>
+      </div>
+      <div class="founder-img-wrap reveal">
+        <picture style="display:contents">
+          <source type="image/webp" srcset="/photos/opt/soothing-facial-treatment-for-blemished-skin.webp" />
+          <img src="/photos/soothing-facial-treatment-for-blemished-skin.png" alt="Corrective treatment session at the HALE studio in Summerlin" width="1536" height="1024" loading="lazy" decoding="async" />
+        </picture>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <section class="section" id="homecare">
+    <p class="section-eyebrow reveal">Between Appointments</p>
+    <h2 class="section-title reveal">Caring for acne-prone skin between visits</h2>
+    <div class="svc-panel reveal">
+      <p>Much of your progress with acne happens at home, between treatments. A gentle, consistent routine protects the work done in the treatment room — and a few habits matter most:</p>
+      <ul class="svc-panel-list">
+        <li>Cleanse gently — avoid over-washing</li>
+        <li>Choose non-comedogenic products</li>
+        <li>Wear daily sun protection</li>
+        <li>Avoid picking at breakouts</li>
+      </ul>
+      <p>HALE treats homecare as part of the plan. Because the right products depend on your skin, your esthetician can guide which steps to keep simple and which to prioritize so your routine supports clearer skin.</p>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <section class="section" id="areas">
+    <p class="section-eyebrow reveal">Where Clients Visit From</p>
+    <h2 class="section-title reveal">Acne Treatments in <em>Summerlin</em> & Las Vegas</h2>
+    <p class="section-subtitle reveal">Every acne treatment is performed at our Summerlin studio. Clients travel in from neighborhoods across the west valley.</p>
+    <div class="area-pills reveal">
+      {areas.map((area) => (
+        <a href={`/service-areas/#${area.id}`}>{area.name}</a>
+      ))}
+    </div>
+    <a href="/service-areas/" class="btn-ghost">Explore service areas</a>
+  </section>
+
+  <div class="divider"></div>
+
+  <section class="section" id="faqs">
+    <p class="section-eyebrow reveal">Questions</p>
+    <h2 class="section-title reveal">Acne Treatment <em>FAQs</em></h2>
+    <div class="faq-list reveal">
+      {faqs.map((faq) => (
+        <details class="faq-item">
+          <summary>{faq.q}</summary>
+          <p>{faq.a}</p>
+        </details>
+      ))}
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <section class="section" id="location">
+    <div class="location-panel">
+      <div class="contact-panel">
+        <p class="section-eyebrow">Visit the Studio</p>
+        <h2 class="section-title">One studio in <em>Summerlin</em></h2>
+        <p class="section-subtitle">All acne treatments are performed at our Summerlin treatment room — we do not travel to your home.</p>
+        <ul class="contact-facts">
+          <li>
+            <span>Address</span>
+            <p><a href={mapLink} target="_blank" rel="noopener noreferrer">{addressLine1}<br />{addressLine2}</a></p>
+          </li>
+          <li>
+            <span>Hours</span>
+            <p>{hoursWeek}<br />{hoursSunday}</p>
+          </li>
+          <li>
+            <span>Phone</span>
+            <p><a href={phoneHref}>{phoneDisplay}</a></p>
+          </li>
+        </ul>
+        <div class="contact-actions-page">
+          <a class="btn-outline" href={mapLink} target="_blank" rel="noopener noreferrer">Get Directions</a>
+          <a class="btn-primary" href="/contact/">Contact</a>
+        </div>
+      </div>
+      <div class="map-frame">
+        <iframe title="Map to HALE Advanced Aesthetics in Summerlin" src={mapEmbed} loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+    </div>
+  </section>
+
+  <VisitCta />
+</BaseLayout>

@@ -1,0 +1,306 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import Reviews from '../../components/Reviews.astro';
+import VisitCta from '../../components/VisitCta.astro';
+import ServiceRail from '../../components/ServiceRail.astro';
+import { addressLine1, addressLine2, hoursSunday, hoursWeek, mapEmbed, mapLink, phoneDisplay, phoneHref } from '../../data/site';
+import '../../styles/service-page.css';
+
+// Verified from src/content/services-body.html (#age-defying)
+const includes = ['Anti-aging protocol', 'Sculpting massage', 'LED therapy', 'Firming treatments', 'Professional serums'];
+const bestFor = ['Fine lines', 'Firmness', 'Mature skin', 'Dullness'];
+
+const steps = [
+  { t: 'Anti-aging protocol', d: 'Your visit follows a personalized anti-aging protocol chosen for your skin after a consultation.' },
+  { t: 'Sculpting massage', d: 'A sculpting facial massage helps the treatment feel relaxing while supporting a lifted, refreshed look.' },
+  { t: 'Firming treatments', d: 'Firming steps focus on areas where you want improved texture and a smoother appearance.' },
+  { t: 'Professional serums', d: 'Professional serums are selected to target hydration and the visible signs of aging.' },
+  { t: 'LED therapy', d: 'The session finishes with LED therapy as part of your personalized treatment.' },
+];
+
+const areas = [
+  { id: 'summerlin', name: 'Summerlin' },
+  { id: 'the-trails', name: 'The Trails' },
+  { id: 'downtown-summerlin', name: 'Downtown Summerlin' },
+  { id: 'the-lakes', name: 'The Lakes' },
+  { id: 'peccole-ranch', name: 'Peccole Ranch' },
+  { id: 'the-ridges', name: 'The Ridges' },
+  { id: 'centennial-hills', name: 'Centennial Hills' },
+  { id: 'spring-valley', name: 'Spring Valley' },
+  { id: 'summerlin-south', name: 'Summerlin South' },
+];
+
+const faqs = [
+  { q: 'What is the HALE Age-Defying Facial?', a: 'It is an advanced anti-aging facial focused on improving hydration, firmness, skin texture, and visible signs of aging using personalized rejuvenation techniques. Pricing starts at $245.' },
+  { q: 'What does the Age-Defying Facial include?', a: 'It includes a personalized anti-aging protocol, a sculpting massage, firming treatments, professional serums, and LED therapy — adapted to your skin after a consultation.' },
+  { q: 'Who is the Age-Defying Facial best for?', a: 'It suits mature skin and anyone concerned with fine lines, firmness, or dullness. Your esthetician confirms whether it is the right fit during your consultation.' },
+  { q: 'When will I see a difference?', a: 'Skin responds gradually and results vary from person to person. Anti-aging care generally works best as part of a consistent plan rather than a single visit.' },
+  { q: 'Can I combine it with other treatments?', a: 'Often, yes. During your consultation your esthetician can suggest whether other HALE treatments fit your goals and how to sequence them safely.' },
+  { q: 'Do I need a deposit to book?', a: 'A $20 deposit secures your appointment and is applied toward your service. Treatment programs can also be paid over time with Cherry, Klarna, or Afterpay.' },
+  { q: 'Is this one of your skin rejuvenation treatments?', a: 'Yes. The Age-Defying Facial is one of the skin rejuvenation treatments at HALE, using a personalized protocol, firming steps, and professional serums to support firmness, texture, and radiance over time.' },
+  { q: 'Can it help crepey-looking skin?', a: 'It may improve the look of crepey, thin-feeling skin by supporting hydration and firmness, but results vary from person to person and it is not a guaranteed fix. Your esthetician can advise what is realistic for your skin.' },
+];
+---
+<BaseLayout
+  title="Age-Defying Facial - HALE Advanced Aesthetics Med Spa"
+  description="Book an Age-Defying Facial at HALE Advanced Aesthetics - a personalized treatment that targets fine lines, firmness, crepey skin, and a dull complexion."
+  schemaFaqs={faqs}
+>
+  <PageHero
+    eyebrow="Anti-Aging Skincare · Summerlin"
+    subtitle="A personalized Age-Defying facial in Summerlin that targets fine lines, firmness, and dullness to restore a smoother, more radiant, youthful-looking complexion."
+    image="/photos/service-age-defying.png"
+    imageAlt="HALE Age-Defying Facial in Summerlin, Las Vegas"
+  >
+    Age-Defying <em>Facial</em>
+  </PageHero>
+
+  <nav class="section-nav" aria-label="On this page">
+    <a href="#overview">Overview</a>
+    <a href="#why">Why HALE</a>
+    <a href="#treatments">Treatments</a>
+    <a href="#process">Our Process</a>
+    <a href="#areas">Service Areas</a>
+    <a href="#faqs">FAQs</a>
+  </nav>
+
+  <section class="section svc-lead reveal">
+    <p class="service-price">Starting at $245</p>
+    <div class="service-best svc-lead-tags">
+      {bestFor.map((tag) => <span class="service-tag">{tag}</span>)}
+    </div>
+    <p class="svc-lead-text">The HALE Age-Defying Facial is an advanced anti-aging and skin rejuvenation treatment focused on hydration, firmness, skin texture, and the visible signs of aging. Every visit begins with a consultation so the rejuvenation techniques are matched to your skin.</p>
+    <div class="hero-actions">
+      <button type="button" class="btn-primary" data-book>Book Your Treatment</button>
+      <a class="btn-ghost" href="/services/">View all treatments</a>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <section class="section" id="why">
+    <p class="section-eyebrow reveal">Why Choose HALE</p>
+    <h2 class="section-title reveal">Anti-aging care, <em>built around you</em></h2>
+    <p class="section-subtitle reveal">HALE Advanced Aesthetics is a luxury corrective skincare studio in Summerlin, led by founder and advanced esthetician Alexandra Rincón.</p>
+    <div class="credential-row">
+      <article class="credential reveal">
+        <p class="hero-info-label">Personalized plan</p>
+        <p>Every client receives a skin analysis and a treatment plan — your anti-aging protocol is chosen for your skin, not upsold from a menu.</p>
+      </article>
+      <article class="credential reveal">
+        <p class="hero-info-label">Advanced expertise</p>
+        <p>Treatments are performed by an advanced esthetician trained in corrective skincare protocols and personalized rejuvenation techniques.</p>
+      </article>
+      <article class="credential reveal">
+        <p class="hero-info-label">Homecare that lasts</p>
+        <p>Anti-aging results rely on daily habits, so you leave with homecare guidance to protect your skin between visits.</p>
+      </article>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <section class="section" id="overview">
+    <div class="founder-section">
+      <div class="founder-img-wrap reveal">
+        <picture style="display:contents">
+          <source type="image/webp" srcset="/photos/opt/service-age-defying.webp" />
+          <img src="/photos/service-age-defying.png" alt="Age-Defying facial session at the HALE studio in Summerlin" width="1105" height="1424" loading="lazy" decoding="async" />
+        </picture>
+      </div>
+      <div class="reveal">
+        <p class="section-eyebrow">The Treatment</p>
+        <h2 class="section-title">Rejuvenation, <em>personalized</em></h2>
+        <p class="founder-bio">The Age-Defying Facial focuses on improving hydration, firmness, skin texture, and visible signs of aging. Using a personalized anti-aging protocol, a sculpting massage, firming steps, and professional serums, your esthetician adapts the treatment to mature skin or early concerns like fine lines and dullness.</p>
+        <div class="service-includes" style="margin-top:22px">
+          <p class="service-includes-label">Includes</p>
+          <ul>
+            {includes.map((item) => <li>{item}</li>)}
+          </ul>
+        </div>
+        <div class="hero-actions" style="margin-top:24px">
+          <button type="button" class="btn-primary" data-book>Book Your Treatment</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <ServiceRail current="age-defying" />
+
+  <div class="divider"></div>
+
+  <section class="section" id="approach">
+    <p class="section-eyebrow reveal">What Makes It Different</p>
+    <h2 class="section-title reveal">A long-term approach to visible aging</h2>
+    <p class="section-subtitle reveal">Visible aging is gradual, so the most useful anti-aging care is a plan rather than a single dramatic session.</p>
+    <div class="svc-compare reveal">
+      <div class="svc-col">
+        <h3>A one-off quick fix</h3>
+        <ul>
+          <li>Promises instant, dramatic change in a single visit</li>
+          <li>The same routine for every face and age</li>
+          <li>Little guidance for the days in between</li>
+        </ul>
+      </div>
+      <div class="svc-col is-highlight">
+        <h3>A HALE age-defying plan</h3>
+        <ul>
+          <li>Starts with a consultation and a personalized protocol</li>
+          <li>Firming steps and serums chosen for your skin</li>
+          <li>Homecare guidance so progress continues between visits</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <Reviews />
+
+  <div class="divider"></div>
+
+  <section class="section" id="process">
+    <p class="section-eyebrow reveal">Our Process</p>
+    <h2 class="section-title reveal">What an Age-Defying Facial visit looks like</h2>
+    <p class="section-subtitle reveal">A relaxing, personalized sequence from protocol to the finishing step — adjusted to your skin throughout.</p>
+    <ol class="process-steps">
+      {steps.map((step, i) => (
+        <li class="process-step reveal">
+          <span class="process-num">{String(i + 1).padStart(2, '0')}</span>
+          <div>
+            <h3 class="process-step-title">{step.t}</h3>
+            <p>{step.d}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <div class="divider"></div>
+
+  <section class="section" id="expectations">
+    <p class="section-eyebrow reveal">Before You Decide</p>
+    <h2 class="section-title reveal">What to consider before an anti-aging facial</h2>
+    <p class="section-subtitle reveal">A few realistic expectations help you get the most from anti-aging skincare.</p>
+    <div class="credential-row">
+      <article class="credential reveal">
+        <p class="hero-info-label">Think in a timeline</p>
+        <p>Skin changes gradually, so consider the facial as part of a plan rather than expecting a single dramatic result.</p>
+      </article>
+      <article class="credential reveal">
+        <p class="hero-info-label">Protect your progress</p>
+        <p>Daily sun protection and hydration do a lot of the work, so your homecare routine matters as much as the treatment.</p>
+      </article>
+      <article class="credential reveal">
+        <p class="hero-info-label">Share your goals</p>
+        <p>Tell your esthetician which concerns matter most to you so the protocol can focus where you want to see change.</p>
+      </article>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <section class="section" id="over-time">
+    <div class="founder-section">
+      <div class="reveal">
+        <p class="section-eyebrow">Planning Ahead</p>
+        <h2 class="section-title">Why anti-aging skincare <em>works over time</em></h2>
+        <p class="founder-bio">Healthy, resilient skin is built, not bought in a single visit. Consistent professional treatments combined with a steady homecare routine tend to support firmness, texture, radiance, and the look of crepey or thinning skin more reliably than any one appointment.</p>
+        <p class="founder-bio" style="margin-top:14px;">At HALE, the Age-Defying Facial is designed to fit into a longer plan. During your consultation your esthetician can suggest a rhythm that fits your skin and lifestyle and adjust it as your skin responds.</p>
+        <div class="hero-actions" style="margin-top:28px">
+          <button type="button" class="btn-primary" data-book>Book Your Treatment</button>
+        </div>
+      </div>
+      <div class="founder-img-wrap reveal">
+        <picture style="display:contents">
+          <source type="image/webp" srcset="/photos/opt/serene-facial-spa-massage.webp" />
+          <img src="/photos/serene-facial-spa-massage.png" alt="Facial treatment session at the HALE studio in Summerlin" width="1536" height="1024" loading="lazy" decoding="async" />
+        </picture>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <section class="section" id="homecare">
+    <p class="section-eyebrow reveal">Between Appointments</p>
+    <h2 class="section-title reveal">Daily habits that protect aging skin</h2>
+    <div class="svc-panel reveal">
+      <p>Most of your anti-aging progress is protected at home. A steady, gentle routine helps your skin hold onto the results of a professional facial — and a few essentials matter most:</p>
+      <ul class="svc-panel-list">
+        <li>Wear daily sun protection</li>
+        <li>Keep skin well hydrated</li>
+        <li>Introduce active ingredients gradually</li>
+        <li>Stay consistent over time</li>
+      </ul>
+      <p>HALE treats homecare as part of the plan. Because the right products depend on your skin, your esthetician can guide which steps to prioritize so your routine supports firmer, smoother-looking skin.</p>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <section class="section" id="areas">
+    <p class="section-eyebrow reveal">Where Clients Visit From</p>
+    <h2 class="section-title reveal">Age-Defying Facials in <em>Summerlin</em> & Las Vegas</h2>
+    <p class="section-subtitle reveal">Every facial is performed at our Summerlin studio. Clients travel in from neighborhoods across the west valley.</p>
+    <div class="area-pills reveal">
+      {areas.map((area) => (
+        <a href={`/service-areas/#${area.id}`}>{area.name}</a>
+      ))}
+    </div>
+    <a href="/service-areas/" class="btn-ghost">Explore service areas</a>
+  </section>
+
+  <div class="divider"></div>
+
+  <section class="section" id="faqs">
+    <p class="section-eyebrow reveal">Questions</p>
+    <h2 class="section-title reveal">Age-Defying Facial <em>FAQs</em></h2>
+    <div class="faq-list reveal">
+      {faqs.map((faq) => (
+        <details class="faq-item">
+          <summary>{faq.q}</summary>
+          <p>{faq.a}</p>
+        </details>
+      ))}
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <section class="section" id="location">
+    <div class="location-panel">
+      <div class="contact-panel">
+        <p class="section-eyebrow">Visit the Studio</p>
+        <h2 class="section-title">One studio in <em>Summerlin</em></h2>
+        <p class="section-subtitle">All Age-Defying Facials are performed at our Summerlin treatment room — we do not travel to your home.</p>
+        <ul class="contact-facts">
+          <li>
+            <span>Address</span>
+            <p><a href={mapLink} target="_blank" rel="noopener noreferrer">{addressLine1}<br />{addressLine2}</a></p>
+          </li>
+          <li>
+            <span>Hours</span>
+            <p>{hoursWeek}<br />{hoursSunday}</p>
+          </li>
+          <li>
+            <span>Phone</span>
+            <p><a href={phoneHref}>{phoneDisplay}</a></p>
+          </li>
+        </ul>
+        <div class="contact-actions-page">
+          <a class="btn-outline" href={mapLink} target="_blank" rel="noopener noreferrer">Get Directions</a>
+          <a class="btn-primary" href="/contact/">Contact</a>
+        </div>
+      </div>
+      <div class="map-frame">
+        <iframe title="Map to HALE Advanced Aesthetics in Summerlin" src={mapEmbed} loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+    </div>
+  </section>
+
+  <VisitCta />
+</BaseLayout>

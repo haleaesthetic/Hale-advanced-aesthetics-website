@@ -16,10 +16,28 @@ const results = [
   { src: '/photos/before-after-texture.jpeg', alt: 'Skin texture and glow before and after', title: 'Texture + Glow', sub: 'Smoother surface and healthier radiance' },
   { src: '/photos/before-after-co2.jpeg', alt: 'CO2 Lift treatment glow before and after', title: 'CO2 Lift Glow', sub: 'Carboxy therapy for instant radiance' },
 ];
+
+// Intrinsic (original) dimensions for layout stability; WebP variant derived from the same basename.
+const dims: Record<string, [number, number]> = {
+  'before-after-acne': [1290, 2293],
+  'before-after-acne2': [3945, 3556],
+  'before-after-mature': [3539, 2936],
+  'before-after-glow': [3908, 3512],
+  'before-after-aging': [4000, 2759],
+  'before-after-pores': [4000, 2998],
+  'before-after-glow2': [1079, 607],
+  'before-after-skin': [4000, 3777],
+  'before-after-texture': [4000, 2250],
+  'before-after-co2': [3999, 2333],
+};
+const optFor = (src: string) => {
+  const base = src.split('/').pop()!.replace(/\.(png|jpe?g)$/i, '');
+  return { webp: `/photos/opt/${base}.webp`, w: dims[base]?.[0], h: dims[base]?.[1] };
+};
 ---
 <BaseLayout
-  title="Results"
-  description="Before and after results from corrective facials, acne programs, and advanced treatments at HALE Advanced Aesthetics in Summerlin, Las Vegas."
+  title="Before & After Results - HALE Advanced Aesthetics"
+  description="See real before-and-after results from corrective facials, acne programs, and advanced skin treatments at HALE Advanced Aesthetics in Summerlin, Las Vegas."
 >
   <PageHero
     eyebrow="Real Results"
@@ -34,7 +52,10 @@ const results = [
     <div class="ba-grid">
       {results.map((item) => (
         <div class="ba-card reveal">
-          <img src={item.src} alt={item.alt} />
+          <picture style="display:contents">
+            <source type="image/webp" srcset={optFor(item.src).webp} />
+            <img src={item.src} alt={item.alt} width={optFor(item.src).w} height={optFor(item.src).h} loading="lazy" decoding="async" />
+          </picture>
           <div class="ba-label">
             <p class="ba-label-text">{item.title}</p>
             <p class="ba-label-sub">{item.sub}</p>
@@ -44,7 +65,7 @@ const results = [
     </div>
 
     <div class="face-reality-badge reveal">
-      <img src="/photos/face-reality-logo.png" alt="Face Reality Skincare" />
+      <img src="/photos/face-reality-logo.png" alt="Face Reality Skincare" width="1491" height="352" loading="lazy" decoding="async" />
       <p class="face-reality-text"><strong>Certified Face Reality Acne Specialist Studio.</strong> HALE Advanced Aesthetics is trained in the most advanced corrective acne protocols available — delivering real, lasting results for acne-prone skin of all types.</p>
     </div>
   </section>

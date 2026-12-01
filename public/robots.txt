@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://haleadvancedaestheticlv.com/sitemap-index.xml

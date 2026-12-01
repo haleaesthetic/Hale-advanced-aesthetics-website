@@ -1,16 +1,22 @@
 ---
-import { addressLine1, addressLine2, facebook, instagram, mapLink, navItems, phoneDisplay, phoneHref, tiktok } from '../data/site';
+import { addressLine1, addressLine2, facebook, hoursSunday, hoursWeek, instagram, mapLink, navItems, phoneDisplay, phoneHref, tiktok } from '../data/site';
 ---
 <footer>
   <div class="footer-inner">
     <div>
-      <img src="/photos/logo.png" alt="HALE Advanced Aesthetics" class="footer-logo" />
+      <picture style="display:contents">
+      <source type="image/webp" srcset="/photos/opt/logo-opt.webp" />
+      <img src="/photos/opt/logo-opt.png" alt="HALE Advanced Aesthetics" class="footer-logo" width="380" height="246" />
+    </picture>
       <p class="footer-desc">Luxury corrective skincare. Personalized. Advanced. Results-driven.</p>
       <p style="font-size:0.78rem; color:rgba(255,255,255,0.35); margin-top:12px;">
         <a href={mapLink} target="_blank" rel="noopener noreferrer">{addressLine1}<br />{addressLine2}</a>
       </p>
+      <p style="font-size:0.78rem; color:rgba(255,255,255,0.35); margin-top:10px;">
+        {hoursWeek}<br />{hoursSunday}
+      </p>
     </div>
-    <div>
+    <div class="footer-hide-sm">
       <p class="footer-heading">Visit</p>
       <ul class="footer-links">
         {navItems.map((item) => (
@@ -19,18 +25,18 @@ import { addressLine1, addressLine2, facebook, instagram, mapLink, navItems, pho
         <li><a href="/#reviews">Reviews</a></li>
       </ul>
     </div>
-    <div>
+    <div class="footer-hide-sm">
       <p class="footer-heading">Treatments</p>
       <ul class="footer-links">
-        <li><a href="/services#signature-facial">Signature Facial</a></li>
-        <li><a href="/services#acne-treatment">Acne Treatment</a></li>
-        <li><a href="/services#microneedling">Microneedling</a></li>
-        <li><a href="/services#chemical-peel">Chemical Peel</a></li>
-        <li><a href="/services#microchanneling">Microchanneling</a></li>
-        <li><a href="/services#programs">Treatment Programs</a></li>
-        <li><a href="/services#addons">Add-Ons</a></li>
-        <li><a href="/services#products">Products</a></li>
-        <li><a href="/results">Before & After</a></li>
+        <li><a href="/services/#signature-facial">Signature Facial</a></li>
+        <li><a href="/services/#acne-treatment">Acne Treatment</a></li>
+        <li><a href="/services/#microneedling">Microneedling</a></li>
+        <li><a href="/services/#chemical-peel">Chemical Peel</a></li>
+        <li><a href="/services/#microchanneling">Microchanneling</a></li>
+        <li><a href="/services/#programs">Treatment Programs</a></li>
+        <li><a href="/services/#addons">Add-Ons</a></li>
+        <li><a href="/services/#products">Products</a></li>
+        <li><a href="/results/">Before & After</a></li>
       </ul>
     </div>
     <div>
@@ -45,11 +51,10 @@ import { addressLine1, addressLine2, facebook, instagram, mapLink, navItems, pho
     </div>
   </div>
   <div class="footer-bottom">
-    <p>© {new Date().getFullYear()} HALE Advanced Aesthetics. All rights reserved.</p>
+    <p>© {new Date().getFullYear()} HALE Advanced Aesthetics - Med Spa & Skin Care Clinic. All rights reserved.</p>
     <p class="footer-legal">
-      <a href="/terms">Terms & Conditions</a>
-      <a href="/privacy">Privacy Policy</a>
+      <a href="/terms/">Terms & Conditions</a>
+      <a href="/privacy/">Privacy Policy</a>
     </p>
-    <p>Summerlin · Las Vegas, NV</p>
   </div>
 </footer>

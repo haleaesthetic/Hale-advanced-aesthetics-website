@@ -1,0 +1,299 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import Reviews from '../../components/Reviews.astro';
+import VisitCta from '../../components/VisitCta.astro';
+import ServiceRail from '../../components/ServiceRail.astro';
+import { addressLine1, addressLine2, hoursSunday, hoursWeek, mapEmbed, mapLink, phoneDisplay, phoneHref } from '../../data/site';
+import '../../styles/service-page.css';
+
+// Concern descriptors (not invented treatment claims). HALE confirmed it offers
+// care for KP-prone skin; specific inclusions/pricing were not provided, so this
+// page describes only the studio's documented consultation-led approach.
+const bestFor = ['Rough texture', 'Bumpy skin', 'Arms & body', 'Gentle care'];
+
+// General, verified HALE methodology (consultation, personalized plan, homecare).
+const steps = [
+  { t: 'Consultation & skin assessment', d: 'Your visit starts with an assessment so your esthetician understands your skin and the areas you want to work on.' },
+  { t: 'A personalized plan', d: 'Based on that assessment, your esthetician recommends a gentle, personalized approach suited to KP-prone skin.' },
+  { t: 'Gentle, personalized care', d: 'Treatment is kept gentle and tailored to your skin rather than a fixed, one-size-fits-all routine.' },
+  { t: 'Homecare guidance', d: 'You leave with homecare guidance, because consistent care at home is a big part of improving the look of KP-prone skin.' },
+];
+
+const areas = [
+  { id: 'summerlin', name: 'Summerlin' },
+  { id: 'the-trails', name: 'The Trails' },
+  { id: 'downtown-summerlin', name: 'Downtown Summerlin' },
+  { id: 'the-lakes', name: 'The Lakes' },
+  { id: 'peccole-ranch', name: 'Peccole Ranch' },
+  { id: 'the-ridges', name: 'The Ridges' },
+  { id: 'centennial-hills', name: 'Centennial Hills' },
+  { id: 'spring-valley', name: 'Spring Valley' },
+  { id: 'summerlin-south', name: 'Summerlin South' },
+];
+
+const faqs = [
+  { q: 'What is keratosis pilaris (KP)?', a: 'Keratosis pilaris is a very common, harmless skin concern that causes small, rough bumps — often on the upper arms, thighs, or cheeks. It is sometimes called "chicken skin" and is not the same as acne.' },
+  { q: 'Can keratosis pilaris be cured?', a: 'No. KP is a long-term, often genetic concern that cannot be cured by a cosmetic treatment. Gentle, consistent care can help improve how the skin looks and feels, but results vary from person to person.' },
+  { q: 'What does HALE’s approach to KP-prone skin involve?', a: 'Your esthetician assesses your skin and recommends a gentle, personalized approach. Because every case is different, the specifics are decided during your consultation rather than from a fixed menu.' },
+  { q: 'Is keratosis pilaris the same as acne?', a: 'No. KP is caused by a buildup of keratin around hair follicles and tends to appear as rough, dry bumps, while acne involves clogged, inflamed pores. They are treated differently, which is why an assessment matters.' },
+  { q: 'Is this suitable for everyone?', a: 'Not necessarily. Suitability depends on your skin and goals, so a consultation comes first. If you want a diagnosis or medical treatment, a qualified medical provider is the right person to see.' },
+  { q: 'How do I book?', a: 'You can book a consultation online. A $20 deposit secures your appointment and is applied toward your service, and programs can be paid over time with Cherry, Klarna, or Afterpay.' },
+];
+---
+<BaseLayout
+  title="KP Skin Treatment - HALE Advanced Aesthetics Med Spa"
+  description="Book a personalized KP skin treatment at HALE Advanced Aesthetics - gentle, consultation-led care for rough, bumpy, keratosis-pilaris-prone skin."
+  schemaFaqs={faqs}
+>
+  <PageHero
+    eyebrow="Gentle Care for KP-Prone Skin · Summerlin"
+    subtitle="A personalized KP skin treatment in Summerlin offering gentle, consultation-led care for rough, bumpy, keratosis-pilaris-prone skin on the arms, legs, and body."
+    image="/photos/relaxing-spa-arm-treatment.png"
+    imageAlt="Gentle skin-smoothing treatment on the upper arm at the HALE studio in Summerlin"
+  >
+    KP Skin <em>Treatment</em>
+  </PageHero>
+
+  <nav class="section-nav" aria-label="On this page">
+    <a href="#overview">Overview</a>
+    <a href="#why">Why HALE</a>
+    <a href="#treatments">Treatments</a>
+    <a href="#process">Our Process</a>
+    <a href="#areas">Service Areas</a>
+    <a href="#faqs">FAQs</a>
+  </nav>
+
+  <section class="section svc-lead reveal">
+    <div class="service-best svc-lead-tags">
+      {bestFor.map((tag) => <span class="service-tag">{tag}</span>)}
+    </div>
+    <p class="svc-lead-text">Keratosis pilaris (KP) is the rough, bumpy texture many people notice on the arms, thighs, or cheeks. HALE offers a gentle, personalized approach for KP-prone skin — built around a consultation rather than a one-size-fits-all routine. It is cosmetic skincare, not a cure.</p>
+    <div class="hero-actions">
+      <button type="button" class="btn-primary" data-book>Book a Consultation</button>
+      <a class="btn-ghost" href="/services/">View all treatments</a>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <section class="section" id="why">
+    <p class="section-eyebrow reveal">Why Choose HALE</p>
+    <h2 class="section-title reveal">Gentle, personalized <em>skin care</em></h2>
+    <p class="section-subtitle reveal">HALE Advanced Aesthetics is a luxury corrective skincare studio in Summerlin, led by founder and advanced esthetician Alexandra Rincón.</p>
+    <div class="credential-row">
+      <article class="credential reveal">
+        <p class="hero-info-label">Assessed, not assumed</p>
+        <p>Your skin is assessed first, so the approach is matched to your KP-prone skin rather than applied from a fixed menu.</p>
+      </article>
+      <article class="credential reveal">
+        <p class="hero-info-label">Advanced expertise</p>
+        <p>Care is provided by an advanced esthetician trained in corrective skincare, with honest guidance about what is realistic.</p>
+      </article>
+      <article class="credential reveal">
+        <p class="hero-info-label">Homecare that lasts</p>
+        <p>Because KP responds to consistency, you leave with homecare guidance to support smoother-looking skin between visits.</p>
+      </article>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <section class="section" id="overview">
+    <div class="founder-section">
+      <div class="founder-img-wrap reveal">
+        <picture style="display:contents">
+          <source type="image/webp" srcset="/photos/opt/founder-alexandra.webp" />
+          <img src="/photos/founder-alexandra.jpeg" alt="Alexandra Rincón, advanced esthetician at HALE in Summerlin" width="1302" height="2057" loading="lazy" decoding="async" />
+        </picture>
+      </div>
+      <div class="reveal">
+        <p class="section-eyebrow">The Approach</p>
+        <h2 class="section-title">Care built around <em>your skin</em></h2>
+        <p class="founder-bio">Keratosis pilaris is a common, harmless concern caused by a buildup of keratin around hair follicles, which leaves skin feeling rough or bumpy. It cannot be cured, but a gentle, consistent approach can often improve how the skin looks and feels.</p>
+        <p class="founder-bio" style="margin-top:14px;">At HALE, your esthetician assesses your skin and recommends a personalized, gentle plan rather than a fixed protocol. The focus is on comfortable, realistic care and clear homecare guidance — never overpromising a result.</p>
+        <div class="hero-actions" style="margin-top:24px">
+          <button type="button" class="btn-primary" data-book>Book a Consultation</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <ServiceRail current="kp-skin-treatment" />
+
+  <div class="divider"></div>
+
+  <section class="section" id="vs-acne">
+    <p class="section-eyebrow reveal">Know the Difference</p>
+    <h2 class="section-title reveal">How keratosis pilaris differs from acne</h2>
+    <p class="section-subtitle reveal">KP and acne can both look like bumps, but they are different concerns — and an assessment helps tell them apart.</p>
+    <div class="svc-compare reveal">
+      <div class="svc-col">
+        <h3>Keratosis pilaris</h3>
+        <ul>
+          <li>Small, rough, dry-feeling bumps</li>
+          <li>Often on the upper arms, thighs, or cheeks</li>
+          <li>Caused by keratin buildup around follicles</li>
+        </ul>
+      </div>
+      <div class="svc-col is-highlight">
+        <h3>Acne</h3>
+        <ul>
+          <li>Clogged, often inflamed pores</li>
+          <li>Breakouts, whiteheads, or cysts</li>
+          <li>A different concern that is approached differently</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <Reviews />
+
+  <div class="divider"></div>
+
+  <section class="section" id="process">
+    <p class="section-eyebrow reveal">Our Process</p>
+    <h2 class="section-title reveal">What a visit for KP-prone skin looks like</h2>
+    <p class="section-subtitle reveal">A gentle, personalized sequence from consultation to homecare — guided by your esthetician throughout.</p>
+    <ol class="process-steps">
+      {steps.map((step, i) => (
+        <li class="process-step reveal">
+          <span class="process-num">{String(i + 1).padStart(2, '0')}</span>
+          <div>
+            <h3 class="process-step-title">{step.t}</h3>
+            <p>{step.d}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <div class="divider"></div>
+
+  <section class="section" id="understand">
+    <p class="section-eyebrow reveal">Good to Know</p>
+    <h2 class="section-title reveal">What to understand about keratosis pilaris</h2>
+    <p class="section-subtitle reveal">A few honest facts help you set realistic expectations before you book.</p>
+    <div class="credential-row">
+      <article class="credential reveal">
+        <p class="hero-info-label">Common and harmless</p>
+        <p>KP affects many people and is not harmful. It is a texture concern rather than a sign of poor skincare.</p>
+      </article>
+      <article class="credential reveal">
+        <p class="hero-info-label">Often long-term</p>
+        <p>KP is frequently genetic and tends to come and go. It cannot be cured, though its appearance can often be improved.</p>
+      </article>
+      <article class="credential reveal">
+        <p class="hero-info-label">Consistency helps</p>
+        <p>Gentle, regular care usually does more than any single session, which is why homecare is part of the plan.</p>
+      </article>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <section class="section" id="support">
+    <div class="founder-section">
+      <div class="reveal">
+        <p class="section-eyebrow">Realistic Results</p>
+        <h2 class="section-title">How gentle care supports <em>smoother-looking skin</em></h2>
+        <p class="founder-bio">Because KP is driven by the skin’s own texture, the goal is to soften and smooth its appearance over time rather than to remove it for good. Gentle, consistent care is usually kinder to the skin than aggressive scrubbing, which can cause irritation.</p>
+        <p class="founder-bio" style="margin-top:14px;">Your esthetician can explain what is realistic for your skin and build a simple routine you can keep up with. If your concern is a diagnosis or medical treatment, a qualified medical provider is the right next step.</p>
+        <div class="hero-actions" style="margin-top:28px">
+          <button type="button" class="btn-primary" data-book>Book a Consultation</button>
+        </div>
+      </div>
+      <div class="founder-img-wrap reveal">
+        <picture style="display:contents">
+          <source type="image/webp" srcset="/photos/opt/keratosis-pilaris-spa-treatment.webp" />
+          <img src="/photos/keratosis-pilaris-spa-treatment.png" alt="Treatment session at the HALE studio in Summerlin" width="1536" height="1024" loading="lazy" decoding="async" />
+        </picture>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <section class="section" id="homecare">
+    <p class="section-eyebrow reveal">Between Appointments</p>
+    <h2 class="section-title reveal">Caring for KP-prone skin at home</h2>
+    <div class="svc-panel reveal">
+      <p>Homecare is where much of the progress with KP-prone skin happens. A gentle, steady routine is usually more effective than anything harsh:</p>
+      <ul class="svc-panel-list">
+        <li>Exfoliate gently — avoid harsh scrubbing</li>
+        <li>Moisturize regularly to soften texture</li>
+        <li>Avoid picking at the bumps</li>
+        <li>Wear daily sun protection</li>
+      </ul>
+      <p>Your esthetician can recommend a simple routine suited to your skin so you know what to keep up with between visits. For specific products, it is best to follow personalized guidance rather than guesswork.</p>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <section class="section" id="areas">
+    <p class="section-eyebrow reveal">Where Clients Visit From</p>
+    <h2 class="section-title reveal">KP Skin Care in <em>Summerlin</em> & Las Vegas</h2>
+    <p class="section-subtitle reveal">Every visit is at our Summerlin studio. Clients travel in from neighborhoods across the west valley.</p>
+    <div class="area-pills reveal">
+      {areas.map((area) => (
+        <a href={`/service-areas/#${area.id}`}>{area.name}</a>
+      ))}
+    </div>
+    <a href="/service-areas/" class="btn-ghost">Explore service areas</a>
+  </section>
+
+  <div class="divider"></div>
+
+  <section class="section" id="faqs">
+    <p class="section-eyebrow reveal">Questions</p>
+    <h2 class="section-title reveal">KP Skin Treatment <em>FAQs</em></h2>
+    <div class="faq-list reveal">
+      {faqs.map((faq) => (
+        <details class="faq-item">
+          <summary>{faq.q}</summary>
+          <p>{faq.a}</p>
+        </details>
+      ))}
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <section class="section" id="location">
+    <div class="location-panel">
+      <div class="contact-panel">
+        <p class="section-eyebrow">Visit the Studio</p>
+        <h2 class="section-title">One studio in <em>Summerlin</em></h2>
+        <p class="section-subtitle">All treatments are performed at our Summerlin treatment room — we do not travel to your home.</p>
+        <ul class="contact-facts">
+          <li>
+            <span>Address</span>
+            <p><a href={mapLink} target="_blank" rel="noopener noreferrer">{addressLine1}<br />{addressLine2}</a></p>
+          </li>
+          <li>
+            <span>Hours</span>
+            <p>{hoursWeek}<br />{hoursSunday}</p>
+          </li>
+          <li>
+            <span>Phone</span>
+            <p><a href={phoneHref}>{phoneDisplay}</a></p>
+          </li>
+        </ul>
+        <div class="contact-actions-page">
+          <a class="btn-outline" href={mapLink} target="_blank" rel="noopener noreferrer">Get Directions</a>
+          <a class="btn-primary" href="/contact/">Contact</a>
+        </div>
+      </div>
+      <div class="map-frame">
+        <iframe title="Map to HALE Advanced Aesthetics in Summerlin" src={mapEmbed} loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+    </div>
+  </section>
+
+  <VisitCta />
+</BaseLayout>

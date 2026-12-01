@@ -2,15 +2,15 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
 ---
-<BaseLayout title="Page not found" description="This page is not on the HALE Advanced Aesthetics website.">
+<BaseLayout title="Page not found" description="This page is not on the HALE Advanced Aesthetics website." indexable={false}>
   <PageHero eyebrow="404" subtitle="That page is not here. Head back to the studio, or book a visit.">
     This page has <em>moved.</em>
   </PageHero>
   <section class="section" style="padding-top:36px">
     <div class="hero-actions">
       <a class="btn-primary" href="/">Back home</a>
-      <a class="btn-ghost" href="/services">View treatments</a>
-      <a class="btn-ghost" href="/contact">Contact</a>
+      <a class="btn-ghost" href="/services/">View treatments</a>
+      <a class="btn-ghost" href="/contact/">Contact</a>
     </div>
   </section>
 </BaseLayout>

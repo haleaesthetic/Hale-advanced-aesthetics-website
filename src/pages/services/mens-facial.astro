@@ -1,0 +1,305 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import Reviews from '../../components/Reviews.astro';
+import VisitCta from '../../components/VisitCta.astro';
+import ServiceRail from '../../components/ServiceRail.astro';
+import { addressLine1, addressLine2, hoursSunday, hoursWeek, mapEmbed, mapLink, phoneDisplay, phoneHref } from '../../data/site';
+import '../../styles/service-page.css';
+
+// Verified from src/content/services-body.html (#mens-facial)
+const includes = ['Deep cleansing', 'Exfoliation or enzyme therapy', 'Extractions', 'LED therapy', 'SPF protection'];
+const bestFor = ['Razor bumps', 'Congestion', 'Texture', 'Anti-aging'];
+
+const steps = [
+  { t: 'Deep cleansing', d: 'Your facial starts with a deep cleanse to clear away oil, sweat, and daily buildup.' },
+  { t: 'Exfoliation or enzyme therapy', d: 'Exfoliation or enzyme therapy helps smooth texture and loosen congestion.' },
+  { t: 'Extractions', d: 'Careful extractions clear congested pores where appropriate for your skin.' },
+  { t: 'LED therapy', d: 'LED therapy is included as part of your personalized treatment.' },
+  { t: 'SPF protection', d: 'Your visit finishes with SPF protection to help defend the skin afterward.' },
+];
+
+const areas = [
+  { id: 'summerlin', name: 'Summerlin' },
+  { id: 'the-trails', name: 'The Trails' },
+  { id: 'downtown-summerlin', name: 'Downtown Summerlin' },
+  { id: 'the-lakes', name: 'The Lakes' },
+  { id: 'peccole-ranch', name: 'Peccole Ranch' },
+  { id: 'the-ridges', name: 'The Ridges' },
+  { id: 'centennial-hills', name: 'Centennial Hills' },
+  { id: 'spring-valley', name: 'Spring Valley' },
+  { id: 'summerlin-south', name: 'Summerlin South' },
+];
+
+const faqs = [
+  { q: "What is the Men's Corrective Facial?", a: "It is a results-driven facial designed for men's skin concerns, including congestion, razor irritation, ingrown hairs, dehydration, and texture. The treatment runs about 60 minutes and is priced at $189." },
+  { q: 'What does the facial include?', a: 'It includes deep cleansing, exfoliation or enzyme therapy, extractions, LED therapy, and SPF protection — adapted to your skin after a quick assessment.' },
+  { q: 'Who is this facial for?', a: 'It is built for men dealing with razor bumps, congestion, oiliness, texture, or early signs of aging. No experience with facials is needed to book one.' },
+  { q: 'Can it help with razor bumps and ingrown hairs?', a: 'It is designed with razor irritation and ingrown hairs in mind. Your esthetician can also suggest simple homecare and post-shave habits to support smoother skin.' },
+  { q: 'How often should I come in?', a: 'That depends on your skin and goals. Your esthetician can suggest a comfortable rhythm, whether you are maintaining results or working on a specific concern.' },
+  { q: 'Do I need a deposit to book?', a: 'A $20 deposit secures your appointment and is applied toward your service. Treatment programs can also be paid over time with Cherry, Klarna, or Afterpay.' },
+  { q: 'Is this a good starting point for skin care for men?', a: 'Yes. It is built around skin care for men — congestion, razor irritation, ingrown hairs, and texture — and your esthetician can recommend a simple routine to maintain results between visits.' },
+];
+---
+<BaseLayout
+  title="Men's Facial - HALE Advanced Aesthetics Med Spa"
+  description="Book a Men's Corrective Facial at HALE Advanced Aesthetics - results-driven care for congestion, razor irritation, ingrown hairs, and clearer, calmer skin."
+  schemaFaqs={faqs}
+>
+  <PageHero
+    eyebrow="Corrective Skincare for Men · Summerlin"
+    subtitle="A results-driven Men's Facial in Summerlin that targets congestion, razor irritation, and dehydration to leave skin clearer, healthier, and refreshed."
+    image="/photos/service-mens.png"
+    imageAlt="Men's Corrective Facial in Summerlin, Las Vegas"
+  >
+    Men's <em>Facial</em>
+  </PageHero>
+
+  <nav class="section-nav" aria-label="On this page">
+    <a href="#overview">Overview</a>
+    <a href="#why">Why HALE</a>
+    <a href="#treatments">Treatments</a>
+    <a href="#process">Our Process</a>
+    <a href="#areas">Service Areas</a>
+    <a href="#faqs">FAQs</a>
+  </nav>
+
+  <section class="section svc-lead reveal">
+    <p class="service-price">60 min · $189</p>
+    <div class="service-best svc-lead-tags">
+      {bestFor.map((tag) => <span class="service-tag">{tag}</span>)}
+    </div>
+    <p class="svc-lead-text">The Men's Corrective Facial is a results-driven treatment for men's skin concerns, including congestion, razor irritation, ingrown hairs, dehydration, and texture. Every visit is adapted to your skin so the facial works on what matters to you.</p>
+    <div class="hero-actions">
+      <button type="button" class="btn-primary" data-book>Book Your Treatment</button>
+      <a class="btn-ghost" href="/services/">View all treatments</a>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <section class="section" id="why">
+    <p class="section-eyebrow reveal">Why Choose HALE</p>
+    <h2 class="section-title reveal">Straightforward skincare, <em>real results</em></h2>
+    <p class="section-subtitle reveal">HALE Advanced Aesthetics is a luxury corrective skincare studio in Summerlin, led by founder and advanced esthetician Alexandra Rincón.</p>
+    <div class="credential-row">
+      <article class="credential reveal">
+        <p class="hero-info-label">No guesswork</p>
+        <p>Your esthetician assesses your skin and builds the facial around your concerns — simple, effective, and personalized.</p>
+      </article>
+      <article class="credential reveal">
+        <p class="hero-info-label">Advanced expertise</p>
+        <p>Treatments are performed by an advanced esthetician trained in corrective skincare for a results-driven approach.</p>
+      </article>
+      <article class="credential reveal">
+        <p class="hero-info-label">Easy to maintain</p>
+        <p>You leave with simple homecare and post-shave guidance, so looking after your skin does not become complicated.</p>
+      </article>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <section class="section" id="overview">
+    <div class="founder-section">
+      <div class="founder-img-wrap reveal">
+        <picture style="display:contents">
+          <source type="image/webp" srcset="/photos/opt/service-mens.webp" />
+          <img src="/photos/service-mens.png" alt="Men's Corrective Facial at the HALE studio in Summerlin" width="1402" height="1122" loading="lazy" decoding="async" />
+        </picture>
+      </div>
+      <div class="reveal">
+        <p class="section-eyebrow">The Treatment</p>
+        <h2 class="section-title">Built for <em>men's skin</em></h2>
+        <p class="founder-bio">The Men's Corrective Facial is designed around the concerns men deal with most — congestion, razor irritation, ingrown hairs, dehydration, and texture. Deep cleansing, exfoliation or enzyme therapy, extractions, LED therapy, and SPF protection are personalized to your skin.</p>
+        <div class="service-includes" style="margin-top:22px">
+          <p class="service-includes-label">Includes</p>
+          <ul>
+            {includes.map((item) => <li>{item}</li>)}
+          </ul>
+        </div>
+        <div class="hero-actions" style="margin-top:24px">
+          <button type="button" class="btn-primary" data-book>Book Your Treatment</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <ServiceRail current="mens-facial" />
+
+  <div class="divider"></div>
+
+  <section class="section" id="tailored">
+    <p class="section-eyebrow reveal">What Makes It Different</p>
+    <h2 class="section-title reveal">Why men's skin benefits from a tailored facial</h2>
+    <p class="section-subtitle reveal">Shaving, oil, and daily exposure give men's skin its own needs — a tailored facial meets them directly.</p>
+    <div class="svc-compare reveal">
+      <div class="svc-col">
+        <h3>A generic facial</h3>
+        <ul>
+          <li>The same routine regardless of shaving or skin type</li>
+          <li>Overlooks razor irritation and ingrown hairs</li>
+          <li>Little practical guidance for a simple routine</li>
+        </ul>
+      </div>
+      <div class="svc-col is-highlight">
+        <h3>A HALE men's facial</h3>
+        <ul>
+          <li>Built around congestion, razor bumps, and texture</li>
+          <li>Deep cleansing, extractions, and enzyme or exfoliation steps</li>
+          <li>Simple homecare and post-shave guidance to take home</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <Reviews />
+
+  <div class="divider"></div>
+
+  <section class="section" id="process">
+    <p class="section-eyebrow reveal">Our Process</p>
+    <h2 class="section-title reveal">What a men's facial visit looks like</h2>
+    <p class="section-subtitle reveal">A straightforward, personalized sequence from cleanse to SPF — adapted to your skin throughout.</p>
+    <ol class="process-steps">
+      {steps.map((step, i) => (
+        <li class="process-step reveal">
+          <span class="process-num">{String(i + 1).padStart(2, '0')}</span>
+          <div>
+            <h3 class="process-step-title">{step.t}</h3>
+            <p>{step.d}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <div class="divider"></div>
+
+  <section class="section" id="concerns">
+    <p class="section-eyebrow reveal">What It Helps</p>
+    <h2 class="section-title reveal">Common skin concerns a men's facial addresses</h2>
+    <p class="section-subtitle reveal">A few of the everyday issues this facial is designed to work on.</p>
+    <div class="credential-row">
+      <article class="credential reveal">
+        <p class="hero-info-label">Razor bumps & ingrowns</p>
+        <p>Shaving irritation and ingrown hairs are a common reason men book, and the facial is designed with them in mind.</p>
+      </article>
+      <article class="credential reveal">
+        <p class="hero-info-label">Congestion & oil</p>
+        <p>Deep cleansing and extractions help with clogged pores, blackheads, and the oiliness many men deal with.</p>
+      </article>
+      <article class="credential reveal">
+        <p class="hero-info-label">Texture & early aging</p>
+        <p>Exfoliation and LED therapy support smoother texture and the early signs of aging over time.</p>
+      </article>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <section class="section" id="routine">
+    <div class="founder-section">
+      <div class="reveal">
+        <p class="section-eyebrow">Keeping It Simple</p>
+        <h2 class="section-title">How facials fit a <em>simple routine</em></h2>
+        <p class="founder-bio">You do not need a complicated routine to see a difference. A professional facial handles the deeper work — cleansing, extractions, and exfoliation — while a short daily routine keeps things consistent at home. Good skin care for men does not have to be complicated.</p>
+        <p class="founder-bio" style="margin-top:14px;">At HALE, the goal is a routine you will actually keep. Your esthetician can recommend a few easy steps and a realistic visit rhythm so your skin stays on track without the fuss.</p>
+        <div class="hero-actions" style="margin-top:28px">
+          <button type="button" class="btn-primary" data-book>Book Your Treatment</button>
+        </div>
+      </div>
+      <div class="founder-img-wrap reveal">
+        <picture style="display:contents">
+          <source type="image/webp" srcset="/photos/opt/tranquil-facial-spa-treatment.webp" />
+          <img src="/photos/tranquil-facial-spa-treatment.png" alt="Facial treatment session at the HALE studio in Summerlin" width="1536" height="1024" loading="lazy" decoding="async" />
+        </picture>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <section class="section" id="homecare">
+    <p class="section-eyebrow reveal">Between Appointments</p>
+    <h2 class="section-title reveal">Easy skincare habits for men between visits</h2>
+    <div class="svc-panel reveal">
+      <p>A professional facial does the heavy lifting; a few simple habits keep your skin steady in between. None of this needs to be complicated:</p>
+      <ul class="svc-panel-list">
+        <li>Cleanse morning and night</li>
+        <li>Care for skin after shaving</li>
+        <li>Wear daily sun protection</li>
+        <li>Keep the routine consistent</li>
+      </ul>
+      <p>HALE treats homecare as part of the plan. Your esthetician can recommend a short, practical routine that fits how you actually live.</p>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <section class="section" id="areas">
+    <p class="section-eyebrow reveal">Where Clients Visit From</p>
+    <h2 class="section-title reveal">Men's Facials in <em>Summerlin</em> & Las Vegas</h2>
+    <p class="section-subtitle reveal">Every facial is performed at our Summerlin studio. Clients travel in from neighborhoods across the west valley.</p>
+    <div class="area-pills reveal">
+      {areas.map((area) => (
+        <a href={`/service-areas/#${area.id}`}>{area.name}</a>
+      ))}
+    </div>
+    <a href="/service-areas/" class="btn-ghost">Explore service areas</a>
+  </section>
+
+  <div class="divider"></div>
+
+  <section class="section" id="faqs">
+    <p class="section-eyebrow reveal">Questions</p>
+    <h2 class="section-title reveal">Men's Facial <em>FAQs</em></h2>
+    <div class="faq-list reveal">
+      {faqs.map((faq) => (
+        <details class="faq-item">
+          <summary>{faq.q}</summary>
+          <p>{faq.a}</p>
+        </details>
+      ))}
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <section class="section" id="location">
+    <div class="location-panel">
+      <div class="contact-panel">
+        <p class="section-eyebrow">Visit the Studio</p>
+        <h2 class="section-title">One studio in <em>Summerlin</em></h2>
+        <p class="section-subtitle">All men's facials are performed at our Summerlin treatment room — we do not travel to your home.</p>
+        <ul class="contact-facts">
+          <li>
+            <span>Address</span>
+            <p><a href={mapLink} target="_blank" rel="noopener noreferrer">{addressLine1}<br />{addressLine2}</a></p>
+          </li>
+          <li>
+            <span>Hours</span>
+            <p>{hoursWeek}<br />{hoursSunday}</p>
+          </li>
+          <li>
+            <span>Phone</span>
+            <p><a href={phoneHref}>{phoneDisplay}</a></p>
+          </li>
+        </ul>
+        <div class="contact-actions-page">
+          <a class="btn-outline" href={mapLink} target="_blank" rel="noopener noreferrer">Get Directions</a>
+          <a class="btn-primary" href="/contact/">Contact</a>
+        </div>
+      </div>
+      <div class="map-frame">
+        <iframe title="Map to HALE Advanced Aesthetics in Summerlin" src={mapEmbed} loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+    </div>
+  </section>
+
+  <VisitCta />
+</BaseLayout>

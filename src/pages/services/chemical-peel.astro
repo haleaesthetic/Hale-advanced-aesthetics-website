@@ -1,0 +1,312 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import Reviews from '../../components/Reviews.astro';
+import VisitCta from '../../components/VisitCta.astro';
+import ServiceRail from '../../components/ServiceRail.astro';
+import { addressLine1, addressLine2, hoursSunday, hoursWeek, mapEmbed, mapLink, phoneDisplay, phoneHref } from '../../data/site';
+import '../../styles/service-page.css';
+
+// Verified from src/content/services-body.html (#chemical-peel)
+const includes = ['Skin consultation', 'Double cleanse', 'Customized peel', 'Customized exfoliation', 'Advanced hydration', 'LED therapy'];
+const bestFor = ['Pigmentation', 'Acne', 'Texture', 'Radiance'];
+
+const steps = [
+  { t: 'Skin consultation', d: 'Your visit begins with a consultation so the right peel and strength are chosen for your skin.' },
+  { t: 'Double cleanse', d: 'A thorough double cleanse prepares the skin and removes buildup before the peel.' },
+  { t: 'Customized peel & exfoliation', d: 'A customized professional peel and exfoliation are applied to target your specific concerns.' },
+  { t: 'Advanced hydration', d: 'Hydration helps keep the skin comfortable and supported after the peel.' },
+  { t: 'LED therapy', d: 'The session finishes with LED therapy as part of your personalized treatment.' },
+];
+
+const peelLines = ['Mesoestetic Mesopeel', 'PCA Skin Peels', 'BioRePeel Cl3'];
+
+const areas = [
+  { id: 'summerlin', name: 'Summerlin' },
+  { id: 'the-trails', name: 'The Trails' },
+  { id: 'downtown-summerlin', name: 'Downtown Summerlin' },
+  { id: 'the-lakes', name: 'The Lakes' },
+  { id: 'peccole-ranch', name: 'Peccole Ranch' },
+  { id: 'the-ridges', name: 'The Ridges' },
+  { id: 'centennial-hills', name: 'Centennial Hills' },
+  { id: 'spring-valley', name: 'Spring Valley' },
+  { id: 'summerlin-south', name: 'Summerlin South' },
+];
+
+const faqs = [
+  { q: 'What is the HALE Advanced Chemical Peel?', a: 'It is a customized professional chemical peel designed to target acne, pigmentation, texture, and visible signs of aging while improving clarity and radiance. Pricing starts at $225.' },
+  { q: 'What does the chemical peel include?', a: 'It includes a skin consultation, a double cleanse, a customized peel and exfoliation, advanced hydration, and LED therapy — tailored to your skin after your consultation.' },
+  { q: 'Which professional peels do you use?', a: 'HALE uses professional peel lines including Mesoestetic Mesopeel, PCA Skin Peels, and BioRePeel Cl3. Your esthetician selects the most suitable option for your skin.' },
+  { q: 'How do I know which peel is right for me?', a: 'Your consultation determines this. Your esthetician assesses your skin and goals, then customizes the peel and its strength accordingly.' },
+  { q: 'Will my skin peel afterward?', a: 'Reactions vary from person to person and from peel to peel. Your esthetician will explain what to expect for your chosen peel and how to care for your skin afterward.' },
+  { q: 'Do I need a deposit to book?', a: 'A $20 deposit secures your appointment and is applied toward your service. Treatment programs can also be paid over time with Cherry, Klarna, or Afterpay.' },
+];
+---
+<BaseLayout
+  title="Chemical Peel - HALE Advanced Aesthetics Med Spa"
+  description="Book a customized Chemical Peel at HALE Advanced Aesthetics - a professional peel for pigmentation, acne, and texture that reveals brighter, clearer skin."
+  schemaFaqs={faqs}
+>
+  <PageHero
+    eyebrow="Professional Peels · Summerlin"
+    subtitle="A customized Chemical Peel in Summerlin that targets pigmentation, acne, and uneven texture to reveal clearer, smoother, more radiant-looking skin."
+    image="/photos/service-chemical-peel.png"
+    imageAlt="Advanced Chemical Peel treatment in Summerlin, Las Vegas"
+  >
+    Chemical <em>Peel</em>
+  </PageHero>
+
+  <nav class="section-nav" aria-label="On this page">
+    <a href="#overview">Overview</a>
+    <a href="#why">Why HALE</a>
+    <a href="#treatments">Treatments</a>
+    <a href="#process">Our Process</a>
+    <a href="#areas">Service Areas</a>
+    <a href="#faqs">FAQs</a>
+  </nav>
+
+  <section class="section svc-lead reveal">
+    <p class="service-price">Starting at $225</p>
+    <div class="service-best svc-lead-tags">
+      {bestFor.map((tag) => <span class="service-tag">{tag}</span>)}
+    </div>
+    <p class="svc-lead-text">The HALE Advanced Chemical Peel is a customized professional peel designed to target acne, pigmentation, texture, and visible signs of aging while improving clarity and radiance. Every peel is chosen for your skin after a consultation.</p>
+    <div class="hero-actions">
+      <button type="button" class="btn-primary" data-book>Book Your Treatment</button>
+      <a class="btn-ghost" href="/services/">View all treatments</a>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <section class="section" id="why">
+    <p class="section-eyebrow reveal">Why Choose HALE</p>
+    <h2 class="section-title reveal">Professional peels, <em>customized</em></h2>
+    <p class="section-subtitle reveal">HALE Advanced Aesthetics is a luxury corrective skincare studio in Summerlin, led by founder and advanced esthetician Alexandra Rincón.</p>
+    <div class="credential-row">
+      <article class="credential reveal">
+        <p class="hero-info-label">Chosen for your skin</p>
+        <p>The peel and its strength are selected after a skin analysis, so the treatment matches your concerns rather than a fixed menu.</p>
+      </article>
+      <article class="credential reveal">
+        <p class="hero-info-label">Professional peel lines</p>
+        <p>HALE works with trusted professional peel lines, applied by an advanced esthetician trained in corrective skincare.</p>
+      </article>
+      <article class="credential reveal">
+        <p class="hero-info-label">Guidance that lasts</p>
+        <p>You leave with clear aftercare and homecare guidance, because how you treat your skin afterward affects your result.</p>
+      </article>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <section class="section" id="overview">
+    <div class="founder-section">
+      <div class="founder-img-wrap reveal">
+        <picture style="display:contents">
+          <source type="image/webp" srcset="/photos/opt/service-chemical-peel.webp" />
+          <img src="/photos/service-chemical-peel.png" alt="Advanced Chemical Peel treatment at the HALE studio in Summerlin" width="1536" height="1024" loading="lazy" decoding="async" />
+        </picture>
+      </div>
+      <div class="reveal">
+        <p class="section-eyebrow">The Treatment</p>
+        <h2 class="section-title">A peel matched <em>to your skin</em></h2>
+        <p class="founder-bio">The Advanced Chemical Peel is a customized treatment designed to target acne, pigmentation, texture, and visible signs of aging. Rather than a single standard formula, your esthetician selects a professional peel and strength after a consultation, then supports the skin with hydration and LED therapy.</p>
+        <div class="service-includes" style="margin-top:22px">
+          <p class="service-includes-label">Includes</p>
+          <ul>
+            {includes.map((item) => <li>{item}</li>)}
+          </ul>
+        </div>
+        <div class="service-includes" style="margin-top:18px">
+          <p class="service-includes-label">Professional peel lines used</p>
+          <ul>
+            {peelLines.map((item) => <li>{item}</li>)}
+          </ul>
+        </div>
+        <div class="hero-actions" style="margin-top:24px">
+          <button type="button" class="btn-primary" data-book>Book Your Treatment</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <ServiceRail current="chemical-peel" />
+
+  <div class="divider"></div>
+
+  <section class="section" id="professional">
+    <p class="section-eyebrow reveal">What Makes It Different</p>
+    <h2 class="section-title reveal">Why professional peels differ from at-home exfoliation</h2>
+    <p class="section-subtitle reveal">At-home exfoliants have their place, but professional peels are chosen and applied with far more control.</p>
+    <div class="svc-compare reveal">
+      <div class="svc-col">
+        <h3>At-home exfoliation</h3>
+        <ul>
+          <li>One general product used for every concern</li>
+          <li>Easy to over-exfoliate and irritate the skin</li>
+          <li>No professional assessment of strength or suitability</li>
+        </ul>
+      </div>
+      <div class="svc-col is-highlight">
+        <h3>A professional HALE peel</h3>
+        <ul>
+          <li>Peel and strength chosen after a skin consultation</li>
+          <li>Applied by an advanced esthetician with aftercare support</li>
+          <li>Targets pigmentation, acne, texture, and radiance</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <Reviews />
+
+  <div class="divider"></div>
+
+  <section class="section" id="process">
+    <p class="section-eyebrow reveal">Our Process</p>
+    <h2 class="section-title reveal">What a chemical peel visit looks like</h2>
+    <p class="section-subtitle reveal">A careful, personalized sequence from consultation to the finishing step — adjusted to your skin throughout.</p>
+    <ol class="process-steps">
+      {steps.map((step, i) => (
+        <li class="process-step reveal">
+          <span class="process-num">{String(i + 1).padStart(2, '0')}</span>
+          <div>
+            <h3 class="process-step-title">{step.t}</h3>
+            <p>{step.d}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <div class="divider"></div>
+
+  <section class="section" id="prepare">
+    <p class="section-eyebrow reveal">Before You Come In</p>
+    <h2 class="section-title reveal">How to prepare your skin for a chemical peel</h2>
+    <p class="section-subtitle reveal">A little preparation helps your peel go smoothly and keeps your skin comfortable.</p>
+    <div class="credential-row">
+      <article class="credential reveal">
+        <p class="hero-info-label">Pause strong actives</p>
+        <p>If you use retinoids or strong exfoliants, mention them when you book so your esthetician can advise on timing.</p>
+      </article>
+      <article class="credential reveal">
+        <p class="hero-info-label">Protect from the sun</p>
+        <p>Avoid heavy sun exposure before your appointment, since recently sun-exposed skin may not be ready for a peel.</p>
+      </article>
+      <article class="credential reveal">
+        <p class="hero-info-label">Share your history</p>
+        <p>Tell your esthetician about past peels, reactions, and your current routine so the right peel can be chosen.</p>
+      </article>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <section class="section" id="aftercare">
+    <div class="founder-section">
+      <div class="reveal">
+        <p class="section-eyebrow">Afterward</p>
+        <h2 class="section-title">What to expect <em>after a peel</em></h2>
+        <p class="founder-bio">Because reactions vary with the peel and the person, the most reliable guidance comes from your esthetician. At HALE, your treatment includes aftercare advice so you know how to support your skin as it recovers.</p>
+        <p class="founder-bio" style="margin-top:14px;">In general, gentle care and daily sun protection are important after any peel, and it helps to avoid picking at the skin. If you have questions about your own recovery, your provider is the right person to ask.</p>
+        <div class="hero-actions" style="margin-top:28px">
+          <button type="button" class="btn-primary" data-book>Book Your Treatment</button>
+        </div>
+      </div>
+      <div class="founder-img-wrap reveal">
+        <picture style="display:contents">
+          <source type="image/webp" srcset="/photos/opt/serene-spa-facial-treatment.webp" />
+          <img src="/photos/serene-spa-facial-treatment.png" alt="Professional treatment session at the HALE studio in Summerlin" width="1536" height="1024" loading="lazy" decoding="async" />
+        </picture>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <section class="section" id="choosing">
+    <p class="section-eyebrow reveal">Choosing a Peel</p>
+    <h2 class="section-title reveal">Choosing the right peel for your skin</h2>
+    <div class="svc-panel reveal">
+      <p>There is no single best peel — the right choice depends on your concern, your skin type, and your history. That is why the consultation matters as much as the treatment itself:</p>
+      <ul class="svc-panel-list">
+        <li>Your main concern — pigmentation, acne, texture, or radiance</li>
+        <li>Your skin type and sensitivity</li>
+        <li>Past peels and how your skin reacted</li>
+        <li>Your routine and downtime preferences</li>
+      </ul>
+      <p>Using professional peel lines, your esthetician matches the peel and its strength to your skin, and can build it into a longer plan if that suits your goals.</p>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <section class="section" id="areas">
+    <p class="section-eyebrow reveal">Where Clients Visit From</p>
+    <h2 class="section-title reveal">Chemical Peels in <em>Summerlin</em> & Las Vegas</h2>
+    <p class="section-subtitle reveal">Every peel is performed at our Summerlin studio. Clients travel in from neighborhoods across the west valley.</p>
+    <div class="area-pills reveal">
+      {areas.map((area) => (
+        <a href={`/service-areas/#${area.id}`}>{area.name}</a>
+      ))}
+    </div>
+    <a href="/service-areas/" class="btn-ghost">Explore service areas</a>
+  </section>
+
+  <div class="divider"></div>
+
+  <section class="section" id="faqs">
+    <p class="section-eyebrow reveal">Questions</p>
+    <h2 class="section-title reveal">Chemical Peel <em>FAQs</em></h2>
+    <div class="faq-list reveal">
+      {faqs.map((faq) => (
+        <details class="faq-item">
+          <summary>{faq.q}</summary>
+          <p>{faq.a}</p>
+        </details>
+      ))}
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <section class="section" id="location">
+    <div class="location-panel">
+      <div class="contact-panel">
+        <p class="section-eyebrow">Visit the Studio</p>
+        <h2 class="section-title">One studio in <em>Summerlin</em></h2>
+        <p class="section-subtitle">All chemical peels are performed at our Summerlin treatment room — we do not travel to your home.</p>
+        <ul class="contact-facts">
+          <li>
+            <span>Address</span>
+            <p><a href={mapLink} target="_blank" rel="noopener noreferrer">{addressLine1}<br />{addressLine2}</a></p>
+          </li>
+          <li>
+            <span>Hours</span>
+            <p>{hoursWeek}<br />{hoursSunday}</p>
+          </li>
+          <li>
+            <span>Phone</span>
+            <p><a href={phoneHref}>{phoneDisplay}</a></p>
+          </li>
+        </ul>
+        <div class="contact-actions-page">
+          <a class="btn-outline" href={mapLink} target="_blank" rel="noopener noreferrer">Get Directions</a>
+          <a class="btn-primary" href="/contact/">Contact</a>
+        </div>
+      </div>
+      <div class="map-frame">
+        <iframe title="Map to HALE Advanced Aesthetics in Summerlin" src={mapEmbed} loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+    </div>
+  </section>
+
+  <VisitCta />
+</BaseLayout>

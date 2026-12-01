@@ -1,0 +1,281 @@
+/*
+ * Shared styles for individual service pages (/services/<slug>/).
+ * Extracted verbatim from the approved Signature Facial master so every service
+ * page renders identically. Class-based and prefixed — loaded only on pages that
+ * import it, so it never affects other pages or the master's own scoped copy.
+ * Reuses existing design tokens from global.css; adds no new tokens.
+ */
+.svc-lead {
+  max-width: 820px;
+  margin-left: auto;
+  margin-right: auto;
+  text-align: center;
+}
+.svc-lead-tags { justify-content: center; margin: 14px 0 20px; }
+.svc-lead-text {
+  font-size: 0.95rem;
+  color: var(--text-mid);
+  line-height: 1.75;
+  max-width: 640px;
+  margin: 0 auto 28px;
+}
+.svc-lead .hero-actions { justify-content: center; }
+
+/* SEO 1 — comparison columns */
+.svc-compare {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+  margin-top: 8px;
+}
+.svc-col {
+  background: rgba(250, 246, 239, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  border-radius: 16px;
+  padding: 26px 24px;
+  box-shadow: var(--shadow);
+}
+.svc-col.is-highlight {
+  background: rgba(160, 114, 74, 0.06);
+  border-color: var(--line);
+}
+.svc-col h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 400;
+  font-size: 1.5rem;
+  color: var(--text-dark);
+  margin-bottom: 16px;
+}
+.svc-col.is-highlight h3 { color: var(--caramel-dark); }
+.svc-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+.svc-col li {
+  font-size: 0.9rem;
+  color: var(--text-mid);
+  line-height: 1.6;
+  padding-left: 18px;
+  position: relative;
+}
+.svc-col li::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 0.55em;
+  width: 5px; height: 5px;
+  border-radius: 50%;
+  background: var(--caramel-soft);
+}
+
+/* SEO 4 — highlighted information panel */
+.svc-panel {
+  max-width: 900px;
+  background: rgba(160, 114, 74, 0.06);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 36px;
+  box-shadow: var(--shadow);
+}
+.svc-panel p {
+  font-size: 0.95rem;
+  color: var(--text-mid);
+  line-height: 1.8;
+  margin-bottom: 16px;
+}
+.svc-panel p:last-child { margin-bottom: 0; }
+.svc-panel-list {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px 24px;
+  margin: 18px 0 22px;
+}
+.svc-panel-list li {
+  font-size: 0.9rem;
+  color: var(--text-dark);
+  padding-left: 18px;
+  position: relative;
+}
+.svc-panel-list li::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 0.5em;
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--caramel);
+}
+
+/* Our Treatments — horizontal services rail */
+/* Header row: heading text on the left, scroll buttons opposite on the right */
+.svc-rail-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
+  margin-bottom: 36px;
+}
+.svc-rail-head-text { max-width: 640px; }
+.svc-rail-head-text .section-subtitle { margin-bottom: 0; }
+.svc-rail-nav {
+  display: flex;
+  gap: 10px;
+  flex-shrink: 0;
+}
+.svc-rail-more {
+  display: flex;
+  justify-content: flex-start;
+  margin-top: 28px;
+}
+.svc-rail-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: var(--warm-white);
+  color: var(--caramel-dark);
+  font-size: 1.4rem;
+  line-height: 1;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow);
+  transition: background 0.2s var(--ease), opacity 0.2s var(--ease);
+}
+.svc-rail-btn:hover { background: rgba(160, 114, 74, 0.08); }
+.svc-rail-btn:disabled { opacity: 0.35; cursor: default; }
+.svc-rail {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(230px, 1fr);
+  gap: 18px;
+  overflow-x: auto;
+  padding: 4px;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.svc-rail::-webkit-scrollbar { display: none; }
+.svc-rail-card {
+  scroll-snap-align: start;
+  text-decoration: none;
+  background: var(--warm-white);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.4s var(--ease), box-shadow 0.4s var(--ease);
+}
+.svc-rail-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-hover); }
+.svc-rail-card img { width: 100%; height: 160px; object-fit: cover; display: block; }
+.svc-rail-card.is-current { border-color: var(--caramel-soft); }
+.svc-rail-body { padding: 16px 18px 20px; }
+.svc-rail-current {
+  display: inline-block;
+  font-size: 0.56rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--caramel);
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+.svc-rail-body h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 400;
+  font-size: 1.35rem;
+  color: var(--text-dark);
+  line-height: 1.2;
+  margin-bottom: 6px;
+}
+.svc-rail-body p {
+  font-size: 0.78rem;
+  letter-spacing: 0.04em;
+  color: var(--caramel-dark);
+}
+
+/* Numbered process steps — styled to match existing .credential cards */
+.process-steps {
+  list-style: none;
+  display: grid;
+  gap: 16px;
+  margin-top: 8px;
+}
+.process-step {
+  display: flex;
+  gap: 18px;
+  align-items: flex-start;
+  background: rgba(250, 246, 239, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  border-radius: 16px;
+  padding: 22px 24px;
+  box-shadow: var(--shadow);
+}
+.process-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.7rem;
+  font-weight: 400;
+  color: var(--caramel);
+  line-height: 1;
+  min-width: 42px;
+}
+.process-step-title {
+  font-family: 'Jost', sans-serif;
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: var(--text-dark);
+  margin-bottom: 6px;
+}
+.process-step p { font-size: 0.88rem; color: var(--text-mid); line-height: 1.6; }
+
+/* FAQ — accessible native disclosure, no JS */
+.faq-list {
+  max-width: 760px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.faq-item {
+  background: rgba(250, 246, 239, 0.72);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 4px 22px;
+  box-shadow: var(--shadow);
+}
+.faq-item summary {
+  cursor: pointer;
+  list-style: none;
+  padding: 18px 0;
+  font-family: 'Jost', sans-serif;
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: var(--text-dark);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+.faq-item summary::-webkit-details-marker { display: none; }
+.faq-item summary::after {
+  content: '+';
+  color: var(--caramel);
+  font-size: 1.3rem;
+  line-height: 1;
+  transition: transform 0.2s var(--ease);
+}
+.faq-item[open] summary::after { transform: rotate(45deg); }
+.faq-item p {
+  font-size: 0.9rem;
+  color: var(--text-mid);
+  line-height: 1.75;
+  padding: 0 0 20px;
+  margin: 0;
+}
+
+@media (max-width: 768px) {
+  .process-step { padding: 20px; gap: 14px; }
+  .svc-compare { grid-template-columns: 1fr; }
+  .svc-panel { padding: 28px 22px; }
+  .svc-panel-list { grid-template-columns: 1fr; }
+  .svc-rail { grid-auto-columns: minmax(200px, 78%); }
+  .svc-rail-head { gap: 16px; margin-bottom: 26px; }
+}

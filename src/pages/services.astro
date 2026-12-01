@@ -3,10 +3,11 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
 import VisitCta from '../components/VisitCta.astro';
 import servicesHtml from '../content/services-body.html?raw';
+import { addressLine1, addressLine2, hoursSunday, hoursWeek, mapEmbed, mapLink, phoneDisplay, phoneHref } from '../data/site';
 ---
 <BaseLayout
-  title="Services"
-  description="Personalized facials, acne treatments, microneedling, chemical peels, body contouring, homecare, and treatment programs at HALE Advanced Aesthetics in Summerlin."
+  title="Skincare & Med Spa Services in Summerlin, Nevada"
+  description="Explore facials, acne treatments, microneedling, chemical peels, and body contouring at HALE Advanced Aesthetics, a med spa in Summerlin, Las Vegas."
 >
   <PageHero
     eyebrow="What We Offer"
@@ -27,5 +28,58 @@ import servicesHtml from '../content/services-body.html?raw';
   </nav>
 
   <div class="services-root" set:html={servicesHtml} />
+
+  <div class="divider"></div>
+
+  <!-- Service areas + studio map, combined, just before the footer CTA -->
+  <section class="section">
+    <div class="location-panel">
+      <div class="contact-panel">
+        <p class="section-eyebrow">Where to Find Us</p>
+        <h2 class="section-title">Our <em>Las Vegas</em> studio</h2>
+        <p class="section-subtitle">Every treatment is performed at our Summerlin studio in Las Vegas. Explore the communities we serve below.</p>
+        <ul class="contact-facts">
+          <li>
+            <span>Address</span>
+            <p><a href={mapLink} target="_blank" rel="noopener noreferrer">{addressLine1}<br />{addressLine2}</a></p>
+          </li>
+          <li>
+            <span>Hours</span>
+            <p>{hoursWeek}<br />{hoursSunday}</p>
+          </li>
+          <li>
+            <span>Phone</span>
+            <p><a href={phoneHref}>{phoneDisplay}</a></p>
+          </li>
+        </ul>
+        <div class="contact-actions-page">
+          <a class="btn-outline" href={mapLink} target="_blank" rel="noopener noreferrer">Get Directions</a>
+          <a class="btn-primary" href="/contact/">Contact</a>
+        </div>
+      </div>
+      <div class="map-frame">
+        <iframe title="Map to HALE Advanced Aesthetics in Las Vegas" src={mapEmbed} loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+    </div>
+    <div class="area-pills reveal" style="margin-top:40px">
+      <a href="/service-areas/summerlin/">Summerlin</a>
+      <a href="/service-areas/summerlin-south/">Summerlin South</a>
+      <a href="/service-areas/downtown-summerlin/">Downtown Summerlin</a>
+      <a href="/service-areas/the-trails/">The Trails</a>
+      <a href="/service-areas/the-lakes/">The Lakes</a>
+      <a href="/service-areas/the-ridges/">The Ridges</a>
+      <a href="/service-areas/peccole-ranch/">Peccole Ranch</a>
+      <a href="/service-areas/centennial-hills/">Centennial Hills</a>
+      <a href="/service-areas/spring-valley/">Spring Valley</a>
+      <a href="/service-areas/lone-mountain/">Lone Mountain</a>
+      <a href="/service-areas/providence/">Providence</a>
+      <a href="/service-areas/skye-canyon/">Skye Canyon</a>
+      <a href="/service-areas/blue-diamond/">Blue Diamond</a>
+      <a href="/service-areas/north-las-vegas/">North Las Vegas</a>
+      <a href="/service-areas/downtown-las-vegas/">Downtown Las Vegas</a>
+      <a href="/service-areas/">All service areas</a>
+    </div>
+  </section>
+
   <VisitCta />
 </BaseLayout>
