@@ -1,0 +1,19 @@
+/*
+ * COMPAT SHIM — do not delete.
+ *
+ * The external weekly blog-publishing tool hard-codes this exact URL
+ * (/_astro/about.DTdY6YYx.css) into every page it generates, for the site's
+ * nav/footer styles. That path originally pointed at a content-hashed Astro
+ * bundle that 404s after any rebuild, which broke every blog page's header and
+ * footer. We cannot change the tool.
+ *
+ * Because the tool always emits this same fixed hash, we "adopt" the URL by
+ * shipping a real static file here (public/ is copied verbatim into the build).
+ * It simply pulls in the stable, maintained shell stylesheet, so every blog
+ * page the tool publishes — past and future — gets correct nav/footer styling
+ * automatically with no manual patching.
+ *
+ * Canonical styles live in /blog-shell.css (kept in sync with global.css +
+ * site.css). Edit there, not here.
+ */
+@import url("/blog-shell.css");
