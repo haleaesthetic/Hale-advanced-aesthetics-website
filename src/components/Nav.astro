@@ -5,13 +5,39 @@ const current = Astro.url.pathname.replace(/\/$/, '') || '/';
 ---
 <nav id="main-nav">
   <a href="/" class="nav-logo">
-    <img src="/photos/logo.png" alt="HALE Advanced Aesthetics" />
+    <picture style="display:contents">
+      <source type="image/webp" srcset="/photos/opt/logo-opt.webp" />
+      <img src="/photos/opt/logo-opt.png" alt="HALE Advanced Aesthetics" width="380" height="246" />
+    </picture>
   </a>
   <ul class="nav-links" id="nav-links">
     {navItems.map((item) => (
-      <li>
-        <a href={item.href} aria-current={current === item.href ? 'page' : undefined}>{item.label}</a>
-      </li>
+      item.children ? (
+        <li class="has-dropdown">
+          <a
+            href={item.href}
+            class="nav-parent"
+            aria-current={current === item.href ? 'page' : undefined}
+            aria-haspopup="true"
+          >
+            {item.label}
+            <svg class="nav-caret" width="9" height="6" viewBox="0 0 9 6" aria-hidden="true"><path d="M1 1l3.5 3.5L8 1" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <div class="nav-dropdown">
+            <ul class={item.wide ? 'nav-dropdown-inner is-wide' : 'nav-dropdown-inner'}>
+              {item.children.map((child) => (
+                <li>
+                  <a href={child.href} aria-current={current === child.href ? 'page' : undefined}>{child.label}</a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </li>
+      ) : (
+        <li>
+          <a href={item.href} aria-current={current === item.href ? 'page' : undefined}>{item.label}</a>
+        </li>
+      )
     ))}
   </ul>
   <button type="button" class="nav-book" data-book>Book Now</button>

@@ -2,38 +2,94 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
 import VisitCta from '../components/VisitCta.astro';
-import { phoneDisplay, phoneHref } from '../data/site';
+import { addressLine1, addressLine2, mapLink, phoneDisplay, phoneHref } from '../data/site';
+
+const siteUrl = 'https://haleadvancedaestheticlv.com/';
 ---
 <BaseLayout
-  title="Terms & Conditions"
-  description="Appointment, deposit, treatment, and website terms for HALE Advanced Aesthetics in Summerlin, Las Vegas."
+  title="Terms & Conditions - HALE Advanced Aesthetics"
+  description="Review the Terms & Conditions that govern your use of the HALE Advanced Aesthetics website, service information, bookings, and online communications."
 >
-  <PageHero eyebrow="Studio Policies" subtitle="These terms cover appointments, treatments, products, and use of this website.">
+  <PageHero eyebrow="Studio Policies" subtitle="The terms governing your use of our website, services information, and online communications.">
     Terms & <em>Conditions</em>
   </PageHero>
 
   <article class="legal">
-    <p class="legal-updated">Last updated November 22, 2026</p>
-    <p>HALE Advanced Aesthetics ("HALE," "we," "the studio") provides corrective skincare services at 9691 Trailwood Dr, Unit 109, Las Vegas, NV 89134. Booking a visit, buying a product or gift card, or using this website means you agree to these terms.</p>
+    <p class="legal-updated">Last updated December 1, 2026</p>
 
-    <h2>Appointments and deposits</h2>
-    <p>A $20 deposit is required to secure an appointment. The deposit is applied toward your service. Online booking is completed through Square. Please arrive with clean skin when you can, and share allergies, medications, and recent treatments before we begin.</p>
-    <p>If you need to move an appointment, contact the studio as soon as you can at <a href={phoneHref}>{phoneDisplay}</a> so the time can be offered to someone else. Missed appointments may need a new deposit before we can rebook.</p>
+    <h2>1. Introduction</h2>
+    <p>Welcome to HALE Advanced Aesthetics - Med Spa &amp; Skin Care Clinic ("HALE Advanced Aesthetics," "we," "our," or "us").</p>
+    <p>These Terms &amp; Conditions govern your access to and use of our website <a href={siteUrl} target="_blank" rel="noopener noreferrer">{siteUrl}</a>.</p>
+    <p>By accessing or using this website, you agree to these Terms &amp; Conditions. If you do not agree, please discontinue use of the website.</p>
 
-    <h2>Treatments and results</h2>
-    <p>Services are cosmetic and are performed by an advanced esthetician. They are not medical care, and they are not a substitute for a physician. We may decline or change a treatment if it is not appropriate for your skin that day.</p>
-    <p>Results vary. Photos on this website show real clients and are examples, not a promise of an identical outcome. Acne and pigmentation often need a series of visits. Follow the homecare instructions you are given, including sun protection.</p>
+    <h2>2. Website Use</h2>
+    <p>You agree to use this website only for lawful purposes. You must not:</p>
+    <ul>
+      <li>Use the website in a way that violates applicable laws or regulations</li>
+      <li>Attempt to gain unauthorized access to the website or its systems</li>
+      <li>Interfere with the website's operation, security, or availability</li>
+      <li>Submit false, misleading, abusive, or unlawful information</li>
+      <li>Use website content in a way that infringes the rights of others</li>
+    </ul>
+    <p>We reserve the right to restrict access to the website where reasonably necessary to protect our business, users, or website systems.</p>
 
-    <h2>Programs, products, and gift cards</h2>
-    <p>Treatment programs are customized. What is included, and the starting price, are described on the Services page and confirmed before you begin. Professional products, including Face Reality, are sold for your own use and should be chosen with a consultation when the formula is active.</p>
-    <p>Gift cards are sold through Square, can be used toward services, programs, or products at the studio, and are not redeemed for cash unless the law requires it.</p>
+    <h2>3. Services and Website Information</h2>
+    <p>Our website provides information about HALE Advanced Aesthetics, our aesthetic services, treatment options, appointment inquiries, and business location.</p>
+    <p>Website descriptions are provided for general informational purposes. The availability, suitability, and details of any service may vary. Information on this website does not guarantee a particular result or outcome.</p>
+    <p>Please contact us directly if you need clarification about a service or want to discuss whether a treatment may be appropriate for you.</p>
 
-    <h2>Financing</h2>
-    <p>Cherry, Klarna, and Afterpay are offered by those companies. Their approval, fees, and repayment terms are their own. HALE does not make credit decisions.</p>
+    <h2>4. No Medical Advice or Guaranteed Results</h2>
+    <p>Content on this website is provided for general informational purposes only and is not intended to replace professional medical advice, diagnosis, or treatment. Our services are cosmetic and are performed by an advanced esthetician; they are not a substitute for care from a qualified healthcare professional.</p>
+    <p>Do not rely on website content as a substitute for consultation with a qualified healthcare professional. Individual results from aesthetic treatments may vary depending on individual circumstances, skin condition, treatment selection, and other factors. Any before-and-after photographs shown are examples and are not a promise of an identical outcome.</p>
+    <p>No specific treatment result is guaranteed through information published on this website. If you have a medical concern, seek advice from an appropriately qualified healthcare professional.</p>
 
-    <h2>This website</h2>
-    <p>The text, photos, and logo on this site belong to HALE Advanced Aesthetics. You may not copy them for your own commercial use. Information on the site is for general education about our services and can change, including prices and hours.</p>
-    <p>Questions about these terms can be directed to the studio by phone at <a href={phoneHref}>{phoneDisplay}</a> or in person during business hours.</p>
+    <h2>5. Appointments and Bookings</h2>
+    <p>Our website allows visitors to contact us or request appointments. Online booking is completed through Square, our third-party scheduling and payment provider. A $20 deposit is required to secure an appointment; it is collected through the booking tool and applied toward your service.</p>
+    <p>Submitting an inquiry or appointment request does not automatically guarantee an appointment. Appointment confirmation, availability, and any applicable requirements are communicated by HALE Advanced Aesthetics or its authorized booking provider.</p>
+    <p>Any cancellation, rescheduling, payment, or no-show policies are communicated through the applicable booking process or directly by our business. If you need to change an appointment, please contact the studio as soon as possible at <a href={phoneHref}>{phoneDisplay}</a>.</p>
+
+    <h2>6. Intellectual Property</h2>
+    <p>Unless otherwise stated, website content, including text, photographs, graphics, logos, design elements, and other materials, belongs to HALE Advanced Aesthetics or is used with appropriate permission.</p>
+    <p>You may view and use website content for personal, non-commercial purposes. You may not copy, reproduce, modify, distribute, publish, or commercially exploit website content without prior written permission, except where permitted by applicable law.</p>
+
+    <h2>7. User Submissions and Communications</h2>
+    <p>If you submit information through our website or communication features, you are responsible for ensuring that the information is accurate and lawful. You must not submit content that is fraudulent, defamatory, abusive, threatening, unlawful, or that infringes another person's rights.</p>
+    <p>We reserve the right to disregard or remove inappropriate submissions where applicable. Submitting information through our website does not create a professional, medical, or treatment relationship.</p>
+
+    <h2>8. Third-Party Websites and Services</h2>
+    <p>Our website contains links to and embedded content from third-party services, including the Square booking platform, financing providers (Cherry, Klarna, and Afterpay), Google Maps, our review widget, our Google Business Profile, and social media platforms.</p>
+    <p>These third-party services are not controlled by HALE Advanced Aesthetics. We are not responsible for the content, availability, security, or privacy practices of external websites and services. Your use of those services is subject to their own terms and policies.</p>
+
+    <h2>9. Disclaimer of Warranties</h2>
+    <p>We make reasonable efforts to keep website information accurate and available. However, the website and its content are provided on an "as available" basis. We do not guarantee that:</p>
+    <ul>
+      <li>The website will always be available or uninterrupted</li>
+      <li>All website content will always be complete, current, or error-free</li>
+      <li>The website will be free from technical issues or harmful components</li>
+    </ul>
+    <p>To the extent permitted by applicable law, we disclaim warranties not expressly provided under these Terms.</p>
+
+    <h2>10. Limitation of Liability</h2>
+    <p>To the extent permitted by applicable law, HALE Advanced Aesthetics will not be liable for indirect, incidental, special, consequential, or punitive damages arising from your use of, or inability to use, this website.</p>
+    <p>Nothing in these Terms is intended to exclude or limit liability where such exclusion or limitation is prohibited by applicable law.</p>
+
+    <h2>11. Indemnification</h2>
+    <p>To the extent permitted by applicable law, you agree to be responsible for claims, losses, or expenses arising from your unlawful use of the website or your violation of these Terms, including infringement of another person's rights.</p>
+
+    <h2>12. Changes to These Terms</h2>
+    <p>We may revise these Terms &amp; Conditions at any time. Updated terms will be published on this page with a revised "Last updated" date. Your continued use of the website after changes are published indicates acceptance of the updated terms, to the extent permitted by applicable law.</p>
+
+    <h2>13. Governing Law</h2>
+    <p>These Terms &amp; Conditions are intended to be governed by the laws of the State of Nevada, United States, without regard to conflict-of-law principles, subject to any mandatory legal requirements that apply.</p>
+
+    <h2>14. Contact Information</h2>
+    <p>For questions about these Terms &amp; Conditions, contact:</p>
+    <p>
+      HALE Advanced Aesthetics - Med Spa &amp; Skin Care Clinic<br />
+      Address: <a href={mapLink} target="_blank" rel="noopener noreferrer">{addressLine1}, {addressLine2}</a><br />
+      Phone: <a href={phoneHref}>{phoneDisplay}</a><br />
+      Website: <a href={siteUrl} target="_blank" rel="noopener noreferrer">{siteUrl}</a>
+    </p>
   </article>
   <VisitCta />
 </BaseLayout>

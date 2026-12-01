@@ -1,0 +1,326 @@
+---
+// Shared renderer for individual Medical Spa location pages.
+// Design/structure mirror the approved Summerlin flagship page (homepage-matching
+// hero, same components and styles). All location-specific content comes from `loc`
+// (src/data/locations.ts), so each page is unique in content while consistent in design.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Reviews from './Reviews.astro';
+import VisitCta from './VisitCta.astro';
+import ServiceRail from './ServiceRail.astro';
+import { addressLine1, addressLine2, hoursSunday, hoursWeek, mapEmbed, mapLink, phoneDisplay, phoneHref } from '../data/site';
+import '../styles/service-page.css';
+
+const { loc } = Astro.props;
+
+// Shared, verified HALE methodology (one studio, one process for every client).
+const steps = [
+  { t: 'Consultation & skin analysis', d: 'Every visit begins with a skin analysis so your treatment is matched to your skin and your goals.' },
+  { t: 'Your personalized plan', d: 'Your esthetician recommends a personalized plan, choosing the right treatment rather than a fixed menu.' },
+  { t: 'Your treatment', d: 'Your treatment is performed in our Summerlin studio by an advanced esthetician, start to finish.' },
+  { t: 'Homecare & follow-up', d: 'You leave with homecare guidance so the results of your visit are supported between appointments.' },
+];
+
+// Shared verified service-area anchors.
+const areas = [
+  { id: 'summerlin', name: 'Summerlin' },
+  { id: 'summerlin-south', name: 'Summerlin South' },
+  { id: 'downtown-summerlin', name: 'Downtown Summerlin' },
+  { id: 'the-trails', name: 'The Trails' },
+  { id: 'the-lakes', name: 'The Lakes' },
+  { id: 'the-ridges', name: 'The Ridges' },
+  { id: 'peccole-ranch', name: 'Peccole Ranch' },
+  { id: 'centennial-hills', name: 'Centennial Hills' },
+  { id: 'spring-valley', name: 'Spring Valley' },
+  { id: 'lone-mountain', name: 'Lone Mountain' },
+  { id: 'providence', name: 'Providence' },
+  { id: 'skye-canyon', name: 'Skye Canyon' },
+  { id: 'blue-diamond', name: 'Blue Diamond' },
+  { id: 'north-las-vegas', name: 'North Las Vegas' },
+  { id: 'downtown-las-vegas', name: 'Downtown Las Vegas' },
+];
+---
+<BaseLayout title={loc.title} description={loc.description} schemaFaqs={loc.faqs} schemaName={loc.name}>
+  <!-- HERO — matches the homepage hero (same .hero structure, classes, and CSS) -->
+  <section class="hero">
+    <div class="hero-content reveal visible">
+      <picture style="display:contents">
+        <source type="image/webp" srcset="/photos/opt/logo-opt.webp" />
+        <img src="/photos/opt/logo-opt.png" alt="HALE Advanced Aesthetics" width="380" height="246" style="height:80px; width:auto; margin-bottom:24px; display:block; filter:drop-shadow(0 8px 20px rgba(42,31,22,0.10));" />
+      </picture>
+      <p class="hero-eyebrow">Hale Advanced Aesthetics - Med Spa &amp; Skin Care Clinic</p>
+      <h1 class="hero-title">Luxury Medical Spa in <em>{loc.name}, NV</em></h1>
+      <p class="hero-subtitle">{loc.heroDesc}</p>
+      <div class="hero-actions">
+        <button type="button" class="btn-primary" data-book>Book Your Visit</button>
+        <a href="/services/" class="btn-ghost">Explore Treatments</a>
+      </div>
+      <div class="hero-info">
+        <div class="hero-info-item">
+          <p class="hero-info-label">Hours</p>
+          <p class="hero-info-value">Mon–Fri 9:30AM–7PM · Sat 10:30AM–6PM · Sun 11AM–5PM</p>
+        </div>
+        <div class="hero-info-item">
+          <p class="hero-info-label">Location</p>
+          <p class="hero-info-value">9691 Trailwood Dr Ste 109 · Summerlin</p>
+        </div>
+      </div>
+    </div>
+    <div class="hero-image reveal visible" style="transition-delay:0.15s">
+      <picture style="display:contents">
+        <source media="(max-width: 768px)" type="image/webp" srcset="/photos/opt/hero-treatment-tiny.webp" />
+        <source type="image/webp" srcset="/photos/opt/hero-treatment.webp" />
+        <img src="/photos/hero-treatment.png" alt={`HALE Advanced Aesthetics treatment session, serving ${loc.name}`} width="1023" height="1537" fetchpriority="high" decoding="async" />
+      </picture>
+      <div class="hero-image-badge">
+        <p class="badge-price">$89</p>
+        <p class="badge-label">Introductory Facial</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="intro-offer reveal" style="margin-top:0">
+    <div>
+      <span class="intro-tag">{loc.intro.tag}</span>
+      <h2 class="intro-title">{loc.intro.h2}</h2>
+      <p class="intro-desc">{loc.intro.desc}</p>
+      <button type="button" class="btn-light" data-book>Book Your Visit →</button>
+    </div>
+    <div class="intro-price-box">
+      <p class="intro-was">New clients</p>
+      <p class="intro-price">$89</p>
+      <p class="intro-label">Introductory Facial</p>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- WHY CHOOSE HALE -->
+  <section class="section" id="why">
+    <p class="section-eyebrow reveal">Why Choose HALE</p>
+    <h2 class="section-title reveal" set:html={loc.why.h2} />
+    <p class="section-subtitle reveal">{loc.why.subtitle}</p>
+    <div class="credential-row">
+      {loc.why.cards.map((c) => (
+        <article class="credential reveal">
+          <p class="hero-info-label">{c.label}</p>
+          <p>{c.text}</p>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- OUR SERVICES (reuses existing service cards + links to individual pages) -->
+  <ServiceRail current="" />
+
+  <div class="divider"></div>
+
+  <!-- SEO 1 — comparison -->
+  <section class="section" id="seo1">
+    <p class="section-eyebrow reveal">{loc.seo1.eyebrow}</p>
+    <h2 class="section-title reveal">What to look for in a medical spa in {loc.name}</h2>
+    <p class="section-subtitle reveal">{loc.seo1.sub}</p>
+    <div class="svc-compare reveal">
+      <div class="svc-col">
+        <h3>{loc.seo1.a.h3}</h3>
+        <ul>{loc.seo1.a.items.map((i) => <li>{i}</li>)}</ul>
+      </div>
+      <div class="svc-col is-highlight">
+        <h3>{loc.seo1.b.h3}</h3>
+        <ul>{loc.seo1.b.items.map((i) => <li>{i}</li>)}</ul>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- TESTIMONIALS -->
+  <Reviews />
+
+  <div class="divider"></div>
+
+  <!-- OUR PROCESS -->
+  <section class="section" id="process">
+    <p class="section-eyebrow reveal">Our Process</p>
+    <h2 class="section-title reveal">{loc.processH2}</h2>
+    <p class="section-subtitle reveal">A clear, personalized sequence from consultation to homecare — guided by your esthetician throughout.</p>
+    <ol class="process-steps">
+      {steps.map((step, i) => (
+        <li class="process-step reveal">
+          <span class="process-num">{String(i + 1).padStart(2, '0')}</span>
+          <div>
+            <h3 class="process-step-title">{step.t}</h3>
+            <p>{step.d}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- SEO 2 — cards -->
+  <section class="section" id="seo2">
+    <p class="section-eyebrow reveal">{loc.seo2.eyebrow}</p>
+    <h2 class="section-title reveal">{loc.seo2.h2}</h2>
+    <p class="section-subtitle reveal">From facials to advanced corrective treatments, our medical spa in {loc.name} covers a wide range of skin goals.</p>
+    <div class="credential-row">
+      {loc.seo2.cards.map((c) => (
+        <article class="credential reveal">
+          <p class="hero-info-label">{c.label}</p>
+          <p>{c.text}</p>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- SEO 3 — split image + text -->
+  <section class="section" id="seo3">
+    <div class="founder-section">
+      <div class="reveal">
+        <p class="section-eyebrow">{loc.seo3.eyebrow}</p>
+        <h2 class="section-title" set:html={loc.seo3.h2} />
+        {loc.seo3.paras.map((p, idx) => (
+          <p class="founder-bio" style={idx === 0 ? '' : 'margin-top:14px;'}>{p}</p>
+        ))}
+        <div class="hero-actions" style="margin-top:28px">
+          <button type="button" class="btn-primary" data-book>Book Your Visit</button>
+          <a class="btn-ghost" href="/about/">About HALE</a>
+        </div>
+      </div>
+      <div class="founder-img-wrap reveal">
+        <picture style="display:contents">
+          <source type="image/webp" srcset="/photos/opt/founder-alexandra.webp" />
+          <img src="/photos/founder-alexandra.jpeg" alt="Alexandra Rincón, advanced esthetician at HALE in Summerlin" width="1302" height="2057" loading="lazy" decoding="async" />
+        </picture>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- SEO 4 — panel -->
+  <section class="section" id="seo4">
+    <p class="section-eyebrow reveal">{loc.seo4.eyebrow}</p>
+    <h2 class="section-title reveal">{loc.seo4.h2}</h2>
+    <div class="svc-panel reveal">
+      <p>{loc.seo4.intro}</p>
+      <ul class="svc-panel-list">{loc.seo4.items.map((i) => <li>{i}</li>)}</ul>
+      <p>{loc.seo4.outro}</p>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- SERVICE AREAS -->
+  <section class="section" id="areas">
+    <p class="section-eyebrow reveal">Where Clients Visit From</p>
+    <h2 class="section-title reveal" set:html={loc.areasH2} />
+    <p class="section-subtitle reveal">Every treatment is performed at our medical spa in {loc.name}. Clients visit our Summerlin studio from communities across the valley.</p>
+    <div class="area-pills reveal">
+      {areas.map((area) => (
+        <a href={`/service-areas/${area.id}/`}>{area.name}</a>
+      ))}
+    </div>
+    <div class="hero-actions" style="margin-top:4px">
+      <a href="/service-areas/" class="btn-ghost">Explore service areas</a>
+      <a href="/service-areas/summerlin/" class="btn-ghost">Our Summerlin studio</a>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- POINTS OF INTEREST + DRIVING DIRECTIONS (second map — directions embed) -->
+  <section class="section" id="directions">
+    <p class="section-eyebrow reveal">Getting Here</p>
+    <h2 class="section-title reveal">{loc.poiH2}</h2>
+    <p class="section-subtitle reveal">{loc.poiIntro}</p>
+    <div class="credential-row">
+      {loc.pois.map((poi) => (
+        <article class="credential reveal">
+          <p class="hero-info-label">{poi.name}</p>
+          <p>{poi.desc}</p>
+        </article>
+      ))}
+    </div>
+    <div class="map-frame reveal" style="margin-top:32px; min-height:340px; height:340px">
+      <iframe
+        title={`Driving directions from ${loc.name} to HALE Advanced Aesthetics in Summerlin`}
+        src={loc.mapSrc}
+        loading="lazy"
+        allowfullscreen
+        referrerpolicy="strict-origin-when-cross-origin"
+        style="border:0; min-height:340px; height:340px;"
+      ></iframe>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- FAQs -->
+  <section class="section" id="faqs">
+    <p class="section-eyebrow reveal">Questions</p>
+    <h2 class="section-title reveal" set:html={loc.faqH2} />
+    <div class="faq-list reveal">
+      {loc.faqs.map((faq) => (
+        <details class="faq-item">
+          <summary>{faq.q}</summary>
+          <p>{faq.a}</p>
+        </details>
+      ))}
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- GBP MAP (existing verified business-location embed) -->
+  <section class="section" id="location">
+    <div class="location-panel">
+      <div class="contact-panel">
+        <p class="section-eyebrow">Visit the Studio</p>
+        <h2 class="section-title">Our Summerlin <em>med spa</em></h2>
+        <p class="section-subtitle">HALE Advanced Aesthetics - Med Spa &amp; Skin Care Clinic is located in Summerlin and welcomes clients from {loc.name} by appointment.</p>
+        <ul class="contact-facts">
+          <li>
+            <span>Address</span>
+            <p><a href={mapLink} target="_blank" rel="noopener noreferrer">{addressLine1}<br />{addressLine2}</a></p>
+          </li>
+          <li>
+            <span>Hours</span>
+            <p>{hoursWeek}<br />{hoursSunday}</p>
+          </li>
+          <li>
+            <span>Phone</span>
+            <p><a href={phoneHref}>{phoneDisplay}</a></p>
+          </li>
+        </ul>
+        <div class="contact-actions-page">
+          <a class="btn-outline" href={mapLink} target="_blank" rel="noopener noreferrer">Get Directions</a>
+          <a class="btn-primary" href="/contact/">Contact</a>
+        </div>
+      </div>
+      <div class="map-frame">
+        <iframe title="Map to HALE Advanced Aesthetics in Summerlin" src={mapEmbed} loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+    </div>
+  </section>
+
+  <VisitCta />
+</BaseLayout>
+
+<style>
+  /* Scoped — warms/dims the bright map embeds so they blend with the cream palette.
+     pointer-events:none keeps the maps interactive. */
+  .map-frame { position: relative; }
+  .map-frame::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: rgba(122, 79, 46, 0.22);
+    mix-blend-mode: multiply;
+  }
+</style>

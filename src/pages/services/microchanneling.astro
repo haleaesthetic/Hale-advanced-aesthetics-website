@@ -1,0 +1,306 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import Reviews from '../../components/Reviews.astro';
+import VisitCta from '../../components/VisitCta.astro';
+import ServiceRail from '../../components/ServiceRail.astro';
+import { addressLine1, addressLine2, hoursSunday, hoursWeek, mapEmbed, mapLink, phoneDisplay, phoneHref } from '../../data/site';
+import '../../styles/service-page.css';
+
+// Verified from src/content/services-body.html (#microchanneling)
+const includes = ['Deep skin cleansing', 'Customized numbing preparation', 'Procell Microchanneling', 'Stem cell growth factor serum', 'Calming mask', 'LED light therapy', 'Post-treatment finishing products'];
+const bestFor = ['Collagen', 'Texture', 'Acne scars', 'Firmness'];
+
+const steps = [
+  { t: 'Deep skin cleansing', d: 'Your session starts with a deep cleanse to prepare the skin for treatment.' },
+  { t: 'Customized numbing preparation', d: 'A customized numbing preparation is applied for your comfort before the treatment begins.' },
+  { t: 'Procell Microchanneling', d: 'The Procell Microchanneling treatment is performed to support collagen and improve skin quality.' },
+  { t: 'Stem cell growth factor serum', d: 'A stem cell growth factor serum is applied as part of the Procell protocol.' },
+  { t: 'Calming mask & LED therapy', d: 'A calming mask and LED light therapy help finish the treatment gently.' },
+  { t: 'Post-treatment finishing products', d: 'Post-treatment finishing products complete your session and support your skin afterward.' },
+];
+
+const areas = [
+  { id: 'summerlin', name: 'Summerlin' },
+  { id: 'the-trails', name: 'The Trails' },
+  { id: 'downtown-summerlin', name: 'Downtown Summerlin' },
+  { id: 'the-lakes', name: 'The Lakes' },
+  { id: 'peccole-ranch', name: 'Peccole Ranch' },
+  { id: 'the-ridges', name: 'The Ridges' },
+  { id: 'centennial-hills', name: 'Centennial Hills' },
+  { id: 'spring-valley', name: 'Spring Valley' },
+  { id: 'summerlin-south', name: 'Summerlin South' },
+];
+
+const faqs = [
+  { q: 'What is Procell Microchanneling?', a: 'It is a next-generation collagen induction treatment designed to improve skin texture, firmness, acne scars, and overall skin quality with minimal downtime. Pricing starts at $450.' },
+  { q: 'What does the microchanneling treatment include?', a: 'It includes deep skin cleansing, a customized numbing preparation, the Procell Microchanneling treatment, a stem cell growth factor serum, a calming mask, LED light therapy, and post-treatment finishing products.' },
+  { q: 'How is microchanneling different from microneedling?', a: 'Both stimulate collagen, but they use different systems. Our Procell Microchanneling uses its own protocol and a stem cell growth factor serum. Your esthetician can help you choose during a consultation.' },
+  { q: 'Is microchanneling comfortable?', a: 'A customized numbing preparation is applied for your comfort before the treatment, and the session finishes with a calming mask and LED light therapy.' },
+  { q: 'Who is Procell Microchanneling for?', a: 'It is often chosen by clients wanting smoother, firmer, healthier-looking skin and help with texture or acne scars. Suitability depends on your skin, so a consultation comes first.' },
+  { q: 'Is there much downtime?', a: 'The treatment is designed for minimal downtime, but experiences vary. Your esthetician will explain what to expect and provide post-treatment guidance.' },
+  { q: 'Do I need a deposit to book?', a: 'A $20 deposit secures your appointment and is applied toward your service. Treatment programs can also be paid over time with Cherry, Klarna, or Afterpay.' },
+];
+---
+<BaseLayout
+  title="Microchanneling - HALE Advanced Aesthetics Med Spa"
+  description="Book Procell Microchanneling at HALE Advanced Aesthetics - a next-generation collagen treatment for texture, firmness, and acne scars, little downtime."
+  schemaFaqs={faqs}
+>
+  <PageHero
+    eyebrow="Procell Collagen Induction · Summerlin"
+    subtitle="A next-generation Procell Microchanneling treatment in Summerlin that boosts collagen to improve texture, firmness, and acne scars with minimal downtime."
+    image="/photos/service-procell.jpeg"
+    imageAlt="Procell Microchanneling treatment in Summerlin, Las Vegas"
+  >
+    Procell <em>Microchanneling</em>
+  </PageHero>
+
+  <nav class="section-nav" aria-label="On this page">
+    <a href="#overview">Overview</a>
+    <a href="#why">Why HALE</a>
+    <a href="#treatments">Treatments</a>
+    <a href="#process">Our Process</a>
+    <a href="#areas">Service Areas</a>
+    <a href="#faqs">FAQs</a>
+  </nav>
+
+  <section class="section svc-lead reveal">
+    <p class="service-price">Starting at $450</p>
+    <div class="service-best svc-lead-tags">
+      {bestFor.map((tag) => <span class="service-tag">{tag}</span>)}
+    </div>
+    <p class="svc-lead-text">Procell Microchanneling is a next-generation collagen induction treatment designed to improve texture, firmness, acne scars, and overall skin quality with minimal downtime. It is a good choice for clients wanting smoother, firmer, healthier-looking skin.</p>
+    <div class="hero-actions">
+      <button type="button" class="btn-primary" data-book>Book Your Treatment</button>
+      <a class="btn-ghost" href="/services/">View all treatments</a>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <section class="section" id="why">
+    <p class="section-eyebrow reveal">Why Choose HALE</p>
+    <h2 class="section-title reveal">A next-generation treatment, <em>done carefully</em></h2>
+    <p class="section-subtitle reveal">HALE Advanced Aesthetics is a luxury corrective skincare studio in Summerlin, led by founder and advanced esthetician Alexandra Rincón.</p>
+    <div class="credential-row">
+      <article class="credential reveal">
+        <p class="hero-info-label">Consultation first</p>
+        <p>Every microchanneling session begins with an assessment so the treatment suits your skin, your goals, and your comfort.</p>
+      </article>
+      <article class="credential reveal">
+        <p class="hero-info-label">The Procell system</p>
+        <p>HALE uses the Procell Microchanneling protocol with its stem cell growth factor serum, performed by an advanced esthetician.</p>
+      </article>
+      <article class="credential reveal">
+        <p class="hero-info-label">Comfort and aftercare</p>
+        <p>A customized numbing preparation, a calming mask, and post-treatment finishing products are built into every session.</p>
+      </article>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <section class="section" id="overview">
+    <div class="founder-section">
+      <div class="founder-img-wrap reveal">
+        <picture style="display:contents">
+          <source type="image/webp" srcset="/photos/opt/service-procell.webp" />
+          <img src="/photos/service-procell.jpeg" alt="Procell Microchanneling treatment at the HALE studio in Summerlin" width="1099" height="851" loading="lazy" decoding="async" />
+        </picture>
+      </div>
+      <div class="reveal">
+        <p class="section-eyebrow">The Treatment</p>
+        <h2 class="section-title">Collagen induction, <em>next generation</em></h2>
+        <p class="founder-bio">Procell Microchanneling is a collagen induction treatment designed to improve texture, firmness, acne scars, and overall skin quality with minimal downtime. It pairs the Procell protocol with a stem cell growth factor serum and a comfortable, finishing-focused experience.</p>
+        <div class="service-includes" style="margin-top:22px">
+          <p class="service-includes-label">Includes</p>
+          <ul>
+            {includes.map((item) => <li>{item}</li>)}
+          </ul>
+        </div>
+        <div class="hero-actions" style="margin-top:24px">
+          <button type="button" class="btn-primary" data-book>Book Your Treatment</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <ServiceRail current="microchanneling" />
+
+  <div class="divider"></div>
+
+  <section class="section" id="versus">
+    <p class="section-eyebrow reveal">Microchanneling vs Microneedling</p>
+    <h2 class="section-title reveal">How microchanneling differs from microneedling</h2>
+    <p class="section-subtitle reveal">Both stimulate collagen, but they are distinct treatments — and the right one depends on your skin.</p>
+    <div class="svc-compare reveal">
+      <div class="svc-col">
+        <h3>Advanced Microneedling</h3>
+        <ul>
+          <li>Collagen-stimulating treatment using advanced technology</li>
+          <li>Paired with targeted professional serums</li>
+          <li>Often chosen for scars, pores, and fine lines</li>
+        </ul>
+      </div>
+      <div class="svc-col is-highlight">
+        <h3>Procell Microchanneling</h3>
+        <ul>
+          <li>The Procell collagen induction system</li>
+          <li>Uses a stem cell growth factor serum and calming mask</li>
+          <li>Designed for smoother, firmer skin with minimal downtime</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <Reviews />
+
+  <div class="divider"></div>
+
+  <section class="section" id="process">
+    <p class="section-eyebrow reveal">Our Process</p>
+    <h2 class="section-title reveal">What a microchanneling session looks like</h2>
+    <p class="section-subtitle reveal">A comfortable, structured sequence from deep cleanse to finishing products — guided throughout.</p>
+    <ol class="process-steps">
+      {steps.map((step, i) => (
+        <li class="process-step reveal">
+          <span class="process-num">{String(i + 1).padStart(2, '0')}</span>
+          <div>
+            <h3 class="process-step-title">{step.t}</h3>
+            <p>{step.d}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <div class="divider"></div>
+
+  <section class="section" id="difference">
+    <p class="section-eyebrow reveal">What Sets It Apart</p>
+    <h2 class="section-title reveal">What makes Procell Microchanneling distinct</h2>
+    <p class="section-subtitle reveal">The details of the Procell protocol are what shape the experience and the aftercare.</p>
+    <div class="credential-row">
+      <article class="credential reveal">
+        <p class="hero-info-label">Growth factor serum</p>
+        <p>A stem cell growth factor serum is applied as part of the Procell protocol, a defining feature of the treatment.</p>
+      </article>
+      <article class="credential reveal">
+        <p class="hero-info-label">Built for comfort</p>
+        <p>A customized numbing preparation is used before treatment, and a calming mask with LED therapy finishes the session.</p>
+      </article>
+      <article class="credential reveal">
+        <p class="hero-info-label">Minimal downtime</p>
+        <p>The treatment is designed for minimal downtime, though your esthetician will explain what to expect for your skin.</p>
+      </article>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <section class="section" id="suitability">
+    <div class="founder-section">
+      <div class="reveal">
+        <p class="section-eyebrow">Is It Right for You?</p>
+        <h2 class="section-title">Who microchanneling <em>may suit</em></h2>
+        <p class="founder-bio">Procell Microchanneling is often chosen by clients looking for smoother, firmer, healthier-looking skin and help with texture or acne scars. As with any collagen treatment, suitability depends on your skin, your history, and your goals.</p>
+        <p class="founder-bio" style="margin-top:14px;">The best way to know whether it fits is a consultation. Your esthetician will review your skin and either plan the treatment or suggest an alternative such as another HALE service.</p>
+        <div class="hero-actions" style="margin-top:28px">
+          <button type="button" class="btn-primary" data-book>Book Your Treatment</button>
+        </div>
+      </div>
+      <div class="founder-img-wrap reveal">
+        <picture style="display:contents">
+          <source type="image/webp" srcset="/photos/opt/calming-microchanneling-facial-treatment.webp" />
+          <img src="/photos/calming-microchanneling-facial-treatment.png" alt="Advanced treatment session at the HALE studio in Summerlin" width="1536" height="1024" loading="lazy" decoding="async" />
+        </picture>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <section class="section" id="aftercare">
+    <p class="section-eyebrow reveal">Afterward</p>
+    <h2 class="section-title reveal">Supporting your skin after microchanneling</h2>
+    <div class="svc-panel reveal">
+      <p>Your session finishes with post-treatment finishing products, and gentle aftercare helps your skin as it settles. A few simple habits usually matter most:</p>
+      <ul class="svc-panel-list">
+        <li>Keep the routine gentle and simple</li>
+        <li>Support the skin barrier with hydration</li>
+        <li>Wear daily sun protection</li>
+        <li>Follow your esthetician's aftercare advice</li>
+      </ul>
+      <p>Because every client is different, your esthetician will give you specific aftercare guidance for your skin so you know exactly how to care for it between sessions.</p>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <section class="section" id="areas">
+    <p class="section-eyebrow reveal">Where Clients Visit From</p>
+    <h2 class="section-title reveal">Microchanneling in <em>Summerlin</em> & Las Vegas</h2>
+    <p class="section-subtitle reveal">Every treatment is performed at our Summerlin studio. Clients travel in from neighborhoods across the west valley.</p>
+    <div class="area-pills reveal">
+      {areas.map((area) => (
+        <a href={`/service-areas/#${area.id}`}>{area.name}</a>
+      ))}
+    </div>
+    <a href="/service-areas/" class="btn-ghost">Explore service areas</a>
+  </section>
+
+  <div class="divider"></div>
+
+  <section class="section" id="faqs">
+    <p class="section-eyebrow reveal">Questions</p>
+    <h2 class="section-title reveal">Microchanneling <em>FAQs</em></h2>
+    <div class="faq-list reveal">
+      {faqs.map((faq) => (
+        <details class="faq-item">
+          <summary>{faq.q}</summary>
+          <p>{faq.a}</p>
+        </details>
+      ))}
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <section class="section" id="location">
+    <div class="location-panel">
+      <div class="contact-panel">
+        <p class="section-eyebrow">Visit the Studio</p>
+        <h2 class="section-title">One studio in <em>Summerlin</em></h2>
+        <p class="section-subtitle">All microchanneling treatments are performed at our Summerlin treatment room — we do not travel to your home.</p>
+        <ul class="contact-facts">
+          <li>
+            <span>Address</span>
+            <p><a href={mapLink} target="_blank" rel="noopener noreferrer">{addressLine1}<br />{addressLine2}</a></p>
+          </li>
+          <li>
+            <span>Hours</span>
+            <p>{hoursWeek}<br />{hoursSunday}</p>
+          </li>
+          <li>
+            <span>Phone</span>
+            <p><a href={phoneHref}>{phoneDisplay}</a></p>
+          </li>
+        </ul>
+        <div class="contact-actions-page">
+          <a class="btn-outline" href={mapLink} target="_blank" rel="noopener noreferrer">Get Directions</a>
+          <a class="btn-primary" href="/contact/">Contact</a>
+        </div>
+      </div>
+      <div class="map-frame">
+        <iframe title="Map to HALE Advanced Aesthetics in Summerlin" src={mapEmbed} loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+    </div>
+  </section>
+
+  <VisitCta />
+</BaseLayout>

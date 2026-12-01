@@ -1,0 +1,82 @@
+---
+// Reusable "Our Treatments" rail for individual service pages.
+// Mirrors the approved Signature Facial rail. Each card links to its dedicated
+// /services/<slug>/ page; the current page's card is marked. Styling comes from
+// src/styles/service-page.css (imported by the page that renders this rail).
+interface Props { current: string }
+const { current } = Astro.props;
+
+// Verified from src/content/services-body.html.
+const treatments = [
+  { slug: 'signature-facial', name: 'HALE Signature Facial', price: 'Starting at $195', img: '/photos/service-glow.png', webp: '/photos/opt/service-glow.webp', w: 1536, h: 1024 },
+  { slug: 'acne-treatment', name: 'HALE Acne Treatment', price: 'Starting at $225', img: '/photos/service-acne.png', webp: '/photos/opt/service-acne.webp', w: 1536, h: 1024 },
+  { slug: 'age-defying', name: 'HALE Age-Defying Facial', price: 'Starting at $245', img: '/photos/service-age-defying.png', webp: '/photos/opt/service-age-defying.webp', w: 1105, h: 1424 },
+  { slug: 'microneedling', name: 'Advanced Microneedling', price: 'Starting at $399', img: '/photos/service-microneedling.png', webp: '/photos/opt/service-microneedling.webp', w: 1402, h: 1122 },
+  { slug: 'microchanneling', name: 'Procell Microchanneling', price: 'Starting at $450', img: '/photos/service-procell.jpeg', webp: '/photos/opt/service-procell.webp', w: 1099, h: 851 },
+  { slug: 'chemical-peel', name: 'Advanced Chemical Peel', price: 'Starting at $225', img: '/photos/service-chemical-peel.png', webp: '/photos/opt/service-chemical-peel.webp', w: 1536, h: 1024 },
+  { slug: 'mens-facial', name: "Men's Corrective Facial", price: '60 min · $189', img: '/photos/service-mens.png', webp: '/photos/opt/service-mens.webp', w: 1402, h: 1122 },
+  { slug: 'back-treatment', name: 'Back Clarifying Treatment', price: '60 min · $199', img: '/photos/service-back.png', webp: '/photos/opt/service-back.webp', w: 1402, h: 1122 },
+  { slug: 'silhouette-contour', name: 'Silhouette Contour', price: 'Starting at $150', img: '/photos/service-body-cavitation.jpeg', webp: '/photos/opt/service-body-cavitation.webp', w: 1320, h: 721 },
+  { slug: 'kp-skin-treatment', name: 'KP Skin Treatment', price: 'By consultation', img: '/photos/relaxing-spa-arm-treatment.png', webp: '/photos/opt/relaxing-spa-arm-treatment.webp', w: 1536, h: 1024 },
+  { slug: 'rosacea-skin-care', name: 'Rosacea Skin Care', price: 'By consultation', img: '/photos/soothing-green-facial-mask-treatment.png', webp: '/photos/opt/soothing-green-facial-mask-treatment.webp', w: 1536, h: 1024 },
+];
+---
+<section class="section" id="treatments">
+  <div class="svc-rail-head reveal">
+    <div class="svc-rail-head-text">
+      <p class="section-eyebrow">Explore More</p>
+      <h2 class="section-title">Our <em>Treatments</em></h2>
+      <p class="section-subtitle">Browse the full range of treatments and skin care at HALE and find the right starting point for your skin.</p>
+    </div>
+    <div class="svc-rail-nav">
+      <button type="button" class="svc-rail-btn" data-rail-prev aria-label="Scroll to previous treatments">‹</button>
+      <button type="button" class="svc-rail-btn" data-rail-next aria-label="Scroll to next treatments">›</button>
+    </div>
+  </div>
+  <div class="svc-rail reveal" id="svc-rail" role="list">
+    {treatments.map((t) => (
+      <a
+        class:list={['svc-rail-card', { 'is-current': t.slug === current }]}
+        role="listitem"
+        href={`/services/${t.slug}/`}
+        aria-current={t.slug === current ? 'page' : undefined}
+      >
+        <picture style="display:contents">
+          <source type="image/webp" srcset={t.webp} />
+          <img src={t.img} alt={t.name} width={t.w} height={t.h} loading="lazy" decoding="async" />
+        </picture>
+        <div class="svc-rail-body">
+          {t.slug === current && <span class="svc-rail-current">You're here</span>}
+          <h3>{t.name}</h3>
+          <p>{t.price}</p>
+        </div>
+      </a>
+    ))}
+  </div>
+  <div class="svc-rail-more reveal">
+    <a class="btn-primary" href="/services/">View all services</a>
+  </div>
+</section>
+
+<script>
+  // Prev/next controls for the treatments rail (scrollbar is hidden via CSS).
+  const rail = document.getElementById('svc-rail');
+  if (rail) {
+    const prev = document.querySelector('[data-rail-prev]');
+    const next = document.querySelector('[data-rail-next]');
+    const step = () => {
+      const card = rail.querySelector('.svc-rail-card');
+      return card ? card.getBoundingClientRect().width + 18 : rail.clientWidth * 0.8;
+    };
+    prev?.addEventListener('click', () => rail.scrollBy({ left: -step(), behavior: 'smooth' }));
+    next?.addEventListener('click', () => rail.scrollBy({ left: step(), behavior: 'smooth' }));
+    const update = () => {
+      const max = rail.scrollWidth - rail.clientWidth - 1;
+      prev?.toggleAttribute('disabled', rail.scrollLeft <= 0);
+      next?.toggleAttribute('disabled', rail.scrollLeft >= max);
+    };
+    rail.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    update();
+  }
+</script>

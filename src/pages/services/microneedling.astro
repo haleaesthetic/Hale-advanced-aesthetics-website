@@ -1,0 +1,313 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import Reviews from '../../components/Reviews.astro';
+import VisitCta from '../../components/VisitCta.astro';
+import ServiceRail from '../../components/ServiceRail.astro';
+import { addressLine1, addressLine2, hoursSunday, hoursWeek, mapEmbed, mapLink, phoneDisplay, phoneHref } from '../../data/site';
+import '../../styles/service-page.css';
+
+// Verified from src/content/services-body.html (#microneedling)
+const includes = ['Skin consultation', 'Professional microneedling', 'Targeted serums', 'LED therapy', 'Post-treatment care'];
+const bestFor = ['Acne scars', 'Fine lines', 'Texture', 'Pores'];
+
+const steps = [
+  { t: 'Skin consultation', d: 'Your visit starts with a consultation so the treatment is matched to your skin and goals.' },
+  { t: 'Professional microneedling', d: 'A professional microneedling treatment is used to stimulate collagen across the areas you want to improve.' },
+  { t: 'Targeted serums', d: 'Targeted professional serums are applied to support the treatment and your specific concerns.' },
+  { t: 'LED therapy', d: 'LED therapy is included as part of your personalized session.' },
+  { t: 'Post-treatment care', d: 'You finish with post-treatment care and guidance so you know how to support your skin afterward.' },
+];
+
+const serums = ['SERA Hydrating Serum', 'SERA Firming Serum', 'AnteAGE MDX Exosome Solution'];
+
+const areas = [
+  { id: 'summerlin', name: 'Summerlin' },
+  { id: 'the-trails', name: 'The Trails' },
+  { id: 'downtown-summerlin', name: 'Downtown Summerlin' },
+  { id: 'the-lakes', name: 'The Lakes' },
+  { id: 'peccole-ranch', name: 'Peccole Ranch' },
+  { id: 'the-ridges', name: 'The Ridges' },
+  { id: 'centennial-hills', name: 'Centennial Hills' },
+  { id: 'spring-valley', name: 'Spring Valley' },
+  { id: 'summerlin-south', name: 'Summerlin South' },
+];
+
+const faqs = [
+  { q: 'What is Advanced Microneedling at HALE?', a: 'It is a collagen-stimulating treatment designed to improve acne scars, texture, pores, fine lines, and overall skin rejuvenation using advanced technology. Pricing starts at $399.' },
+  { q: 'What does the microneedling treatment include?', a: 'It includes a skin consultation, professional microneedling, targeted professional serums, LED therapy, and post-treatment care — personalized to your skin.' },
+  { q: 'Which professional serums are used?', a: 'HALE uses professional serums including the SERA Hydrating Serum, SERA Firming Serum, and AnteAGE MDX Exosome Solution, selected to support your treatment.' },
+  { q: 'How is microneedling different from microchanneling?', a: 'Both stimulate collagen, but they use different systems. Our Procell Microchanneling is a separate treatment with its own serums and protocol. Your esthetician can help you choose during a consultation.' },
+  { q: 'Is there any downtime?', a: 'Experiences vary from person to person. Your esthetician will explain what to expect and provide post-treatment guidance during your consultation.' },
+  { q: 'Who is microneedling suitable for?', a: 'It is often chosen for acne scars, uneven texture, enlarged pores, and fine lines. Suitability depends on your skin and history, so a consultation is the right first step.' },
+  { q: 'Do I need a deposit to book?', a: 'A $20 deposit secures your appointment and is applied toward your service. Treatment programs can also be paid over time with Cherry, Klarna, or Afterpay.' },
+];
+---
+<BaseLayout
+  title="Microneedling - HALE Advanced Aesthetics Med Spa"
+  description="Book Advanced Microneedling at HALE Advanced Aesthetics - a collagen-boosting treatment for acne scars, enlarged pores, fine lines, and uneven texture."
+  schemaFaqs={faqs}
+>
+  <PageHero
+    eyebrow="Collagen Induction · Summerlin"
+    subtitle="A collagen-stimulating Microneedling treatment in Summerlin that targets acne scars, enlarged pores, fine lines, and uneven texture for smoother, rejuvenated skin."
+    image="/photos/service-microneedling.png"
+    imageAlt="Advanced Microneedling treatment in Summerlin, Las Vegas"
+  >
+    Advanced <em>Microneedling</em>
+  </PageHero>
+
+  <nav class="section-nav" aria-label="On this page">
+    <a href="#overview">Overview</a>
+    <a href="#why">Why HALE</a>
+    <a href="#treatments">Treatments</a>
+    <a href="#process">Our Process</a>
+    <a href="#areas">Service Areas</a>
+    <a href="#faqs">FAQs</a>
+  </nav>
+
+  <section class="section svc-lead reveal">
+    <p class="service-price">Starting at $399</p>
+    <div class="service-best svc-lead-tags">
+      {bestFor.map((tag) => <span class="service-tag">{tag}</span>)}
+    </div>
+    <p class="svc-lead-text">Advanced Microneedling is a collagen-stimulating treatment designed to improve acne scars, texture, pores, and fine lines using advanced technology. Every session begins with a consultation so the treatment is matched to your skin.</p>
+    <div class="hero-actions">
+      <button type="button" class="btn-primary" data-book>Book Your Treatment</button>
+      <a class="btn-ghost" href="/services/">View all treatments</a>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <section class="section" id="why">
+    <p class="section-eyebrow reveal">Why Choose HALE</p>
+    <h2 class="section-title reveal">Advanced treatments, <em>personalized care</em></h2>
+    <p class="section-subtitle reveal">HALE Advanced Aesthetics is a luxury corrective skincare studio in Summerlin, led by founder and advanced esthetician Alexandra Rincón.</p>
+    <div class="credential-row">
+      <article class="credential reveal">
+        <p class="hero-info-label">Consultation first</p>
+        <p>Every microneedling treatment begins with a consultation so the approach, the serums, and the plan match your skin and concerns.</p>
+      </article>
+      <article class="credential reveal">
+        <p class="hero-info-label">Advanced expertise</p>
+        <p>Treatments are performed by an advanced esthetician trained in corrective skincare using professional technology and serums.</p>
+      </article>
+      <article class="credential reveal">
+        <p class="hero-info-label">Guidance that lasts</p>
+        <p>You leave with post-treatment care and homecare guidance, because how you support your skin afterward matters to your results.</p>
+      </article>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <section class="section" id="overview">
+    <div class="founder-section">
+      <div class="founder-img-wrap reveal">
+        <picture style="display:contents">
+          <source type="image/webp" srcset="/photos/opt/service-microneedling.webp" />
+          <img src="/photos/service-microneedling.png" alt="Advanced Microneedling treatment at the HALE studio in Summerlin" width="1402" height="1122" loading="lazy" decoding="async" />
+        </picture>
+      </div>
+      <div class="reveal">
+        <p class="section-eyebrow">The Treatment</p>
+        <h2 class="section-title">Stimulating collagen, <em>precisely</em></h2>
+        <p class="founder-bio">Advanced Microneedling is designed to stimulate collagen and improve acne scars, texture, pores, and fine lines. Your esthetician personalizes the treatment after a consultation and pairs it with targeted professional serums, LED therapy, and post-treatment care.</p>
+        <div class="service-includes" style="margin-top:22px">
+          <p class="service-includes-label">Includes</p>
+          <ul>
+            {includes.map((item) => <li>{item}</li>)}
+          </ul>
+        </div>
+        <div class="service-includes" style="margin-top:18px">
+          <p class="service-includes-label">Professional serums used</p>
+          <ul>
+            {serums.map((item) => <li>{item}</li>)}
+          </ul>
+        </div>
+        <div class="hero-actions" style="margin-top:24px">
+          <button type="button" class="btn-primary" data-book>Book Your Treatment</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <ServiceRail current="microneedling" />
+
+  <div class="divider"></div>
+
+  <section class="section" id="difference">
+    <p class="section-eyebrow reveal">What Makes It Different</p>
+    <h2 class="section-title reveal">How microneedling differs from a standard facial</h2>
+    <p class="section-subtitle reveal">A facial works on the surface; microneedling is a collagen-induction treatment aimed at texture and scarring.</p>
+    <div class="svc-compare reveal">
+      <div class="svc-col">
+        <h3>A standard facial</h3>
+        <ul>
+          <li>Focuses on cleansing, hydration, and glow</li>
+          <li>Great for maintenance and surface concerns</li>
+          <li>Does not target scarring or deeper texture the same way</li>
+        </ul>
+      </div>
+      <div class="svc-col is-highlight">
+        <h3>Advanced microneedling</h3>
+        <ul>
+          <li>Stimulates collagen to work on texture over time</li>
+          <li>Often chosen for acne scars, pores, and fine lines</li>
+          <li>Paired with targeted serums and post-treatment care</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <Reviews />
+
+  <div class="divider"></div>
+
+  <section class="section" id="process">
+    <p class="section-eyebrow reveal">Our Process</p>
+    <h2 class="section-title reveal">What a microneedling session looks like</h2>
+    <p class="section-subtitle reveal">A personalized sequence from consultation to post-treatment care — guided by your esthetician throughout.</p>
+    <ol class="process-steps">
+      {steps.map((step, i) => (
+        <li class="process-step reveal">
+          <span class="process-num">{String(i + 1).padStart(2, '0')}</span>
+          <div>
+            <h3 class="process-step-title">{step.t}</h3>
+            <p>{step.d}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <div class="divider"></div>
+
+  <section class="section" id="prepare">
+    <p class="section-eyebrow reveal">Before You Come In</p>
+    <h2 class="section-title reveal">How to prepare for a microneedling session</h2>
+    <p class="section-subtitle reveal">A short conversation at booking helps your esthetician plan a treatment that suits your skin.</p>
+    <div class="credential-row">
+      <article class="credential reveal">
+        <p class="hero-info-label">Flag strong actives</p>
+        <p>If you use retinoids or strong exfoliants, mention them when you book so your esthetician can advise on timing.</p>
+      </article>
+      <article class="credential reveal">
+        <p class="hero-info-label">Protect from the sun</p>
+        <p>Skin that is calm and not sunburned is easier to treat, so avoid heavy sun exposure beforehand where you can.</p>
+      </article>
+      <article class="credential reveal">
+        <p class="hero-info-label">Share your history</p>
+        <p>Tell your esthetician about your skin concerns and any conditions so they can confirm the treatment is suitable for you.</p>
+      </article>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <section class="section" id="aftercare">
+    <div class="founder-section">
+      <div class="reveal">
+        <p class="section-eyebrow">Afterward</p>
+        <h2 class="section-title">What to expect <em>after microneedling</em></h2>
+        <p class="founder-bio">Because experiences differ from person to person, the most reliable guidance comes from your esthetician. At HALE, your treatment includes post-treatment care and clear aftercare advice so you know how to look after your skin as it recovers.</p>
+        <p class="founder-bio" style="margin-top:14px;">In general, gentle care, hydration, and daily sun protection help support your skin after a collagen-stimulating treatment. If you have questions about your own recovery, your provider is the right person to ask.</p>
+        <div class="hero-actions" style="margin-top:28px">
+          <button type="button" class="btn-primary" data-book>Book Your Treatment</button>
+        </div>
+      </div>
+      <div class="founder-img-wrap reveal">
+        <picture style="display:contents">
+          <source type="image/webp" srcset="/photos/opt/serene-microneedling-facial-treatment.webp" />
+          <img src="/photos/serene-microneedling-facial-treatment.png" alt="Advanced treatment session at the HALE studio in Summerlin" width="1536" height="1024" loading="lazy" decoding="async" />
+        </picture>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <section class="section" id="suitability">
+    <p class="section-eyebrow reveal">Before You Book</p>
+    <h2 class="section-title reveal">Questions to discuss with your provider first</h2>
+    <div class="svc-panel reveal">
+      <p>Microneedling is not right for every skin type or situation, so a consultation matters. A few topics are worth raising before you book:</p>
+      <ul class="svc-panel-list">
+        <li>Any active breakouts or skin conditions</li>
+        <li>Medications or treatments you are using</li>
+        <li>Whether you are pregnant or nursing</li>
+        <li>Your goals and past treatments</li>
+      </ul>
+      <p>Your esthetician will review these with you and confirm whether microneedling is the right choice, or suggest an alternative such as another HALE treatment.</p>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <section class="section" id="areas">
+    <p class="section-eyebrow reveal">Where Clients Visit From</p>
+    <h2 class="section-title reveal">Microneedling in <em>Summerlin</em> & Las Vegas</h2>
+    <p class="section-subtitle reveal">Every treatment is performed at our Summerlin studio. Clients travel in from neighborhoods across the west valley.</p>
+    <div class="area-pills reveal">
+      {areas.map((area) => (
+        <a href={`/service-areas/#${area.id}`}>{area.name}</a>
+      ))}
+    </div>
+    <a href="/service-areas/" class="btn-ghost">Explore service areas</a>
+  </section>
+
+  <div class="divider"></div>
+
+  <section class="section" id="faqs">
+    <p class="section-eyebrow reveal">Questions</p>
+    <h2 class="section-title reveal">Microneedling <em>FAQs</em></h2>
+    <div class="faq-list reveal">
+      {faqs.map((faq) => (
+        <details class="faq-item">
+          <summary>{faq.q}</summary>
+          <p>{faq.a}</p>
+        </details>
+      ))}
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <section class="section" id="location">
+    <div class="location-panel">
+      <div class="contact-panel">
+        <p class="section-eyebrow">Visit the Studio</p>
+        <h2 class="section-title">One studio in <em>Summerlin</em></h2>
+        <p class="section-subtitle">All microneedling treatments are performed at our Summerlin treatment room — we do not travel to your home.</p>
+        <ul class="contact-facts">
+          <li>
+            <span>Address</span>
+            <p><a href={mapLink} target="_blank" rel="noopener noreferrer">{addressLine1}<br />{addressLine2}</a></p>
+          </li>
+          <li>
+            <span>Hours</span>
+            <p>{hoursWeek}<br />{hoursSunday}</p>
+          </li>
+          <li>
+            <span>Phone</span>
+            <p><a href={phoneHref}>{phoneDisplay}</a></p>
+          </li>
+        </ul>
+        <div class="contact-actions-page">
+          <a class="btn-outline" href={mapLink} target="_blank" rel="noopener noreferrer">Get Directions</a>
+          <a class="btn-primary" href="/contact/">Contact</a>
+        </div>
+      </div>
+      <div class="map-frame">
+        <iframe title="Map to HALE Advanced Aesthetics in Summerlin" src={mapEmbed} loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+    </div>
+  </section>
+
+  <VisitCta />
+</BaseLayout>

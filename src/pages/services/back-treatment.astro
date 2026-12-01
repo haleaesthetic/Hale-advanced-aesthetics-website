@@ -1,0 +1,305 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import Reviews from '../../components/Reviews.astro';
+import VisitCta from '../../components/VisitCta.astro';
+import ServiceRail from '../../components/ServiceRail.astro';
+import { addressLine1, addressLine2, hoursSunday, hoursWeek, mapEmbed, mapLink, phoneDisplay, phoneHref } from '../../data/site';
+import '../../styles/service-page.css';
+
+// Verified from src/content/services-body.html (#back-treatment)
+const includes = ['Skin consultation', 'Double cleanse', 'Customized exfoliation', 'Advanced hydration', 'LED therapy'];
+const bestFor = ['Back acne', 'Congestion', 'Texture', 'Event prep'];
+
+const steps = [
+  { t: 'Skin consultation', d: 'Your visit begins with a consultation so the treatment is matched to your skin and concerns.' },
+  { t: 'Double cleanse', d: 'A thorough double cleanse clears away oil and buildup across the back.' },
+  { t: 'Customized exfoliation', d: 'Targeted exfoliation helps loosen congestion and smooth the look of the skin.' },
+  { t: 'Advanced hydration', d: 'Hydration keeps the skin comfortable and supported after exfoliation.' },
+  { t: 'LED therapy', d: 'The session finishes with LED therapy as part of your personalized treatment.' },
+];
+
+const areas = [
+  { id: 'summerlin', name: 'Summerlin' },
+  { id: 'the-trails', name: 'The Trails' },
+  { id: 'downtown-summerlin', name: 'Downtown Summerlin' },
+  { id: 'the-lakes', name: 'The Lakes' },
+  { id: 'peccole-ranch', name: 'Peccole Ranch' },
+  { id: 'the-ridges', name: 'The Ridges' },
+  { id: 'centennial-hills', name: 'Centennial Hills' },
+  { id: 'spring-valley', name: 'Spring Valley' },
+  { id: 'summerlin-south', name: 'Summerlin South' },
+];
+
+const faqs = [
+  { q: 'What is the Back Clarifying Treatment?', a: 'It is a professional corrective back treatment designed to deeply cleanse, exfoliate, and improve breakouts, congestion, texture, and post-acne marks. The treatment runs about 60 minutes and is priced at $199.' },
+  { q: 'What does the back treatment include?', a: 'It includes a skin consultation, a double cleanse, customized exfoliation, advanced hydration, and LED therapy — adapted to your skin after your consultation.' },
+  { q: 'Who is this treatment for?', a: 'It suits anyone dealing with back acne, congestion, or uneven texture, and it is popular as event prep. Your esthetician confirms suitability during the consultation.' },
+  { q: 'Is it good before an event?', a: 'Yes, many clients book it as event prep. For the best timing around a specific date, mention the event when you book so it can be planned sensibly.' },
+  { q: 'How many treatments will I need?', a: 'That depends on your skin and goals. Congestion and texture usually respond best to consistency, and your esthetician can suggest a realistic plan.' },
+  { q: 'Do I need a deposit to book?', a: 'A $20 deposit secures your appointment and is applied toward your service. Treatment programs can also be paid over time with Cherry, Klarna, or Afterpay.' },
+  { q: 'Does this treatment help with bacne?', a: 'Yes. The Back Clarifying Treatment is designed for back acne — often called bacne — using deep cleansing and customized exfoliation to improve breakouts, congestion, and post-acne marks. It is a corrective skincare treatment, not a medical cure.' },
+];
+---
+<BaseLayout
+  title="Back Treatment - HALE Advanced Aesthetics Med Spa"
+  description="Book a Back Clarifying Treatment at HALE Advanced Aesthetics - corrective care for back acne, congestion, rough texture, and lingering post-acne marks."
+  schemaFaqs={faqs}
+>
+  <PageHero
+    eyebrow="Corrective Back Care · Summerlin"
+    subtitle="A corrective Back Treatment in Summerlin that deeply cleanses and exfoliates to improve back breakouts, congestion, texture, and post-acne marks."
+    image="/photos/service-back.png"
+    imageAlt="Back Clarifying Treatment in Summerlin, Las Vegas"
+  >
+    Back <em>Treatment</em>
+  </PageHero>
+
+  <nav class="section-nav" aria-label="On this page">
+    <a href="#overview">Overview</a>
+    <a href="#why">Why HALE</a>
+    <a href="#treatments">Treatments</a>
+    <a href="#process">Our Process</a>
+    <a href="#areas">Service Areas</a>
+    <a href="#faqs">FAQs</a>
+  </nav>
+
+  <section class="section svc-lead reveal">
+    <p class="service-price">60 min · $199</p>
+    <div class="service-best svc-lead-tags">
+      {bestFor.map((tag) => <span class="service-tag">{tag}</span>)}
+    </div>
+    <p class="svc-lead-text">The Back Clarifying Treatment is a professional corrective treatment that deeply cleanses, exfoliates, and improves breakouts, congestion, texture, and post-acne marks. Every visit begins with a consultation so the treatment is matched to your skin.</p>
+    <div class="hero-actions">
+      <button type="button" class="btn-primary" data-book>Book Your Treatment</button>
+      <a class="btn-ghost" href="/services/">View all treatments</a>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <section class="section" id="why">
+    <p class="section-eyebrow reveal">Why Choose HALE</p>
+    <h2 class="section-title reveal">Corrective back care, <em>done right</em></h2>
+    <p class="section-subtitle reveal">HALE Advanced Aesthetics is a luxury corrective skincare studio in Summerlin, led by founder and advanced esthetician Alexandra Rincón.</p>
+    <div class="credential-row">
+      <article class="credential reveal">
+        <p class="hero-info-label">Matched to your skin</p>
+        <p>Your treatment starts with a consultation so the cleanse, exfoliation, and plan fit your back and your concerns.</p>
+      </article>
+      <article class="credential reveal">
+        <p class="hero-info-label">Advanced expertise</p>
+        <p>Treatments are performed by an advanced esthetician trained in corrective skincare, including congestion and breakouts.</p>
+      </article>
+      <article class="credential reveal">
+        <p class="hero-info-label">Guidance that lasts</p>
+        <p>You leave with practical homecare tips, because the right habits help keep the back clearer between treatments.</p>
+      </article>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <section class="section" id="overview">
+    <div class="founder-section">
+      <div class="founder-img-wrap reveal">
+        <picture style="display:contents">
+          <source type="image/webp" srcset="/photos/opt/service-back.webp" />
+          <img src="/photos/service-back.png" alt="Back Clarifying Treatment at the HALE studio in Summerlin" width="1402" height="1122" loading="lazy" decoding="async" />
+        </picture>
+      </div>
+      <div class="reveal">
+        <p class="section-eyebrow">The Treatment</p>
+        <h2 class="section-title">Clearer skin, <em>harder to reach</em></h2>
+        <p class="founder-bio">The Back Clarifying Treatment brings corrective skincare to an area that is hard to treat at home. A double cleanse, customized exfoliation, advanced hydration, and LED therapy work together to improve back acne (often called bacne), congestion, texture, and post-acne marks on the back.</p>
+        <div class="service-includes" style="margin-top:22px">
+          <p class="service-includes-label">Includes</p>
+          <ul>
+            {includes.map((item) => <li>{item}</li>)}
+          </ul>
+        </div>
+        <div class="hero-actions" style="margin-top:24px">
+          <button type="button" class="btn-primary" data-book>Book Your Treatment</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <ServiceRail current="back-treatment" />
+
+  <div class="divider"></div>
+
+  <section class="section" id="why-hard">
+    <p class="section-eyebrow reveal">What Makes It Different</p>
+    <h2 class="section-title reveal">Why back acne is hard to treat at home</h2>
+    <p class="section-subtitle reveal">The back is one of the trickiest areas to care for yourself — which is exactly why a professional treatment helps.</p>
+    <div class="svc-compare reveal">
+      <div class="svc-col">
+        <h3>Treating your back at home</h3>
+        <ul>
+          <li>Hard to reach and easy to miss spots</li>
+          <li>Difficult to exfoliate evenly on your own</li>
+          <li>Guesswork around products for a large area</li>
+        </ul>
+      </div>
+      <div class="svc-col is-highlight">
+        <h3>A HALE back treatment</h3>
+        <ul>
+          <li>A thorough professional cleanse and exfoliation</li>
+          <li>A plan matched to your breakouts and texture</li>
+          <li>Homecare guidance for the areas you can reach</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <Reviews />
+
+  <div class="divider"></div>
+
+  <section class="section" id="process">
+    <p class="section-eyebrow reveal">Our Process</p>
+    <h2 class="section-title reveal">What a back treatment visit looks like</h2>
+    <p class="section-subtitle reveal">A thorough, personalized sequence from consultation to the finishing step — adjusted to your skin throughout.</p>
+    <ol class="process-steps">
+      {steps.map((step, i) => (
+        <li class="process-step reveal">
+          <span class="process-num">{String(i + 1).padStart(2, '0')}</span>
+          <div>
+            <h3 class="process-step-title">{step.t}</h3>
+            <p>{step.d}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <div class="divider"></div>
+
+  <section class="section" id="prepare">
+    <p class="section-eyebrow reveal">Before You Come In</p>
+    <h2 class="section-title reveal">What to know before a back treatment</h2>
+    <p class="section-subtitle reveal">A few simple things help your visit go smoothly, especially if you are prepping for an event.</p>
+    <div class="credential-row">
+      <article class="credential reveal">
+        <p class="hero-info-label">Wear easy clothing</p>
+        <p>Come in something comfortable that is easy to change out of, so the back is simple to access during your treatment.</p>
+      </article>
+      <article class="credential reveal">
+        <p class="hero-info-label">Plan around events</p>
+        <p>If you are prepping for an occasion, mention the date when you book so timing can be planned sensibly.</p>
+      </article>
+      <article class="credential reveal">
+        <p class="hero-info-label">Pause strong actives</p>
+        <p>If you use strong exfoliants on your back, mention them so your esthetician can adjust the treatment.</p>
+      </article>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <section class="section" id="over-time">
+    <div class="founder-section">
+      <div class="reveal">
+        <p class="section-eyebrow">Planning Ahead</p>
+        <h2 class="section-title">How back treatments support <em>clearer skin</em></h2>
+        <p class="founder-bio">Congestion and breakouts on the back usually respond best to consistency. A series of treatments paired with good daily habits tends to do more than a single visit, giving the skin time to improve in texture and clarity.</p>
+        <p class="founder-bio" style="margin-top:14px;">At HALE, the back treatment can stand alone for event prep or become part of a longer plan. Your esthetician can suggest a rhythm that fits your skin and your goals.</p>
+        <div class="hero-actions" style="margin-top:28px">
+          <button type="button" class="btn-primary" data-book>Book Your Treatment</button>
+        </div>
+      </div>
+      <div class="founder-img-wrap reveal">
+        <picture style="display:contents">
+          <source type="image/webp" srcset="/photos/opt/luxury-spa-back-treatment.webp" />
+          <img src="/photos/luxury-spa-back-treatment.png" alt="Corrective treatment session at the HALE studio in Summerlin" width="1536" height="1024" loading="lazy" decoding="async" />
+        </picture>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <section class="section" id="homecare">
+    <p class="section-eyebrow reveal">Between Appointments</p>
+    <h2 class="section-title reveal">Caring for your back between treatments</h2>
+    <div class="svc-panel reveal">
+      <p>A few everyday habits help protect the results of a back treatment, especially through workouts and warmer weather:</p>
+      <ul class="svc-panel-list">
+        <li>Shower soon after sweating or workouts</li>
+        <li>Choose breathable fabrics</li>
+        <li>Use a gentle cleanser on the back</li>
+        <li>Wear sun protection on exposed skin</li>
+      </ul>
+      <p>HALE treats homecare as part of the plan. Your esthetician can recommend simple steps that fit your routine so your back stays clearer between visits.</p>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <section class="section" id="areas">
+    <p class="section-eyebrow reveal">Where Clients Visit From</p>
+    <h2 class="section-title reveal">Back Treatments in <em>Summerlin</em> & Las Vegas</h2>
+    <p class="section-subtitle reveal">Every treatment is performed at our Summerlin studio. Clients travel in from neighborhoods across the west valley.</p>
+    <div class="area-pills reveal">
+      {areas.map((area) => (
+        <a href={`/service-areas/#${area.id}`}>{area.name}</a>
+      ))}
+    </div>
+    <a href="/service-areas/" class="btn-ghost">Explore service areas</a>
+  </section>
+
+  <div class="divider"></div>
+
+  <section class="section" id="faqs">
+    <p class="section-eyebrow reveal">Questions</p>
+    <h2 class="section-title reveal">Back Treatment <em>FAQs</em></h2>
+    <div class="faq-list reveal">
+      {faqs.map((faq) => (
+        <details class="faq-item">
+          <summary>{faq.q}</summary>
+          <p>{faq.a}</p>
+        </details>
+      ))}
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <section class="section" id="location">
+    <div class="location-panel">
+      <div class="contact-panel">
+        <p class="section-eyebrow">Visit the Studio</p>
+        <h2 class="section-title">One studio in <em>Summerlin</em></h2>
+        <p class="section-subtitle">All back treatments are performed at our Summerlin treatment room — we do not travel to your home.</p>
+        <ul class="contact-facts">
+          <li>
+            <span>Address</span>
+            <p><a href={mapLink} target="_blank" rel="noopener noreferrer">{addressLine1}<br />{addressLine2}</a></p>
+          </li>
+          <li>
+            <span>Hours</span>
+            <p>{hoursWeek}<br />{hoursSunday}</p>
+          </li>
+          <li>
+            <span>Phone</span>
+            <p><a href={phoneHref}>{phoneDisplay}</a></p>
+          </li>
+        </ul>
+        <div class="contact-actions-page">
+          <a class="btn-outline" href={mapLink} target="_blank" rel="noopener noreferrer">Get Directions</a>
+          <a class="btn-primary" href="/contact/">Contact</a>
+        </div>
+      </div>
+      <div class="map-frame">
+        <iframe title="Map to HALE Advanced Aesthetics in Summerlin" src={mapEmbed} loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+    </div>
+  </section>
+
+  <VisitCta />
+</BaseLayout>

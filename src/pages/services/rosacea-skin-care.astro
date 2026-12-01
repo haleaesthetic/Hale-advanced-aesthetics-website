@@ -1,0 +1,299 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import Reviews from '../../components/Reviews.astro';
+import VisitCta from '../../components/VisitCta.astro';
+import ServiceRail from '../../components/ServiceRail.astro';
+import { addressLine1, addressLine2, hoursSunday, hoursWeek, mapEmbed, mapLink, phoneDisplay, phoneHref } from '../../data/site';
+import '../../styles/service-page.css';
+
+// Concern descriptors (not invented treatment claims). HALE confirmed it offers
+// care for sensitive, redness-prone skin; specific inclusions/pricing were not
+// provided, so this page describes only the studio's consultation-led approach
+// and uses cautious, non-medical language throughout.
+const bestFor = ['Facial redness', 'Sensitive skin', 'Flushing', 'Gentle care'];
+
+const steps = [
+  { t: 'Consultation & sensitivity check', d: 'Your visit starts with a careful assessment of your skin and how it tends to react, so nothing is rushed.' },
+  { t: 'A gentle, personalized plan', d: 'Your esthetician recommends a gentle approach suited to sensitive, redness-prone skin — only if it is appropriate for you.' },
+  { t: 'Gentle, supportive care', d: 'Treatment is kept gentle and comfortable, with your skin’s sensitivity guiding every step.' },
+  { t: 'Homecare & trigger guidance', d: 'You leave with gentle homecare guidance and simple advice on common triggers to be mindful of.' },
+];
+
+const areas = [
+  { id: 'summerlin', name: 'Summerlin' },
+  { id: 'the-trails', name: 'The Trails' },
+  { id: 'downtown-summerlin', name: 'Downtown Summerlin' },
+  { id: 'the-lakes', name: 'The Lakes' },
+  { id: 'peccole-ranch', name: 'Peccole Ranch' },
+  { id: 'the-ridges', name: 'The Ridges' },
+  { id: 'centennial-hills', name: 'Centennial Hills' },
+  { id: 'spring-valley', name: 'Spring Valley' },
+  { id: 'summerlin-south', name: 'Summerlin South' },
+];
+
+const faqs = [
+  { q: 'What is rosacea?', a: 'Rosacea is a common, long-term condition that can cause facial redness, flushing, visible vessels, and sensitive skin. It is a medical condition, so diagnosis and medical treatment should come from a qualified provider.' },
+  { q: 'Can skincare cure rosacea?', a: 'No. Cosmetic skincare cannot cure rosacea. A gentle, supportive approach may help sensitive, redness-prone skin feel more comfortable, but results vary and it is not a medical treatment or a cure.' },
+  { q: 'Is a facial safe for rosacea-prone skin?', a: 'It depends on your skin. Some treatments are not suitable for sensitive or reactive skin, which is why a consultation and sensitivity check come first and any approach is kept gentle.' },
+  { q: 'What does HALE offer for redness-prone skin?', a: 'A gentle, personalized approach led by an advanced esthetician, decided during your consultation. We focus on comfort and gentle care, and we do not diagnose or medically treat rosacea.' },
+  { q: 'Should I see a dermatologist?', a: 'If you want a diagnosis or medical management of rosacea, a dermatologist or qualified medical provider is the right person to see. Gentle cosmetic care can complement, but not replace, medical advice.' },
+  { q: 'How do I book?', a: 'You can book a consultation online. A $20 deposit secures your appointment and is applied toward your service, and programs can be paid over time with Cherry, Klarna, or Afterpay.' },
+];
+---
+<BaseLayout
+  title="Rosacea Skin Care - HALE Advanced Aesthetics Med Spa"
+  description="Book gentle, personalized rosacea skin care at HALE Advanced Aesthetics - consultation-led support for sensitive, redness-prone, easily reactive skin."
+  schemaFaqs={faqs}
+>
+  <PageHero
+    eyebrow="Gentle Care for Sensitive Skin · Summerlin"
+    subtitle="Gentle, personalized rosacea skin care in Summerlin offering consultation-led support for sensitive, redness-prone skin, focused on comfort rather than medical treatment."
+    image="/photos/soothing-green-facial-mask-treatment.png"
+    imageAlt="Gentle soothing mask applied to redness-prone skin at the HALE studio in Summerlin"
+  >
+    Rosacea Skin <em>Care</em>
+  </PageHero>
+
+  <nav class="section-nav" aria-label="On this page">
+    <a href="#overview">Overview</a>
+    <a href="#why">Why HALE</a>
+    <a href="#treatments">Treatments</a>
+    <a href="#process">Our Process</a>
+    <a href="#areas">Service Areas</a>
+    <a href="#faqs">FAQs</a>
+  </nav>
+
+  <section class="section svc-lead reveal">
+    <div class="service-best svc-lead-tags">
+      {bestFor.map((tag) => <span class="service-tag">{tag}</span>)}
+    </div>
+    <p class="svc-lead-text">Rosacea-prone skin is sensitive and easily set off, so it needs a careful, gentle approach. HALE offers consultation-led skin care for redness-prone, reactive skin — focused on comfort. It is cosmetic care, not a diagnosis, cure, or medical treatment for rosacea.</p>
+    <div class="hero-actions">
+      <button type="button" class="btn-primary" data-book>Book a Consultation</button>
+      <a class="btn-ghost" href="/services/">View all treatments</a>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <section class="section" id="why">
+    <p class="section-eyebrow reveal">Why Choose HALE</p>
+    <h2 class="section-title reveal">Gentle care for <em>sensitive skin</em></h2>
+    <p class="section-subtitle reveal">HALE Advanced Aesthetics is a luxury corrective skincare studio in Summerlin, led by founder and advanced esthetician Alexandra Rincón.</p>
+    <div class="credential-row">
+      <article class="credential reveal">
+        <p class="hero-info-label">Sensitivity first</p>
+        <p>Redness-prone skin is assessed carefully before anything else, so the approach is kept gentle and appropriate for you.</p>
+      </article>
+      <article class="credential reveal">
+        <p class="hero-info-label">Honest guidance</p>
+        <p>An advanced esthetician will tell you if a treatment is not suitable, and point you toward medical care when that is the right step.</p>
+      </article>
+      <article class="credential reveal">
+        <p class="hero-info-label">Comfort-focused</p>
+        <p>The goal is calm, comfortable skin and a simple, gentle routine — never harsh products or overpromised results.</p>
+      </article>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <section class="section" id="overview">
+    <div class="founder-section">
+      <div class="founder-img-wrap reveal">
+        <picture style="display:contents">
+          <source type="image/webp" srcset="/photos/opt/founder-alexandra.webp" />
+          <img src="/photos/founder-alexandra.jpeg" alt="Alexandra Rincón, advanced esthetician at HALE in Summerlin" width="1302" height="2057" loading="lazy" decoding="async" />
+        </picture>
+      </div>
+      <div class="reveal">
+        <p class="section-eyebrow">The Approach</p>
+        <h2 class="section-title">Careful, personalized <em>skin care</em></h2>
+        <p class="founder-bio">Rosacea is a common, long-term condition that can leave skin red, flushed, and easily irritated. It is a medical condition, so a diagnosis or medical treatment should come from a qualified provider — what HALE offers is gentle, supportive cosmetic skin care for sensitive, redness-prone skin.</p>
+        <p class="founder-bio" style="margin-top:14px;">Your esthetician assesses your skin, keeps everything gentle, and will be honest if a treatment is not suitable. The focus is comfort and a simple routine, with clear guidance on common triggers to be mindful of.</p>
+        <div class="hero-actions" style="margin-top:24px">
+          <button type="button" class="btn-primary" data-book>Book a Consultation</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <ServiceRail current="rosacea-skin-care" />
+
+  <div class="divider"></div>
+
+  <section class="section" id="gentle">
+    <p class="section-eyebrow reveal">Why Gentle Matters</p>
+    <h2 class="section-title reveal">Gentle care versus harsh products for sensitive skin</h2>
+    <p class="section-subtitle reveal">Redness-prone skin often reacts to the very products meant to help it, so the approach makes all the difference.</p>
+    <div class="svc-compare reveal">
+      <div class="svc-col">
+        <h3>Harsh or aggressive products</h3>
+        <ul>
+          <li>Strong actives can trigger more redness</li>
+          <li>Over-exfoliation can leave skin reactive</li>
+          <li>One-size-fits-all routines ignore sensitivity</li>
+        </ul>
+      </div>
+      <div class="svc-col is-highlight">
+        <h3>A gentle HALE approach</h3>
+        <ul>
+          <li>Assessed for sensitivity before anything begins</li>
+          <li>Gentle, personalized care kept comfortable</li>
+          <li>Honest advice, including when to see a doctor</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <Reviews />
+
+  <div class="divider"></div>
+
+  <section class="section" id="process">
+    <p class="section-eyebrow reveal">Our Process</p>
+    <h2 class="section-title reveal">What a visit for redness-prone skin looks like</h2>
+    <p class="section-subtitle reveal">A careful, gentle sequence from sensitivity check to homecare — with your comfort guiding every step.</p>
+    <ol class="process-steps">
+      {steps.map((step, i) => (
+        <li class="process-step reveal">
+          <span class="process-num">{String(i + 1).padStart(2, '0')}</span>
+          <div>
+            <h3 class="process-step-title">{step.t}</h3>
+            <p>{step.d}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <div class="divider"></div>
+
+  <section class="section" id="understand">
+    <p class="section-eyebrow reveal">Good to Know</p>
+    <h2 class="section-title reveal">Understanding rosacea and redness-prone skin</h2>
+    <p class="section-subtitle reveal">A few honest facts help set realistic expectations before any treatment.</p>
+    <div class="credential-row">
+      <article class="credential reveal">
+        <p class="hero-info-label">It is a medical condition</p>
+        <p>Rosacea is diagnosed and medically treated by a qualified provider. Cosmetic skin care can support comfort but is not a cure.</p>
+      </article>
+      <article class="credential reveal">
+        <p class="hero-info-label">Triggers vary</p>
+        <p>Heat, sun, certain foods, and stress affect people differently, so part of care is learning what your skin reacts to.</p>
+      </article>
+      <article class="credential reveal">
+        <p class="hero-info-label">Not everyone is suited</p>
+        <p>Some treatments are not appropriate for reactive skin, which is why suitability is assessed individually and never assumed.</p>
+      </article>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <section class="section" id="approach">
+    <div class="founder-section">
+      <div class="reveal">
+        <p class="section-eyebrow">A Careful Approach</p>
+        <h2 class="section-title">Why a gentle, personalized plan <em>matters</em></h2>
+        <p class="founder-bio">With sensitive, redness-prone skin, less is often more. A gentle, personalized plan is designed to keep skin calm and comfortable, rather than pushing it with strong products that can make redness worse.</p>
+        <p class="founder-bio" style="margin-top:14px;">Because every person with rosacea-prone skin is different, there is no single routine that suits everyone. Your esthetician tailors the approach to your skin — and is clear when medical care is the better path.</p>
+        <div class="hero-actions" style="margin-top:28px">
+          <button type="button" class="btn-primary" data-book>Book a Consultation</button>
+        </div>
+      </div>
+      <div class="founder-img-wrap reveal">
+        <picture style="display:contents">
+          <source type="image/webp" srcset="/photos/opt/professional-rosacea-facial-treatment.webp" />
+          <img src="/photos/professional-rosacea-facial-treatment.png" alt="Gentle treatment session at the HALE studio in Summerlin" width="1536" height="1024" loading="lazy" decoding="async" />
+        </picture>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <section class="section" id="homecare">
+    <p class="section-eyebrow reveal">Between Appointments</p>
+    <h2 class="section-title reveal">Everyday habits for rosacea-prone skin</h2>
+    <div class="svc-panel reveal">
+      <p>Gentle daily habits matter most for sensitive, redness-prone skin. None of this is medical advice — just simple ways to be kind to your skin:</p>
+      <ul class="svc-panel-list">
+        <li>Use a gentle, non-irritating cleanser</li>
+        <li>Wear daily sun protection</li>
+        <li>Learn and avoid your personal triggers</li>
+        <li>Patch-test new products first</li>
+      </ul>
+      <p>Your esthetician can suggest a gentle routine suited to your skin. For diagnosis, flare-ups, or medical treatment, a qualified medical provider is always the right person to ask.</p>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <section class="section" id="areas">
+    <p class="section-eyebrow reveal">Where Clients Visit From</p>
+    <h2 class="section-title reveal">Rosacea Skin Care in <em>Summerlin</em> & Las Vegas</h2>
+    <p class="section-subtitle reveal">Every visit is at our Summerlin studio. Clients travel in from neighborhoods across the west valley.</p>
+    <div class="area-pills reveal">
+      {areas.map((area) => (
+        <a href={`/service-areas/#${area.id}`}>{area.name}</a>
+      ))}
+    </div>
+    <a href="/service-areas/" class="btn-ghost">Explore service areas</a>
+  </section>
+
+  <div class="divider"></div>
+
+  <section class="section" id="faqs">
+    <p class="section-eyebrow reveal">Questions</p>
+    <h2 class="section-title reveal">Rosacea Skin Care <em>FAQs</em></h2>
+    <div class="faq-list reveal">
+      {faqs.map((faq) => (
+        <details class="faq-item">
+          <summary>{faq.q}</summary>
+          <p>{faq.a}</p>
+        </details>
+      ))}
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <section class="section" id="location">
+    <div class="location-panel">
+      <div class="contact-panel">
+        <p class="section-eyebrow">Visit the Studio</p>
+        <h2 class="section-title">One studio in <em>Summerlin</em></h2>
+        <p class="section-subtitle">All treatments are performed at our Summerlin treatment room — we do not travel to your home.</p>
+        <ul class="contact-facts">
+          <li>
+            <span>Address</span>
+            <p><a href={mapLink} target="_blank" rel="noopener noreferrer">{addressLine1}<br />{addressLine2}</a></p>
+          </li>
+          <li>
+            <span>Hours</span>
+            <p>{hoursWeek}<br />{hoursSunday}</p>
+          </li>
+          <li>
+            <span>Phone</span>
+            <p><a href={phoneHref}>{phoneDisplay}</a></p>
+          </li>
+        </ul>
+        <div class="contact-actions-page">
+          <a class="btn-outline" href={mapLink} target="_blank" rel="noopener noreferrer">Get Directions</a>
+          <a class="btn-primary" href="/contact/">Contact</a>
+        </div>
+      </div>
+      <div class="map-frame">
+        <iframe title="Map to HALE Advanced Aesthetics in Summerlin" src={mapEmbed} loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+    </div>
+  </section>
+
+  <VisitCta />
+</BaseLayout>

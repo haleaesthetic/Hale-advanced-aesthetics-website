@@ -1,0 +1,364 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Reviews from '../../components/Reviews.astro';
+import VisitCta from '../../components/VisitCta.astro';
+import ServiceRail from '../../components/ServiceRail.astro';
+import { addressLine1, addressLine2, hoursSunday, hoursWeek, mapEmbed, mapLink, phoneDisplay, phoneHref } from '../../data/site';
+import '../../styles/service-page.css';
+
+// Verified HALE methodology (consultation, personalized plan, treatment, homecare).
+const steps = [
+  { t: 'Consultation & skin analysis', d: 'Every visit begins with a skin analysis so your treatment is matched to your skin and your goals.' },
+  { t: 'Your personalized plan', d: 'Your esthetician recommends a personalized plan, choosing the right treatment rather than a fixed menu.' },
+  { t: 'Your treatment', d: 'Your treatment is performed in our Summerlin studio by an advanced esthetician, start to finish.' },
+  { t: 'Homecare & follow-up', d: 'You leave with homecare guidance so the results of your visit are supported between appointments.' },
+];
+
+// Service-area anchors verified in src/pages/service-areas.astro
+const areas = [
+  { id: 'summerlin', name: 'Summerlin' },
+  { id: 'summerlin-south', name: 'Summerlin South' },
+  { id: 'downtown-summerlin', name: 'Downtown Summerlin' },
+  { id: 'the-trails', name: 'The Trails' },
+  { id: 'the-lakes', name: 'The Lakes' },
+  { id: 'the-ridges', name: 'The Ridges' },
+  { id: 'peccole-ranch', name: 'Peccole Ranch' },
+  { id: 'centennial-hills', name: 'Centennial Hills' },
+  { id: 'spring-valley', name: 'Spring Valley' },
+  { id: 'lone-mountain', name: 'Lone Mountain' },
+  { id: 'providence', name: 'Providence' },
+  { id: 'skye-canyon', name: 'Skye Canyon' },
+  { id: 'blue-diamond', name: 'Blue Diamond' },
+  { id: 'north-las-vegas', name: 'North Las Vegas' },
+  { id: 'downtown-las-vegas', name: 'Downtown Las Vegas' },
+];
+
+// Real, well-known Summerlin-area points of interest (general knowledge; no
+// invented distances, travel times, roads, or routes — the directions map handles routing).
+const pois = [
+  { name: 'Downtown Summerlin', d: 'An open-air shopping, dining, and entertainment district in the heart of Summerlin.' },
+  { name: 'Red Rock Canyon NCA', d: 'A scenic national conservation area on the western edge of the Las Vegas Valley.' },
+  { name: 'Red Rock Casino Resort & Spa', d: 'A well-known resort and entertainment destination within the Summerlin community.' },
+  { name: 'TPC Summerlin', d: 'A championship golf course set among the Summerlin neighborhoods.' },
+  { name: 'The Gardens Park', d: 'A popular community park serving families across Summerlin.' },
+];
+
+const faqs = [
+  { q: 'Is HALE a medical spa in Summerlin?', a: 'HALE Advanced Aesthetics - Med Spa & Skin Care Clinic is a skincare and aesthetics studio in Summerlin. We focus on personalized, corrective cosmetic skincare. For medical diagnosis or medical treatment, a qualified medical provider is the right person to see.' },
+  { q: 'What services does the Summerlin studio offer?', a: 'Our services include the Signature Facial, Acne Treatment, Age-Defying Facial, Microneedling, Microchanneling, Chemical Peel, Men’s Facial, Back Treatment, and Silhouette Contour, plus gentle care for KP- and rosacea-prone skin.' },
+  { q: 'Where is the medical spa located?', a: 'We are at 9691 Trailwood Dr, Ste 109, Las Vegas, NV 89134, in Summerlin. All treatments are performed at this studio — we do not travel to your home.' },
+  { q: 'Do you offer consultations before treatment?', a: 'Yes. Every visit starts with a skin analysis so your esthetician can match the treatment to your skin and recommend a personalized plan.' },
+  { q: 'How do I book an appointment?', a: 'You can book online in a few taps. A $20 deposit secures your appointment and is applied toward your service, and programs can be paid over time with Cherry, Klarna, or Afterpay.' },
+  { q: 'Which areas around Summerlin do you serve?', a: 'Clients visit our one Summerlin studio from across the west valley — including The Trails, Downtown Summerlin, The Lakes, The Ridges, Centennial Hills, and beyond.' },
+];
+---
+<BaseLayout
+  title="Medical Spa in Summerlin - HALE Advanced Aesthetics"
+  description="HALE Advanced Aesthetics is a medical spa in Summerlin, Las Vegas, offering personalized facials, corrective skincare, and advanced aesthetic treatments."
+  schemaFaqs={faqs} schemaName="Summerlin"
+>
+  <!-- HERO — matches the homepage hero (same .hero structure, classes, and CSS) -->
+  <section class="hero">
+    <div class="hero-content reveal visible">
+      <picture style="display:contents">
+        <source type="image/webp" srcset="/photos/opt/logo-opt.webp" />
+        <img src="/photos/opt/logo-opt.png" alt="HALE Advanced Aesthetics" width="380" height="246" style="height:80px; width:auto; margin-bottom:24px; display:block; filter:drop-shadow(0 8px 20px rgba(42,31,22,0.10));" />
+      </picture>
+      <p class="hero-eyebrow">Hale Advanced Aesthetics - Med Spa &amp; Skin Care Clinic</p>
+      <h1 class="hero-title">Luxury Medical Spa in <em>Summerlin, NV</em></h1>
+      <p class="hero-subtitle">HALE Advanced Aesthetics is a medical spa in Summerlin offering personalized, corrective skincare and aesthetic treatments for clients across the Las Vegas valley.</p>
+      <div class="hero-actions">
+        <button type="button" class="btn-primary" data-book>Book Your Visit</button>
+        <a href="/services/" class="btn-ghost">Explore Treatments</a>
+      </div>
+      <div class="hero-info">
+        <div class="hero-info-item">
+          <p class="hero-info-label">Hours</p>
+          <p class="hero-info-value">Mon–Fri 9:30AM–7PM · Sat 10:30AM–6PM · Sun 11AM–5PM</p>
+        </div>
+        <div class="hero-info-item">
+          <p class="hero-info-label">Location</p>
+          <p class="hero-info-value">9691 Trailwood Dr Ste 109 · Summerlin</p>
+        </div>
+      </div>
+    </div>
+    <div class="hero-image reveal visible" style="transition-delay:0.15s">
+      <picture style="display:contents">
+        <source media="(max-width: 768px)" type="image/webp" srcset="/photos/opt/hero-treatment-tiny.webp" />
+        <source type="image/webp" srcset="/photos/opt/hero-treatment.webp" />
+        <img src="/photos/hero-treatment.png" alt="HALE Advanced Aesthetics treatment session in Summerlin" width="1023" height="1537" fetchpriority="high" decoding="async" />
+      </picture>
+      <div class="hero-image-badge">
+        <p class="badge-price">$89</p>
+        <p class="badge-label">Introductory Facial</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="intro-offer reveal" style="margin-top:0">
+    <div>
+      <span class="intro-tag">Summerlin Studio</span>
+      <h2 class="intro-title">Corrective skincare in the heart of Summerlin</h2>
+      <p class="intro-desc">HALE is a Summerlin medical spa and skin care clinic built around personalized, results-driven treatments — from facials and peels to microneedling and body contouring — all performed in one studio on Trailwood Drive.</p>
+      <button type="button" class="btn-light" data-book>Book Your Visit →</button>
+    </div>
+    <div class="intro-price-box">
+      <p class="intro-was">New clients</p>
+      <p class="intro-price">$89</p>
+      <p class="intro-label">Introductory Facial</p>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- WHY CHOOSE HALE -->
+  <section class="section" id="why">
+    <p class="section-eyebrow reveal">Why Choose HALE</p>
+    <h2 class="section-title reveal">A Summerlin <em>medical spa</em> built on results</h2>
+    <p class="section-subtitle reveal">HALE Advanced Aesthetics is a luxury corrective skincare studio in Summerlin, led by founder and advanced esthetician Alexandra Rincón.</p>
+    <div class="credential-row">
+      <article class="credential reveal">
+        <p class="hero-info-label">Personalized care</p>
+        <p>Every client receives a skin analysis and a customized plan, so your treatment is chosen for your skin rather than a fixed menu.</p>
+      </article>
+      <article class="credential reveal">
+        <p class="hero-info-label">Advanced expertise</p>
+        <p>Treatments are performed by an advanced esthetician and certified Face Reality Acne Specialist trained in corrective skincare.</p>
+      </article>
+      <article class="credential reveal">
+        <p class="hero-info-label">One Summerlin studio</p>
+        <p>Care happens in one place on Trailwood Drive, with homecare guidance so your results continue between visits.</p>
+      </article>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- OUR SERVICES (reuses the existing service cards + links to individual pages) -->
+  <ServiceRail current="" />
+
+  <div class="divider"></div>
+
+  <!-- SEO 1 — choosing a medical spa (comparison) -->
+  <section class="section" id="choosing">
+    <p class="section-eyebrow reveal">Choosing Well</p>
+    <h2 class="section-title reveal">What to look for in a medical spa in Summerlin</h2>
+    <p class="section-subtitle reveal">Not every studio offers the same depth of care — a few things set a corrective, results-focused medical spa apart.</p>
+    <div class="svc-compare reveal">
+      <div class="svc-col">
+        <h3>A basic facial spa</h3>
+        <ul>
+          <li>A one-size menu applied to every client</li>
+          <li>Relaxation without a corrective plan</li>
+          <li>Little assessment or follow-up guidance</li>
+        </ul>
+      </div>
+      <div class="svc-col is-highlight">
+        <h3>A corrective medical spa approach</h3>
+        <ul>
+          <li>A skin analysis and a personalized plan</li>
+          <li>Advanced, corrective treatments chosen for your skin</li>
+          <li>Homecare guidance and ongoing support</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- TESTIMONIALS -->
+  <Reviews />
+
+  <div class="divider"></div>
+
+  <!-- OUR PROCESS -->
+  <section class="section" id="process">
+    <p class="section-eyebrow reveal">Our Process</p>
+    <h2 class="section-title reveal">What a visit to our Summerlin studio looks like</h2>
+    <p class="section-subtitle reveal">A clear, personalized sequence from consultation to homecare — guided by your esthetician throughout.</p>
+    <ol class="process-steps">
+      {steps.map((step, i) => (
+        <li class="process-step reveal">
+          <span class="process-num">{String(i + 1).padStart(2, '0')}</span>
+          <div>
+            <h3 class="process-step-title">{step.t}</h3>
+            <p>{step.d}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- SEO 2 — services overview (cards) -->
+  <section class="section" id="services-overview">
+    <p class="section-eyebrow reveal">Under One Roof</p>
+    <h2 class="section-title reveal">Personalized skincare and aesthetic services</h2>
+    <p class="section-subtitle reveal">From facials to advanced corrective treatments, our medical spa in Summerlin covers a wide range of skin goals.</p>
+    <div class="credential-row">
+      <article class="credential reveal">
+        <p class="hero-info-label">Facials & corrective care</p>
+        <p>The Signature Facial, Acne Treatment, Age-Defying Facial, and Men's Facial, each personalized to your skin.</p>
+      </article>
+      <article class="credential reveal">
+        <p class="hero-info-label">Advanced treatments</p>
+        <p>Microneedling, Procell Microchanneling, and professional Chemical Peels for texture, scars, and clarity.</p>
+      </article>
+      <article class="credential reveal">
+        <p class="hero-info-label">Targeted & body</p>
+        <p>Back Treatment and Silhouette Contour, plus gentle care for KP- and rosacea-prone skin.</p>
+      </article>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- SEO 3 — local relevance (split image + text) -->
+  <section class="section" id="local">
+    <div class="founder-section">
+      <div class="reveal">
+        <p class="section-eyebrow">Local & Convenient</p>
+        <h2 class="section-title">Why Las Vegas clients choose <em>our Summerlin studio</em></h2>
+        <p class="founder-bio">Summerlin sits on the west side of the Las Vegas valley, which makes our Trailwood Drive studio an easy, familiar destination for clients across the area. Rather than a quick appointment across town, it becomes part of the everyday map.</p>
+        <p class="founder-bio" style="margin-top:14px;">What keeps clients coming back is the care itself: a personalized plan, advanced corrective treatments, and honest guidance from an advanced esthetician who treats your skin as an ongoing relationship, not a single visit.</p>
+        <div class="hero-actions" style="margin-top:28px">
+          <button type="button" class="btn-primary" data-book>Book Your Visit</button>
+          <a class="btn-ghost" href="/about/">About HALE</a>
+        </div>
+      </div>
+      <div class="founder-img-wrap reveal">
+        <picture style="display:contents">
+          <source type="image/webp" srcset="/photos/opt/founder-alexandra.webp" />
+          <img src="/photos/founder-alexandra.jpeg" alt="Alexandra Rincón, advanced esthetician at HALE in Summerlin" width="1302" height="2057" loading="lazy" decoding="async" />
+        </picture>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- SEO 4 — preparing for a visit (panel) -->
+  <section class="section" id="prepare">
+    <p class="section-eyebrow reveal">Before You Visit</p>
+    <h2 class="section-title reveal">How to prepare for your medical spa visit</h2>
+    <div class="svc-panel reveal">
+      <p>A little preparation helps your esthetician start with a clear picture of your skin. None of it is complicated:</p>
+      <ul class="svc-panel-list">
+        <li>Arrive with clean skin and minimal makeup</li>
+        <li>Note any products or medications you use</li>
+        <li>Think about your main skin goals</li>
+        <li>Allow a few minutes for your consultation</li>
+      </ul>
+      <p>Because every visit begins with a skin analysis, there is no need to decide on a treatment in advance — your esthetician will help you choose the right one once your skin has been assessed.</p>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- SERVICE AREAS -->
+  <section class="section" id="areas">
+    <p class="section-eyebrow reveal">Where Clients Visit From</p>
+    <h2 class="section-title reveal">Serving <em>Summerlin</em> & the Las Vegas Valley</h2>
+    <p class="section-subtitle reveal">Every treatment is performed at our medical spa in Summerlin. These are the communities our clients regularly travel in from.</p>
+    <div class="area-pills reveal">
+      {areas.map((area) => (
+        <a href={`/service-areas/${area.id}/`}>{area.name}</a>
+      ))}
+    </div>
+    <a href="/service-areas/" class="btn-ghost">Explore service areas</a>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- POINTS OF INTEREST + DRIVING DIRECTIONS (second map — directions embed) -->
+  <section class="section" id="directions">
+    <p class="section-eyebrow reveal">Getting Here</p>
+    <h2 class="section-title reveal">Summerlin points of interest & directions</h2>
+    <p class="section-subtitle reveal">Our studio is at 9691 Trailwood Dr, Ste 109, near familiar Summerlin landmarks. Use the map below to find your route.</p>
+    <div class="credential-row">
+      {pois.map((poi) => (
+        <article class="credential reveal">
+          <p class="hero-info-label">{poi.name}</p>
+          <p>{poi.d}</p>
+        </article>
+      ))}
+    </div>
+    <div class="map-frame reveal" style="margin-top:32px; min-height:340px; height:340px">
+      <iframe
+        title="Driving directions to HALE Advanced Aesthetics in Summerlin"
+        src="https://www.google.com/maps/embed?pb=!1m28!1m12!1m3!1d12880.66355435739!2d-115.32419884689544!3d36.186847207009926!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!4m13!3e6!4m5!1s0x80c8bfdd4a718369%3A0xbf6ad6ea11a16ac9!2sSummerlin%2C%20Las%20Vegas%2C%20NV%2C%20USA!3m2!1d36.1833989!2d-115.32240689999999!4m5!1s0x80c8bfe4f8f8927f%3A0x96d795de23947bb!2sHale%20Advanced%20Aesthetics%20-%20Med%20Spa%20%26%20Skin%20Care%20Clinic%2C%209691%20Trailwood%20Dr%20Ste%20109%2C%20Las%20Vegas%2C%20NV%2089134%2C%20United%20States!3m2!1d36.190835!2d-115.3074183!5e0!3m2!1sen!2s!4v1796111532240!5m2!1sen!2s"
+        loading="lazy"
+        allowfullscreen
+        referrerpolicy="strict-origin-when-cross-origin"
+        style="border:0; min-height:340px; height:340px;"
+      ></iframe>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- FAQs -->
+  <section class="section" id="faqs">
+    <p class="section-eyebrow reveal">Questions</p>
+    <h2 class="section-title reveal">Summerlin Medical Spa <em>FAQs</em></h2>
+    <div class="faq-list reveal">
+      {faqs.map((faq) => (
+        <details class="faq-item">
+          <summary>{faq.q}</summary>
+          <p>{faq.a}</p>
+        </details>
+      ))}
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- GBP MAP (existing verified business-location embed) -->
+  <section class="section" id="location">
+    <div class="location-panel">
+      <div class="contact-panel">
+        <p class="section-eyebrow">Visit the Studio</p>
+        <h2 class="section-title">Our Summerlin <em>med spa</em></h2>
+        <p class="section-subtitle">HALE Advanced Aesthetics - Med Spa &amp; Skin Care Clinic is located in Summerlin and welcomes clients by appointment.</p>
+        <ul class="contact-facts">
+          <li>
+            <span>Address</span>
+            <p><a href={mapLink} target="_blank" rel="noopener noreferrer">{addressLine1}<br />{addressLine2}</a></p>
+          </li>
+          <li>
+            <span>Hours</span>
+            <p>{hoursWeek}<br />{hoursSunday}</p>
+          </li>
+          <li>
+            <span>Phone</span>
+            <p><a href={phoneHref}>{phoneDisplay}</a></p>
+          </li>
+        </ul>
+        <div class="contact-actions-page">
+          <a class="btn-outline" href={mapLink} target="_blank" rel="noopener noreferrer">Get Directions</a>
+          <a class="btn-primary" href="/contact/">Contact</a>
+        </div>
+      </div>
+      <div class="map-frame">
+        <iframe title="Map to HALE Advanced Aesthetics in Summerlin" src={mapEmbed} loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+    </div>
+  </section>
+
+  <VisitCta />
+</BaseLayout>
+
+<style>
+  /* Scoped to this page only — warms/dims the bright map embeds so they blend
+     with the cream palette. pointer-events:none keeps the maps interactive. */
+  .map-frame { position: relative; }
+  .map-frame::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: rgba(122, 79, 46, 0.22);
+    mix-blend-mode: multiply;
+  }
+</style>
