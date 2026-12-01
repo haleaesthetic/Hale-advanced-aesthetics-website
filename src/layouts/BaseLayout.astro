@@ -33,6 +33,7 @@ const schemaEntities = pageSchema(Astro.url.pathname, { faqs: schemaFaqs, name: 
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    {Astro.url.pathname === '/' && <meta name="google-site-verification" content="DgUIjE-9Th6ry4mTkJU8IwIqBkfYW-CvnYAb94wYvfY" />}
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     {canonicalURL && <link rel="canonical" href={canonicalURL.href} />}

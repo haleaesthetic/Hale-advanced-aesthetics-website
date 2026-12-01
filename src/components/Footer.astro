@@ -4,10 +4,12 @@ import { addressLine1, addressLine2, facebook, hoursSunday, hoursWeek, instagram
 <footer>
   <div class="footer-inner">
     <div>
-      <picture style="display:contents">
-      <source type="image/webp" srcset="/photos/opt/logo-opt.webp" />
-      <img src="/photos/opt/logo-opt.png" alt="HALE Advanced Aesthetics" class="footer-logo" width="380" height="246" />
-    </picture>
+      <a href="/" class="footer-logo-link" aria-label="HALE Advanced Aesthetics — home">
+        <picture style="display:contents">
+        <source type="image/webp" srcset="/photos/opt/logo-opt.webp" />
+        <img src="/photos/opt/logo-opt.png" alt="HALE Advanced Aesthetics" class="footer-logo" width="380" height="246" />
+      </picture>
+      </a>
       <p class="footer-desc">Luxury corrective skincare. Personalized. Advanced. Results-driven.</p>
       <p style="font-size:0.78rem; color:rgba(255,255,255,0.35); margin-top:12px;">
         <a href={mapLink} target="_blank" rel="noopener noreferrer">{addressLine1}<br />{addressLine2}</a>

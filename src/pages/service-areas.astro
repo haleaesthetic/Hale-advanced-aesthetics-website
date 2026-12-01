@@ -49,35 +49,6 @@ const optFor = (src: string) => {
   </PageHero>
 
   <section class="section">
-    <div class="location-panel">
-      <div class="contact-panel">
-        <p class="section-eyebrow">Visit the Studio</p>
-        <h2 class="section-title">One studio. <em>Many neighborhoods.</em></h2>
-        <p class="section-subtitle">HALE does not travel to your home. You come to the treatment room in Summerlin, and the plan is built around your skin.</p>
-        <ul class="contact-facts">
-          <li>
-            <span>Address</span>
-            <p><a href={mapLink} target="_blank" rel="noopener noreferrer">{addressLine1}<br />{addressLine2}</a></p>
-          </li>
-          <li>
-            <span>Hours</span>
-            <p>{hoursWeek}<br />{hoursSunday}</p>
-          </li>
-          <li>
-            <span>Phone</span>
-            <p><a href={phoneHref}>{phoneDisplay}</a></p>
-          </li>
-        </ul>
-        <div class="contact-actions-page">
-          <a class="btn-outline" href={mapLink} target="_blank" rel="noopener noreferrer">Get Directions</a>
-          <a class="btn-primary" href="/contact/">Contact</a>
-        </div>
-      </div>
-      <div class="map-frame">
-        <iframe title="Map to HALE Advanced Aesthetics in Summerlin" src={mapEmbed} loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
-      </div>
-    </div>
-
     <div class="areas-grid">
       {areas.map((area) => (
         <article class="area-card reveal" id={area.id}>
@@ -115,6 +86,40 @@ const optFor = (src: string) => {
 
   <!-- Our services (same services section as the individual location pages) -->
   <ServiceRail current="" />
+
+  <div class="divider"></div>
+
+  <!-- GBP / studio map — placed just before the footer CTA -->
+  <section class="section">
+    <div class="location-panel">
+      <div class="contact-panel">
+        <p class="section-eyebrow">Visit the Studio</p>
+        <h2 class="section-title">One studio. <em>Many neighborhoods.</em></h2>
+        <p class="section-subtitle">HALE does not travel to your home. You come to the treatment room in Summerlin, and the plan is built around your skin.</p>
+        <ul class="contact-facts">
+          <li>
+            <span>Address</span>
+            <p><a href={mapLink} target="_blank" rel="noopener noreferrer">{addressLine1}<br />{addressLine2}</a></p>
+          </li>
+          <li>
+            <span>Hours</span>
+            <p>{hoursWeek}<br />{hoursSunday}</p>
+          </li>
+          <li>
+            <span>Phone</span>
+            <p><a href={phoneHref}>{phoneDisplay}</a></p>
+          </li>
+        </ul>
+        <div class="contact-actions-page">
+          <a class="btn-outline" href={mapLink} target="_blank" rel="noopener noreferrer">Get Directions</a>
+          <a class="btn-primary" href="/contact/">Contact</a>
+        </div>
+      </div>
+      <div class="map-frame">
+        <iframe title="Map to HALE Advanced Aesthetics in Summerlin" src={mapEmbed} loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+    </div>
+  </section>
 
   <VisitCta />
 </BaseLayout>

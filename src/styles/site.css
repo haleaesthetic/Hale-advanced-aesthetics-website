@@ -220,6 +220,7 @@ a.program-card {
 .contact-social a:hover { color: var(--caramel); }
 
 .map-frame {
+  position: relative;
   border-radius: 24px;
   overflow: hidden;
   min-height: 520px;
@@ -233,6 +234,16 @@ a.program-card {
   min-height: 520px;
   border: 0;
   display: block;
+}
+/* Warm overlay that dims the bright map embeds so they blend with the cream
+   palette. pointer-events:none keeps the map interactive. */
+.map-frame::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: rgba(122, 79, 46, 0.22);
+  mix-blend-mode: multiply;
 }
 
 .areas-grid {
