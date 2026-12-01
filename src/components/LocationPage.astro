@@ -310,17 +310,3 @@ const areas = [
 
   <VisitCta />
 </BaseLayout>
-
-<style>
-  /* Scoped — warms/dims the bright map embeds so they blend with the cream palette.
-     pointer-events:none keeps the maps interactive. */
-  .map-frame { position: relative; }
-  .map-frame::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    background: rgba(122, 79, 46, 0.22);
-    mix-blend-mode: multiply;
-  }
-</style>
