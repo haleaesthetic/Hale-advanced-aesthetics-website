@@ -59,5 +59,6 @@ export const navItems = [
   { href: '/results/', label: 'Results' },
   { href: '/about/', label: 'About' },
   { href: '/service-areas/', label: 'Service Areas', children: serviceAreaLinks, wide: true },
+  { href: '/blog/', label: 'Blog' },
   { href: '/contact/', label: 'Contact' },
 ];
