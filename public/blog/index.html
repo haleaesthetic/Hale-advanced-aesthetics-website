@@ -15,8 +15,107 @@
   <link rel="icon" type="image/png" href="https://haleadvancedaestheticlv.com/photos/logo.png">
   <link rel="preconnect" href="https://fonts.googleapis.com/">
   <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="">
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&amp;family=Jost:wght@300;400;500;600&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://haleadvancedaestheticlv.com/blog-shell.css">
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&amp;amp;family=Jost:wght@300;400;500;600&amp;amp;display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&amp;amp;family=Jost:wght@300;400;500;600&amp;amp;display=swap" media="all">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&amp;family=Jost:wght@300;400;500;600&amp;display=swap">
+  <link rel="stylesheet" href="https://haleadvancedaestheticlv.com/_astro/blue-diamond.DvNjPKZU.css">
+  <link rel="stylesheet" href="https://haleadvancedaestheticlv.com/_astro/blue-diamond.awpNohZC.css">
+  <style rel="stylesheet" type="text/css">@charset "utf-8";
+
+.hero-h1[data-astro-cid-j7pv25f6] { font-family: Jost, sans-serif; font-size: 1rem; font-weight: 500; letter-spacing: 0.03em; color: var(--text-light); margin: 10px 0px 0px; }
+
+.treatments-rail[data-astro-cid-j7pv25f6] { display: grid; grid-auto-flow: column; grid-auto-columns: calc(33.3333% - 18.6667px); gap: 28px; overflow-x: auto; padding: 4px; scroll-snap-type: x mandatory; scrollbar-width: none; }
+
+.treatments-rail[data-astro-cid-j7pv25f6]::-webkit-scrollbar { display: none; }
+
+.treatments-rail[data-astro-cid-j7pv25f6] .trail-card[data-astro-cid-j7pv25f6] { width: 100%; margin: 0px; scroll-snap-align: start; }
+
+@media (max-width: 1024px) {
+  .treatments-rail[data-astro-cid-j7pv25f6] { grid-auto-columns: calc(50% - 11px); gap: 22px; }
+}
+
+@media (max-width: 768px) {
+  .treatments-rail[data-astro-cid-j7pv25f6] { grid-auto-columns: 86%; gap: 16px; }
+}</style>
+  <style rel="stylesheet" type="text/css">@charset "utf-8";
+
+.rlg-popup-overlay { position: fixed; top: 0px; left: 0px; width: 100%; height: 100%; background-color: rgba(0, 0, 0, 0.6); backdrop-filter: blur(4px); z-index: 999999; display: none; animation: 0.2s ease 0s 1 normal none running rlgFadeIn; }
+
+@keyframes rlgFadeIn { 
+  0% { opacity: 0; }
+  100% { opacity: 1; }
+}
+
+.rlg-popup-content { background: rgb(255, 255, 255); margin: 5% auto; padding: 32px; width: 90%; max-width: 480px; border-radius: 16px; position: relative; box-shadow: rgba(0, 0, 0, 0.25) 0px 25px 50px -12px; animation: 0.3s ease 0s 1 normal none running rlgSlideUp; }
+
+@keyframes rlgSlideUp { 
+  0% { opacity: 0; transform: translateY(20px); }
+  100% { opacity: 1; transform: translateY(0px); }
+}
+
+.rlg-close { position: absolute; top: 16px; right: 20px; font-size: 28px; color: rgb(156, 163, 175); cursor: pointer; line-height: 1; transition: color 0.2s; }
+
+.rlg-close:hover { color: rgb(55, 65, 81); }
+
+.rlg-review-container { text-align: center; }
+
+.rlg-review-container > h3 { font-size: 20px; font-weight: 600; color: rgb(17, 24, 39); margin: 0px 0px 10px; }
+
+.rlg-review-container > p { font-size: 15px; color: rgb(107, 114, 128); margin: 0px 0px 24px; }
+
+.rlg-star-rating-wrapper { display: flex; flex-direction: column; align-items: center; gap: 16px; margin-bottom: 24px; }
+
+.rlg-star-rating { display: inline-flex; flex-direction: row-reverse; font-size: 36px; }
+
+.rlg-star-rating input { display: none; }
+
+.rlg-star-rating label { color: rgb(229, 231, 235); cursor: pointer; margin: 0px 2px; transition: color 0.15s, transform 0.15s; }
+
+.rlg-star-rating label:hover { transform: scale(1.1); }
+
+.rlg-star-rating input:checked ~ label, .rlg-star-rating label:hover, .rlg-star-rating label:hover ~ label { color: rgb(251, 191, 36); }
+
+.rlg-review-button, .rlg-submit-btn { background: linear-gradient(135deg, var(--caramel), var(--caramel-dark)); color: var(--warm-white); border-width: medium; border-style: none; border-color: currentcolor; border-image: none; border-radius: 10px; padding: 12px 26px; font-size: 14px; font-weight: 500; letter-spacing: 0.04em; cursor: pointer; transition: transform 0.15s, box-shadow 0.15s; }
+
+.rlg-review-button:hover, .rlg-submit-btn:hover { transform: translateY(-1px); box-shadow: rgba(122, 79, 46, 0.28) 0px 10px 24px; }
+
+.rlg-feedback-form { display: none; margin-top: 24px; animation: 0.3s ease 0s 1 normal none running rlgFadeIn; }
+
+.rlg-feedback-form h3 { font-size: 18px; font-weight: 600; color: rgb(17, 24, 39); margin: 0px 0px 12px; }
+
+.rlg-feedback-form textarea { width: 100%; height: 100px; padding: 12px; border: 1px solid rgb(229, 231, 235); border-radius: 8px; font-size: 14px; resize: vertical; margin-bottom: 12px; font-family: inherit; }
+
+.rlg-feedback-form textarea:focus { outline: none; border-color: var(--caramel); box-shadow: rgba(160, 114, 74, 0.15) 0px 0px 0px 3px; }
+
+.rlg-thank-you { display: none; text-align: center; padding: 24px; }
+
+.rlg-thank-you p:first-child { font-size: 48px; color: rgb(16, 185, 129); margin: 0px 0px 8px; }
+
+.rlg-thank-you p { font-size: 16px; color: rgb(55, 65, 81); margin: 0px; }
+
+.rlg-positive-reviews { margin-top: 32px; text-align: left; border-top: 1px solid rgb(243, 244, 246); padding-top: 24px; }
+
+.rlg-positive-reviews h3 { font-size: 14px; color: rgb(0, 0, 0); margin: 0px 0px 16px; text-transform: uppercase; letter-spacing: 0.05em; }
+
+.rlg-review { display: flex; gap: 12px; padding: 16px; background: rgb(249, 250, 251); border-radius: 12px; }
+
+.rlg-review-avatar { width: 40px; height: 40px; background: linear-gradient(135deg, var(--caramel), var(--caramel-dark)); color: rgb(255, 255, 255); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 600; font-size: 16px; flex-shrink: 0; position: relative; }
+
+.rlg-review-avatar-img { width: 100%; height: 100%; display: block; object-fit: cover; border-radius: 50%; }
+
+.rlg-review-avatar-fallback span { position: absolute; inset: 0px; display: flex; align-items: center; justify-content: center; font-weight: 600; font-size: 16px; color: rgb(255, 255, 255); }
+
+.rlg-review-avatar-fallback.rlg-avatar-fallback { background: linear-gradient(135deg, var(--caramel), var(--caramel-dark)); }
+
+.rlg-review-content { flex: 1 1 0%; }
+
+.rlg-review-content strong { display: block; font-size: 14px; color: rgb(17, 24, 39); margin-bottom: 4px; }
+
+.rlg-review-content .rlg-stars { color: rgb(251, 191, 36); font-size: 14px; margin-bottom: 4px; }
+
+.rlg-review-content .rlg-time { font-size: 12px; color: rgb(156, 163, 175); display: block; margin-bottom: 8px; }
+
+.rlg-review-content p { font-size: 13px; color: rgb(75, 85, 99); margin: 0px; line-height: 1.5; }</style>
   <style>
     .gs-blog-main { max-width: 760px; margin: 0 auto; padding: 32px 20px 72px; }
     .gs-blog-main h1,
@@ -51,29 +150,28 @@
   </style>
 </head>
 <body>
-  <a class="skip-link" href="https://haleadvancedaestheticlv.com/#main">Skip to content</a> <nav id="main-nav"> <a href="https://haleadvancedaestheticlv.com/" class="nav-logo"> <img src="https://haleadvancedaestheticlv.com/photos/logo.png" alt="HALE Advanced Aesthetics"> </a> <ul class="nav-links" id="nav-links"> <li> <a href="https://haleadvancedaestheticlv.com/" aria-current="page">Home</a> </li><li> <a href="https://haleadvancedaestheticlv.com/services">Services</a> </li><li> <a href="https://haleadvancedaestheticlv.com/results">Results</a> </li><li> <a href="https://haleadvancedaestheticlv.com/about">About</a> </li><li> <a href="https://haleadvancedaestheticlv.com/service-areas">Service Areas</a> </li><li> <a href="https://haleadvancedaestheticlv.com/contact">Contact</a> </li> </ul> <button type="button" class="nav-book" data-book="">Book Now</button> <button class="mobile-toggle" id="mobile-toggle" aria-label="Menu" aria-expanded="false" aria-controls="nav-links"> <span></span><span></span><span></span> </button> </nav>
+  <header class="gs-fallback-top">
+  <a href="https://haleadvancedaestheticlv.com/"><img src="https://haleadvancedaestheticlv.com/photos/opt/logo-opt.png" alt="haleadvancedaestheticlv.com" /></a>
+  <nav>
+    <a href="https://haleadvancedaestheticlv.com/">Home</a>
+    <a href="https://haleadvancedaestheticlv.com/blog/">Blog</a>
+    <a href="tel:+13234408618">Call</a>
+  </nav>
+</header>
   
   <main class="gs-blog-main" id="gs-blog-content">
     <!-- gs-tools-hub-blog --><h1>Blog</h1>
     <article style="padding:18px 0;border-bottom:1px solid rgba(0,0,0,.08)">
+  <div style="font-size:12px;opacity:.7">December 8, 2026</div>
+  <h2 style="margin:6px 0"><a href="https://haleadvancedaestheticlv.com/blog/signs-rosacea-needs-professional-care-las-vegas/">7 Signs Your Rosacea Needs Professional Care in Las Vegas</a></h2>
+  <p style="opacity:.8">A practical Las Vegas guide listing seven rosacea warning signs that mean you should seek professional evaluation, plus decision help, local trigger avoidance, and what to expect at your first med spa visit.</p>
+</article>
+<article style="padding:18px 0;border-bottom:1px solid rgba(0,0,0,.08)">
   <div style="font-size:12px;opacity:.7">December 1, 2026</div>
   <h2 style="margin:6px 0"><a href="https://haleadvancedaestheticlv.com/blog/laser-bacne-treatment-cost-las-vegas/">What Does a Laser Bacne Treatment Cost in Las Vegas?</a></h2>
   <p style="opacity:.8">A practical Las Vegas guide to laser bacne treatment cost, what affects pricing, realistic scenarios, and how to prepare for a consult at a med spa.</p>
 </article>
   </main>
-  <footer> <div class="footer-inner"> <div> <img src="https://haleadvancedaestheticlv.com/photos/logo.png" alt="HALE Advanced Aesthetics" class="footer-logo"> <p class="footer-desc">Luxury corrective skincare. Personalized. Advanced. Results-driven.</p> <p style="font-size:0.78rem; color:rgba(255,255,255,0.35); margin-top:12px;"> <a href="https://maps.app.goo.gl/HfAgA8rQDqHoVMfo8" target="_blank" rel="noopener noreferrer">9691 Trailwood Dr, Unit 109<br>Las Vegas, NV 89134</a> </p> </div> <div> <p class="footer-heading">Visit</p> <ul class="footer-links"> <li><a href="https://haleadvancedaestheticlv.com/">Home</a></li><li><a href="https://haleadvancedaestheticlv.com/services">Services</a></li><li><a href="https://haleadvancedaestheticlv.com/results">Results</a></li><li><a href="https://haleadvancedaestheticlv.com/about">About</a></li><li><a href="https://haleadvancedaestheticlv.com/service-areas">Service Areas</a></li><li><a href="https://haleadvancedaestheticlv.com/contact">Contact</a></li> <li><a href="https://haleadvancedaestheticlv.com/#reviews">Reviews</a></li> </ul> </div> <div> <p class="footer-heading">Treatments</p> <ul class="footer-links"> <li><a href="https://haleadvancedaestheticlv.com/services#signature-facial">Signature Facial</a></li> <li><a href="https://haleadvancedaestheticlv.com/services#acne-treatment">Acne Treatment</a></li> <li><a href="https://haleadvancedaestheticlv.com/services#microneedling">Microneedling</a></li> <li><a href="https://haleadvancedaestheticlv.com/services#chemical-peel">Chemical Peel</a></li> <li><a href="https://haleadvancedaestheticlv.com/services#microchanneling">Microchanneling</a></li> <li><a href="https://haleadvancedaestheticlv.com/services#programs">Treatment Programs</a></li> <li><a href="https://haleadvancedaestheticlv.com/services#addons">Add-Ons</a></li> <li><a href="https://haleadvancedaestheticlv.com/services#products">Products</a></li> <li><a href="https://haleadvancedaestheticlv.com/results">Before &amp; After</a></li> </ul> </div> <div> <p class="footer-heading">Connect</p> <ul class="footer-links"> <li><a href="tel:+17252344069">(725) 234-4069</a></li> <li><a href="https://www.instagram.com/haleadvancedaesthetics/" target="_blank" rel="noopener noreferrer">Instagram</a></li> <li><a href="https://www.tiktok.com/@haleadvancedaesthetics" target="_blank" rel="noopener noreferrer">TikTok</a></li> <li><a href="https://web.facebook.com/profile.php?id=61577206850131" target="_blank" rel="noopener noreferrer">Facebook</a></li> <li><button type="button" class="footer-book" data-book="">Book Online</button></li> </ul> </div> </div> <div class="footer-bottom"> <p>© 2026 HALE Advanced Aesthetics. All rights reserved.</p> <p class="footer-legal"> <a href="https://haleadvancedaestheticlv.com/terms">Terms &amp; Conditions</a> <a href="https://haleadvancedaestheticlv.com/privacy">Privacy Policy</a> </p> <p>Summerlin · Las Vegas, NV</p> </div> </footer> <div id="booking-modal" class="booking-modal" aria-hidden="true"> <div class="booking-panel" role="dialog" aria-modal="true" aria-labelledby="booking-title"> <div class="booking-bar"> <p id="booking-title">Book an Appointment</p> <button type="button" class="booking-pop" data-booking-window="">New window</button> <button type="button" class="booking-close" data-close-booking="">Close</button> </div> <div class="booking-frame-wrap" id="booking-frame-wrap"> <p class="booking-loading">Loading the booking calendar…</p> <div id="booking-frame" title="Book an appointment with HALE Advanced Aesthetics" allow="payment *" data-original-tag="iframe"></div> </div> </div> </div>
-  <script>
-    // Minimal mobile-menu toggle (the hashed site bundle that normally wires
-    // this up is not loaded on static blog pages).
-    (function () {
-      var t = document.getElementById('mobile-toggle');
-      var links = document.getElementById('nav-links');
-      if (!t || !links) return;
-      t.addEventListener('click', function () {
-        var open = links.classList.toggle('open');
-        t.setAttribute('aria-expanded', open ? 'true' : 'false');
-      });
-    })();
-  </script>
+  
 </body>
 </html>
