@@ -64,6 +64,7 @@ const schemaEntities = pageSchema(Astro.url.pathname, { faqs: schemaFaqs, name: 
     {schemaEntities.map((entity) => (
       <script type="application/ld+json" set:html={JSON.stringify(entity).replace(/</g, '\\u003c')} />
     ))}
+    <script is:inline src="/intro-offer.js" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
