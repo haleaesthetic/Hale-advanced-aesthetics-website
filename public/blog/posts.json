@@ -1,6 +1,15 @@
 {
   "posts": [
     {
+      "id": 716164985,
+      "slug": "peel-vs-microdermabrasion-for-crepey-las-vegas",
+      "title": "Peel vs Microdermabrasion for Crepey Skin in Las Vegas",
+      "excerpt": "A clinic-focused comparison of chemical peels versus microdermabrasion for crepey skin in Las Vegas, with timelines, risks, local cost drivers, and a clear decision path.",
+      "url": "https://haleadvancedaestheticlv.com/blog/peel-vs-microdermabrasion-for-crepey-las-vegas/",
+      "publishedAt": "2026-12-15T14:31:05.612Z",
+      "image": "/blog-images/uploads/1-peel-pca.jpeg"
+    },
+    {
       "id": 133003045,
       "slug": "signs-rosacea-needs-professional-care-las-vegas",
       "title": "7 Signs Your Rosacea Needs Professional Care in Las Vegas",
@@ -26,15 +35,6 @@
       "url": "https://haleadvancedaestheticlv.com/blog/what-to-expect-from-medical-facial-las-vegas/",
       "publishedAt": "2026-12-22T13:31:10.333Z",
       "image": "/blog-images/uploads/1-service-age-defying.png"
-    },
-    {
-      "id": 716164985,
-      "slug": "peel-vs-microdermabrasion-for-crepey-las-vegas",
-      "title": "Peel vs Microdermabrasion for Crepey Skin in Las Vegas",
-      "excerpt": "A clinic-focused comparison of chemical peels versus microdermabrasion for crepey skin in Las Vegas, with timelines, risks, local cost drivers, and a clear decision path.",
-      "url": "https://haleadvancedaestheticlv.com/blog/peel-vs-microdermabrasion-for-crepey-las-vegas/",
-      "publishedAt": "2026-12-15T14:31:05.612Z",
-      "image": "/blog-images/uploads/1-before-after-glow.jpeg"
     }
   ],
   "ownedListing": true
