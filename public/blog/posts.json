@@ -1,6 +1,15 @@
 {
   "posts": [
     {
+      "id": 1103997306,
+      "slug": "definition-of-medical-spa-las-vegas",
+      "title": "What is the definition of a medical spa in Las Vegas?",
+      "excerpt": "A medical spa blends clinical treatments and aesthetic services under medical oversight. This Las Vegas guide explains services, typical costs, safety signals, and how to choose the right med spa for your skin goals.",
+      "url": "https://haleadvancedaestheticlv.com/blog/definition-of-medical-spa-las-vegas/",
+      "publishedAt": "2026-12-29T21:30:58.514Z",
+      "image": "/blog-images/uploads/1-relaxing-spa-arm-treatment.png"
+    },
+    {
       "id": 716164985,
       "slug": "peel-vs-microdermabrasion-for-crepey-las-vegas",
       "title": "Peel vs Microdermabrasion for Crepey Skin in Las Vegas",
@@ -35,14 +44,6 @@
       "url": "https://haleadvancedaestheticlv.com/blog/what-to-expect-from-medical-facial-las-vegas/",
       "publishedAt": "2026-12-22T13:31:10.333Z",
       "image": "/blog-images/uploads/1-service-glow.png"
-    },
-    {
-      "id": 1103997306,
-      "slug": "definition-of-medical-spa-las-vegas",
-      "title": "What is the definition of a medical spa in Las Vegas?",
-      "excerpt": "A medical spa blends clinical treatments and aesthetic services under medical oversight. This Las Vegas guide explains services, typical costs, safety signals, and how to choose the right med spa for your skin goals.",
-      "url": "https://haleadvancedaestheticlv.com/blog/definition-of-medical-spa-las-vegas/",
-      "publishedAt": "2026-12-29T21:30:58.514Z"
     }
   ],
   "ownedListing": true
